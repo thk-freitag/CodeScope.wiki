@@ -1,0 +1,64 @@
+== Produktfunktionen
+[NOTE]
+====
+Stellen Sie in diesem Abschnitt die Funktionen Ihres Systems mittels eines (oder mehrerer) UML-Anwendungsfalldiagramms dar. Vergeben Sie in diesem Anwendungsfalldiagramm IDs wie z.B. ```LF05``` und eine kurze, sprechende Beschreibung (Nomen + Verb).
+
+(Für Absolventen des Software-Praktikums (SWP): Dieser Abschnitt entspricht dem Abschnitt `Lastenheft/Produktübersicht` und `Lastenheft/Produktfunktionen`)
+====
+
+[plantuml]
+.UML-Anwendungsfalldiagramm für Parcer
+----
+left to right direction
+rectangle Parcer {
+    usecase "/LF01/ Versandauftrag erstellen" as LF01
+    usecase "/LF02/ PDF-Label erzeugen" as LF02
+    usecase "/LF03/ Adresse eingeben" as LF03
+    usecase "/LF04/ Vorlage erstellen" as LF04
+    usecase "/LF05/ Adresse validieren" as LF05
+    usecase "/LF06/ Parcer konfigurieren" as LF06
+    usecase "/LF07/ Vorlage verwenden" as LF07
+}
+
+rectangle Geschäftskundenportal {
+    usecase "Authentifizieren"
+    usecase "Kundenuser anlegen"
+}
+
+actor "Kundenuser"
+actor "Kundenadministrator"
+actor "Parceradministrator"
+
+Kundenuser -- (LF01)
+Kundenadministrator -- (LF04)
+(LF01) .> (LF02) : includes
+(LF01) .> (LF03) : includes
+(LF03) .> (LF05) : includes
+(LF07) .> (LF01) : extends
+Kundenadministrator --|> Kundenuser
+Parceradministrator .> (LF06)
+
+Kundenadministrator .> (Kundenuser anlegen)
+Kundenuser .> (Authentifizieren)
+----
+
+[NOTE]
+====
+Beschreiben Sie die einzelnen Anwendungsfälle jeweils in einem Unterabschnitt.
+====
+=== [[LF01]] /LF01/ Versandauftrag erstellen
+[horizontal]
+Priorität:: Muss
+Akteur:: Kundenuser
+Beschreibung:: Ein Versandauftrag beinhaltet alle nötigen Daten zum Versand eines Pakets. Dazu gehören insbesondere die Adressen des Versenders und des Empfängers  sowie die Auswahl zusätzlicher, optionaler Versandservices (z.B. Prüfung des Alters des Empfängers bei der Zustellung). Nach erfolgreich validierter Eingabe des Versanddaten kann ein PDF-Label (s. <<LF02>>) erzeugt werden.
+
+=== [[LF02]] /LF02/ PDF-Label erzeugen
+[horizontal]
+Priorität:: Muss
+Akteur:: Kundenuser
+Beschreibung:: Auf Basis eingegebener und erfolgreich validierter Versanddaten kann ein Kundenuser ein PDF-Label erzeugen, das nach Ausdruck auf dem zu versenden Paket angebracht werden kann.
+
+(und so weiter)
+
+
+

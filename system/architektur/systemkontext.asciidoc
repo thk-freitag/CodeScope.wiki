@@ -1,0 +1,46 @@
+== Systemkontext
+[NOTE]
+====
+Modellieren Sie hier Ihr System als eine einzige, nicht weiter aufgebrochene Komponente im technischen Zusammenhang mit umgebenen Systemen.
+====
+
+[plantuml]
+[[Systemkontext]]
+.Systemkontext
+----
+component Parcer <<system>>
+interface Parcer_WebUI <<HTTP>>
+Parcer_WebUI -down- Parcer
+interface Parcer_WebAPI <<HTTP>>
+Parcer_WebAPI -down- Parcer
+
+component Geschaeftskundenportal <<system>>
+interface Stammdaten <<HTTP>>
+Geschaeftskundenportal -left- Stammdaten
+Parcer ..> Stammdaten: uses
+interface GKP_WebUI <<HTTP>>
+Geschaeftskundenportal -up- GKP_WebUI
+
+component Browser <<system>>
+Browser .down.> Parcer_WebUI: uses
+Browser .down.> GKP_WebUI: uses
+
+component Kundensystem <<system>>
+Kundensystem .down.> Parcer_WebAPI: uses
+----
+
+[NOTE]
+====
+Erläutern Sie die einzelnen Komponenten (Systeme) und exponierten Schnittstellen. Standardsysteme wie "Browser" müssen Sie nicht weiter erläutern.
+====
+
+=== System Parcer
+Beschreibung:: Parcer ist das zu entwickelnde Versandlogistiksystem
+Schnittstelle Parcer_WebUI:: Die Schnittstelle Parcer_WebUI served die Web-Oberfläche 
+
+In Abbildung <<Systemkontext>> ist das System "Parcer" dargestellt inklusiver der Systeme, die direkt mit Parcer kommunizieren. Parcer verwendet eine 
+
+
+
+
+

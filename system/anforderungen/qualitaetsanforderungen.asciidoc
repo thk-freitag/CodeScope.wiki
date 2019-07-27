@@ -1,0 +1,40 @@
+== Qualitätsanforderungen
+[NOTE]
+====
+Beschreiben Sie hier, welche Qualitätsanforderungen für Ihr System besonders wichtig sind in den Stufen "sehr unwichtig", "unwichtig", "mittel", "wichtig" und "sehr wichtig". Beachten Sie dabei, dass eine Bewertung mit "sehr wichtig" in allen Kategorien unrealistisch ist. Sollte für Ihr System die üblichen Qualitätsanforderungen bzgl. einer Kategorie gelten, so bewerten Sie sie mit "mittel".
+Begünden Sie Ihre Bewertung jeweils. (Bei einer Bewertung von "mittel" kann die Begründung mit Verweis auf die "üblichen Anforderungen" im Wesentlichen entfallen.)
+====
+
+=== /LQ01/ Wartbarkeit und Evolvierbarkeit
+[horizontal]
+Bewertung:: hoch
+Begründung:: Parcer ist ein wesentlicher Verkaufkanal für die Paketversand-Sparte des Logistikkonzerns. Häufige Produktinnovationen müssen zügig in Parcer umgesetzt werden können.  
+
+=== /LQ02/ Performance
+[horizontal]
+Bewertung:: mittel
+Begründung:: Die Anforderunen an die Performance (Antwortszeiten, Durchsatz, Skalierbarkeit) von Parcer entsprechen den durchschnittlichen Anforderungen an B2C-Web-Applikationen
+
+=== /LQ03/ Verfügbarkeit
+[horizontal]
+Bewertung:: hoch
+Begründung:: Versandprozesse von Kunden (Versendern) werden gestört, wenn Parcer nicht verfügbar.
+
+=== /LQ04/ Richtigkeit
+[horizontal]
+Bewertung:: hoch
+Begründung:: Die Verarbeitung von Versandaufträgen muss zu 100% korrekt erfolgen, da hiervon die korrekte Zustellung der jeweiligen Paketsendung als auch die korrekte Abrechnung des Versandauftrags abhängt.
+
+=== /LQ05/ Sicherheit
+[horizontal]
+Bewertung:: mittel
+Begründung:: Die Sicherheitsanforderungen an Parcer bewegen sich im üblichen Rahmen einer multimandantenfähigen B2C-Web-Applikation.
+
+=== /LQ06/ Benutzbarkeit (Usability)
+Bewerung:: hoch
+Begründung:: Parcer ist ein wesentlicher Bestandteil in den Versandprozessen auf Kundenseite. Die Erwartungen der Kunden an eine intuitive wie effiziente Bedienung sind dementsprechend hoch. Beispielsweise sollte es möglich sein, Versandaufträge rein mit der Tastatur einzugeben und dabei den Fokus auf einzelne Eingabefelder mittels Tabulaturtaste in sinnvoller Reihenfolge zu wechseln.
+
+(und so weiter)
+
+
+
