@@ -1,0 +1,2 @@
+:sectnums:
+include::architektur/systemkontext.asciidoc[]
