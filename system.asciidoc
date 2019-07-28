@@ -1,3 +1,4 @@
+:stylesheet: asciidoctor.css
 :sectnums:
 include::system/anforderungen.asciidoc[]
 
