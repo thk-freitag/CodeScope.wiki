@@ -1,0 +1,48 @@
+== Systemkomponenten
+NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, inneren Komponenten Ihres Systems, das in <<Systemkontext>> noch durch eine einzelne Komponente repräsentiert wurde. 
+
+.Systemkomponenten
+[plantuml]
+----
+left to right direction
+frame presentation {
+    component WebUI <<UI-component>>
+    interface Parcer_WebUI
+    WebUI -up- Parcer_WebUI
+
+    component WebAPI <<API-component>>
+    interface Parcer_WebAPI
+    WebAPI -up- Parcer_WebAPI
+}
+
+frame logic {
+    component LabelEngine <<Service>>
+    interface ILabelEngine
+    LabelEngine -right- ILabelEngine
+    
+    component ShipmentService <<Service>>
+    interface IShipmentService
+    ShipmentService -up- IShipmentService
+
+    component ProductModel <<Service>>
+    interface IProductModel
+    ProductModel -left- IProductModel
+
+    ShipmentService .> ILabelEngine: uses
+    ShipmentService .> IProductModel: uses
+}
+
+frame dataaccess {
+    component ShipmentDataAccess <<DataAccess>>
+    interface IShipmentDataAccess
+    ShipmentDataAccess -up- IShipmentDataAccess     
+}
+
+dataaccess -[hidden]up-> logic
+logic -[hidden]up-> presentation
+
+ShipmentService .> IShipmentDataAccess: uses
+WebUI .> IShipmentService: uses
+WebAPI .> IShipmentService: uses
+----
+
