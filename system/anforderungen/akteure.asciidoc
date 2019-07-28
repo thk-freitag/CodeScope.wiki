@@ -1,8 +1,6 @@
 == Akteure
-[NOTE]
-====
-Stellen Sie die Nutzergruppen Ihres System dar.
-====
+NOTE: Stellen Sie die Nutzergruppen Ihres System dar.
+
 Kundenuser::
 Als Kundenuser werden Akteure aufgefasst, die über Parcer Versandäufträge  und Versand-Labels erzeugen. Jeder Kunden-User ist einem bestimmten Kunden zugeordnet und kann nur Versandaufträge anzeigen lassen und ändern, die diesem Kunden zugeordnet sind.
 Kundenadministrator::

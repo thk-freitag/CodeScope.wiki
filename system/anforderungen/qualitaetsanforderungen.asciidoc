@@ -1,9 +1,6 @@
 == Qualitätsanforderungen
-[NOTE]
-====
-Beschreiben Sie hier, welche Qualitätsanforderungen für Ihr System besonders wichtig sind in den Stufen "sehr unwichtig", "unwichtig", "mittel", "wichtig" und "sehr wichtig". Beachten Sie dabei, dass eine Bewertung mit "sehr wichtig" in allen Kategorien unrealistisch ist. Sollte für Ihr System die üblichen Qualitätsanforderungen bzgl. einer Kategorie gelten, so bewerten Sie sie mit "mittel".
+NOTE: Beschreiben Sie hier, welche Qualitätsanforderungen für Ihr System besonders wichtig sind in den Stufen "sehr unwichtig", "unwichtig", "mittel", "wichtig" und "sehr wichtig". Beachten Sie dabei, dass eine Bewertung mit "sehr wichtig" in allen Kategorien unrealistisch ist. Sollte für Ihr System die üblichen Qualitätsanforderungen bzgl. einer Kategorie gelten, so bewerten Sie sie mit "mittel".
 Begünden Sie Ihre Bewertung jeweils. (Bei einer Bewertung von "mittel" kann die Begründung mit Verweis auf die "üblichen Anforderungen" im Wesentlichen entfallen.)
-====
 
 === /LQ01/ Wartbarkeit und Evolvierbarkeit
 [horizontal]

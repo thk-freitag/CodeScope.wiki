@@ -1,8 +1,5 @@
 == Randbedingungen
-[NOTE]
-====
-Stellen Sie hier weitere Anforderungen an Ihr System dar, die keine Funktionen im engeren Sinne darstellen aber trotzdem bei der Entwicklung beachtet werden müssen.
-====
+NOTE: Stellen Sie hier weitere Anforderungen an Ihr System dar, die keine Funktionen im engeren Sinne darstellen aber trotzdem bei der Entwicklung beachtet werden müssen.
 
 === /LC01/ Betrieb in der Google Cloud
 Aufgrund eines langlaufenden Rahmenvertrags zwischen dem Logistikdienstleister und Google soll Parcer produktiv in der Google Cloud betrieben werden. Dort verfügbare Services, wie beispielsweise Cloud SQL, sollen genutzt statt eigens aufgesetzt werden.
