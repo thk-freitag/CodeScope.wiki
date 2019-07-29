@@ -3,7 +3,7 @@ include::anforderungen/uebersicht.asciidoc[]
 
 include::anforderungen/akteure.asciidoc[]
 
-include::anforderungen/funktionen.asciidoc[]
+include::anforderungen/anwendungsfaelle.asciidoc[]
 
 include::anforderungen/daten.asciidoc[]
 

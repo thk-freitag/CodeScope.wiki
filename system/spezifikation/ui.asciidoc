@@ -1,0 +1,69 @@
+== User Interface
+NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems. Je nach System sind unterschiedliche Darstellungformen geeignet. Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts.
+
+=== Erfassung einer Sendung
+In folgender Abbildung ist der Maskenablauf für die Erfassung einer Sendung skizziert (s. auch <<LF01>>). Erst ein `speichern` führt dazu, dass die Daten an den Parcer-Server übermittelt werden. Treten Validierungsfehler auf, so wird die Maske mit dem ersten Validierungsfehler zwecks Korrektur angezeigt. Ansonsten wird in einer abschließenden Maske ein Button dargestellt, über den das erzeugte PDF-Label heruntergeladen werden kann. 
+
+[plantuml]
+----
+
+(*) --> "
+{{
+salt
+{+
+Versender:
+Name    | "Babette Versender"
+Straße  | "Versenderstr 3"
+PLZ     | "12345"
+Ort     | "Musterstadt"
+[Abbruch]| [weiter]
+}
+}}
+" as versender
+
+versender -right-> "
+{{
+salt
+{+
+Empfänger:
+() Straßenadr.
+(X) Packstationsadr.
+Name    | "Max Empfänger"
+Postnummer | "234237437"
+Straße  | "Packstation 3"
+PLZ     | "12345"
+Ort     | "Musterstadt"
+[Abbruch]| [weiter]
+}
+}}
+" as empfaenger
+
+empfaenger -right-> "
+{{
+salt
+{+
+Services:
+[] Alterprüfung
+[X] Wunschort | "Papiertonne"
+[] Wunschnachbar
+[Abbruch]| [speichern]
+}
+}}    
+" as services
+
+services --> empfaenger
+services --> versender
+services --> services
+
+services --> "
+{{
+salt
+{+
+Laden Sie Ihr Label herunter:
+[Label]
+}
+}}    
+" as download
+----
+
+(und so weiter)

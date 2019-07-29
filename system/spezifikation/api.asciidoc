@@ -1,0 +1,5 @@
+== Application Programming Interface
+NOTE: Beschreiben Sie hier eventuell vorhandene, von Ihrem System angebotene Schnittstellen zur Integration mit anderen Systemen. Sollten Sie bestimmte Tools (z.B. Swagger) für die Erstellung einer Schnittstellendokumentation verwenden, können Sie gerne auch darauf verweisen.
+
+
+
