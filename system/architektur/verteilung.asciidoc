@@ -1,0 +1,66 @@
+== Verteilung
+
+[[sec:buildartefakte]]
+=== Build-Artefakte
+NOTE: Beschreiben Sie hier, welche Build-Artefakte relevant für Ihr System sind, d.h. auf verschiedene Stages (insb. Produktionsumgebung) deployt werden müssen. Stellen Sie insbesondere dar, welche Build-Artefakte welche <<systemkomponenten.asciidoc, Systemkomponenten>> beinhalten. Ein UML-Verteilungsdiagramm bietet sich hierfür an.
+
+[plantuml]
+[[fig:buildartefakte]]
+.Build-Artefakte
+----
+component WebUI
+artifact parcerui.jar
+parcerui.jar ..> WebUI: <<manifest>>
+
+component WebAPI
+artifact parcerapi.jar
+parcerapi.jar ..> WebAPI: <<manifest>>
+
+component LabelEngine     
+component ShipmentService
+component ProductModel
+artifact parcer.jar
+artifact templates.zip
+parcer.jar *- templates.zip
+parcer.jar ..> LabelEngine: <<manifest>>
+parcer.jar ..> ShipmentService: <<manifest>>
+parcer.jar ..> ProductModel: <<manifest>>
+
+artifact ddl.sql
+----
+
+
+[[sec:deployment]]
+=== Deployment
+NOTE: Beschreiben Sie hier mittels eines UML-Verteilungsdiagramms, wie aus welchen Nodes und Laufzeitumgebungen Ihre Produktivumgebung besteht. Nutzen Sie Stereotypen, um Nodes und Laufzeitumgebungen zu klassifizieren, beispielsweise «AppServer» oder «JRE». Stellen Sie auch dar, welche Artefakte auf welche Nodes deployt bzw. in welchen Laufzeitumgebungen geladen werden.
+
+[plantuml]
+[[fig:deployment]]
+.Deployment
+----
+node Browser <<client>>
+node Kundensystem <<client>>
+node Load_Balancer <<load_balancer>>
+node UIServer <<app_server>> {
+    node JVM as JVM1 {
+        artifact parcerui.jar
+        artifact parcer.jar as parcer.jar1
+    }
+}
+node APIServer <<app_server>> {
+    node JVM as JVM2 {
+        artifact parcerapi.jar
+        artifact parcer.jar as parcer.jar2
+    }
+}
+node DBServer <<db_server>>
+database DBStorage
+
+Browser -- Load_Balancer: https 
+Kundensystem -- Load_Balancer: https
+Load_Balancer -- UIServer: http
+Load_Balancer -- APIServer: http
+UIServer -- DBServer: SQLNet
+APIServer -- DBServer: SQLNet
+DBServer -- DBStorage: SAN
+----

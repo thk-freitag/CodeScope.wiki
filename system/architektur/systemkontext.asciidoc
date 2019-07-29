@@ -5,10 +5,10 @@ NOTE: Modellieren Sie hier Ihr System als eine einzige, nicht weiter aufgebroche
 [[Systemkontext]]
 .Systemkontext
 ----
-component Parcer <<system>>
-interface Parcer_WebUI <<HTTP>>
+component Parcer <<system>> #lightgreen
+interface Parcer_WebUI <<HTTP>> #lightgreen
 Parcer_WebUI -down- Parcer
-interface Parcer_WebAPI <<HTTP>>
+interface Parcer_WebAPI <<HTTP>> #lightgreen
 Parcer_WebAPI -down- Parcer
 
 component Geschaeftskundenportal <<system>>
