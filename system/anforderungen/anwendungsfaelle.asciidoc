@@ -50,57 +50,7 @@ Beschreibung:: Ein Versandauftrag wird über die WebUI von Parcer wie folgt erze
 1. zusätzliche Services wählen
 1. eventuelle Fehler korrigieren
 
-NOTE: In Meilenstein 2 sollten Sie die Beschreibungen verfeinern und Bezug auf die Beschreibungen im <<Abschnitt Systemkontext>> und <<Abschnitt Systemkomponenten>> nehmen. Verwenden Sie dazu insbesondere Diagramm-Notationen, die Sie aus Software-Engineering kennen.
 
-[plantuml]
-[[fig:createShipment]]
-.Sequenz zur Anlage eines Versandauftrags
-----
--> Browser
-box Parcer 
-    participant WebUI
-    participant ShipmentService
-    participant ProductModel
-    participant ShipmentDataAccess
-end box
-Browser -> WebUI: submit ShipmentOrderData
-WebUI -> ShipmentService: createShipment(sod)
-ShipmentService -> ProductModel: validate(sod) 
-ProductModel --> ShipmentService: validity
-alt is valid
-    ShipmentService -> ProductModel: enrich(sop)
-    ProductModel --> ShipmentService: esop
-    ShipmentService -> ShipmentDataAccess: store(esop)
-    ShipmentService -> WebUI: labelURL
-    WebUI -> Browser: success page with label URL
-else is not valid
-    ShipmentService --> WebUI: error
-    WebUI -> Browser: redirect to page with wrong data
-end
-<-- Browser
-----
-
-NOTE: Vergessen Sie nicht, Ihre Diagramm textuell zu erläutern. 
-
-In der <<fig:createShipment,Abbildung oben>> ist der Ablauf zur Anlage eine Versandauftrags dargestellt. Die eingangs dargestellten Schritte finden im Wesentlichen vorher in der Interaktion des Kundenusers mit dem Browser statt. Sollten nicht valide Daten (`ShipmentOrderData`) and Parcer übermittelt werden, so antwortet Parcer mit einem Redirect auf die Eingabeseite mit den fehlerhalften Daten, so dass sie dort korrigiert werden können.
-
-NOTE: Manche Erläuterungen wie die Folgenden passen nicht genau unter einen Anwendungsfall sondern unter keinen oder mehrere gleichgut. Verweisen Sie in der Beschreibung dann auf andere Anwendungsfälle.
-
-[plantuml]
-[[fig:Auftragsstatus]]
-.Mögliche Zustände eines Versandauftrags
-----
-hide empty description
-[*] --> unvollständig
-unvollständig --> vollständig: submit [valide] / speichern
-unvollständig --> unvollständig: submit [nicht valide] / speichern
-vollständig --> vollständig: submit [valide] / speichern
-vollständig -->  unvollständig: submit [nicht valide] / speichern
-vollständig --> gedruckt: drucken / speichern
-gedruckt --> [*]
-----
-
-In der <<fig:Auftragsstatus,vorherigen Abbildung>> sind die Zustände, die ein Versandauftrag annehmen kann und mögliche Übergänge dargestellt. Ein Versandauftrag gilt dabei als `unvollständig`, wenn Pflichtangaben fehlen oder diese nicht valide sind. Somit ist ein leerer Versandauftrag bei Erzeugung zunächst `unvollständig`, kann aber beim `submit` valider Pflichtangaben `vollständig` werden. Dann kann man den Versandauftrag `drucken`, wonach er im Zustand `gedruckt` ist. 
 
 === [[LF02]] /LF02/ PDF-Label erzeugen
 
