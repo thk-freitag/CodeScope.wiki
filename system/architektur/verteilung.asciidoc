@@ -40,7 +40,7 @@ NOTE: Beschreiben Sie hier mittels eines UML-Verteilungsdiagramms, wie aus welch
 ----
 node Browser <<client>>
 node Kundensystem <<client>>
-node Load_Balancer <<load_balancer>>
+node Reverse_Proxy <<web_server>>
 node UIServer <<app_server>> {
     node JVM as JVM1 {
         artifact parcerui.jar
@@ -56,11 +56,13 @@ node APIServer <<app_server>> {
 node DBServer <<db_server>>
 database DBStorage
 
-Browser -- Load_Balancer: https 
-Kundensystem -- Load_Balancer: https
-Load_Balancer -- UIServer: http
-Load_Balancer -- APIServer: http
+Browser -- Reverse_Proxy: https 
+Kundensystem -- Reverse_Proxy: https
+Reverse_Proxy -- UIServer: http
+Reverse_Proxy -- APIServer: http
 UIServer -- DBServer: SQLNet
 APIServer -- DBServer: SQLNet
 DBServer -- DBStorage: SAN
 ----
+
+Aus dem <<fig:Deployment, obigen Deploymentdiagramm>> ist ersichtlich, dass sowohl die WebUI für `Browser` als auch die WebAPI für `Kundensysteme` von einem Endpoint bedient werden, der über einen `Reverse-Proxy` realisiert wird. Diesre `Reverse-Proxy` terminiert die TLS-Verschlüsselung. Anhand der Request-URLentscheidet der `Reverse-Proxy`, ob es sich um einen WebUI- oder WebAPI-Request handelt und leitet den Request an den `UIServer` bzw. `APIServer` weiter, auf dem zusätzlich das Artefakt `parcerui.jar` bzw. `parcerapi.jar` deployt ist. Beide `app_server` verwenden eine gemeinsame Datenbank, bestehend aus einem `DBServer`, der Datenbankobjekte in einem per `SAN` angebundenen `Storage` speichert.
