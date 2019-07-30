@@ -1,0 +1,5 @@
+:stylesheet: asciidoctor.css
+:sectnums:
+include::system/anforderungen.adoc[]
+
+include::system/architektur.adoc[]

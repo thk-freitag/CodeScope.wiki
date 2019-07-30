@@ -1,0 +1,12 @@
+:sectnums:
+include::anforderungen/uebersicht.adoc[]
+
+include::anforderungen/akteure.adoc[]
+
+include::anforderungen/anwendungsfaelle.adoc[]
+
+include::anforderungen/daten.adoc[]
+
+include::anforderungen/qualitaetsanforderungen.adoc[]
+
+include::anforderungen/randbedingungen.adoc[]
