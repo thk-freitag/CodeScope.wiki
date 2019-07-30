@@ -1,37 +1,62 @@
 == Qualitätsanforderungen
-NOTE: Beschreiben Sie hier, welche Qualitätsanforderungen für Ihr System besonders wichtig sind in den Stufen "sehr unwichtig", "unwichtig", "mittel", "wichtig" und "sehr wichtig". Beachten Sie dabei, dass eine Bewertung mit "sehr wichtig" in allen Kategorien unrealistisch ist. Sollte für Ihr System die üblichen Qualitätsanforderungen bzgl. einer Kategorie gelten, so bewerten Sie sie mit "mittel".
-Begünden Sie Ihre Bewertung jeweils. (Bei einer Bewertung von "mittel" kann die Begründung mit Verweis auf die "üblichen Anforderungen" im Wesentlichen entfallen.)
+NOTE: Beschreiben und klassifizieren Sie hier die Qualitätsanforderungen Ihres Systems. 
 
-=== /LQ01/ Wartbarkeit und Evolvierbarkeit
+[[sec:LQ01]]
+=== /LQ01/ Verarbeitungszeit eines Requests zur Versanddatenerzeugung
 [horizontal]
-Bewertung:: hoch
-Begründung:: Parcer ist ein wesentlicher Verkaufkanal für die Paketversand-Sparte des Logistikkonzerns. Häufige Produktinnovationen müssen zügig in Parcer umgesetzt werden können.  
+Kategorie:: Performance / Antwortszeit
+Beschreibung:: 99% aller Aufrufe an die API zur Erzeugung eines Versandauftrags müssen in weniger als 100ms verarbeitet werden.
 
-=== /LQ02/ Performance
+[[sec:LQ02]]
+=== /LQ02/ Durchsatz von Requests zur Versanddatenerzeugung
 [horizontal]
-Bewertung:: mittel
-Begründung:: Die Anforderunen an die Performance (Antwortszeiten, Durchsatz, Skalierbarkeit) von Parcer entsprechen den durchschnittlichen Anforderungen an B2C-Web-Applikationen
+Kategorie:: Performance / Durchsatz
+Beschreibung:: Parcer muss einen Workload von 200 Requests zur Erzeugung von Versandaufträgen pro Sekunde ohne Verschlechterung der Antwortzeiten je Request verarbeiten können.
 
-=== /LQ03/ Verfügbarkeit
+[[sec:LQ03]] 
+=== /LQ03/ Speicherkapazität für Versandaufträge
 [horizontal]
-Bewertung:: hoch
-Begründung:: Versandprozesse von Kunden (Versendern) werden gestört, wenn Parcer nicht verfügbar.
+Kategorie:: Performance / Kapazität
+Beschreibung:: Parcer muss 100.000.000.000 Versandaufträge speichern können.
 
-=== /LQ04/ Richtigkeit
+[[sec:LQ04]] 
+=== /LQ04/ Skalierbarkeit bei schwankenden Workloads
 [horizontal]
-Bewertung:: hoch
-Begründung:: Die Verarbeitung von Versandaufträgen muss zu 100% korrekt erfolgen, da hiervon die korrekte Zustellung der jeweiligen Paketsendung als auch die korrekte Abrechnung des Versandauftrags abhängt.
+Kategorie:: Performance / Skalierbarkeit
+Beschreibung:: Parcer muss auf eine langfristige Zunahme und saisonale Schwankungen im Workload durch automatische horizontale Skalierung reagieren können. 
 
-=== /LQ05/ Sicherheit
+[[sec:LQ05]]
+=== /LQ05/ Robustheit gegen Ausfall des Geschäftskundenportals
 [horizontal]
-Bewertung:: mittel
-Begründung:: Die Sicherheitsanforderungen an Parcer bewegen sich im üblichen Rahmen einer multimandantenfähigen B2C-Web-Applikation.
+Kategorie:: Verlässlichkeit / Robustheit
+Beschreibung:: Parcer muss über die API aufrufbar sein, selbst wenn das Geschäftskundenportal ausfällt und insbesondere keine Vertragsdaten liefern kann.
 
-=== /LQ06/ Benutzbarkeit (Usability)
-Bewerung:: hoch
-Begründung:: Parcer ist ein wesentlicher Bestandteil in den Versandprozessen auf Kundenseite. Die Erwartungen der Kunden an eine intuitive wie effiziente Bedienung sind dementsprechend hoch. Beispielsweise sollte es möglich sein, Versandaufträge rein mit der Tastatur einzugeben und dabei den Fokus auf einzelne Eingabefelder mittels Tabulaturtaste in sinnvoller Reihenfolge zu wechseln.
+[[sec:LQ06]]
+=== /LQ06/ Verfügbarkeit
+[horizontal]
+Kategorie:: Verlässlichkeit / Verfügbarkeit
+Beschreibung:: Parcer muss zu 99.99% verfügbar sein, d.h. in Summe nicht mehr als 52 Minuten pro Jahr nicht-verfügbar.
 
-(und so weiter)
+[[sec:LQ07]]
+=== /LQ07/ Konsistenz von Versandaufträgen vs. Vertragsdaten
+[horizontal]
+Kategorie:: Verlässlichkeit / Konsistenz
+Beschreibung:: Bei Änderungen von Vertragsdaten im Geschäftskundenportal müssen diese innerhalb von 10 Minuten nach Änderung bei neuen, betroffenen Versandaufträgen berücksichtig werden.
 
+[[sec:LQ08]]
+=== /LQ08/ Nachvollziehbarkeit von User-Interaktionen
+[horizontal]
+Kategorie:: Wartbarkeit / Nachvollziehbarkeit
+Beschreibung:: Interaktionen von Usern mit Parcer müssen aus einem Logging nachvollziebar sein.
 
+[[sec:LQ09]]
+=== /LQ09/ Deployment fachlicher Änderungen
+[horizontal]
+Kategorie:: Wartbarkeit / Änderbarkeit
+Beschreibung:: Änderungen an bestehenden Oberflächentexten müssen konfigurativ durchführbar sein, d.h. ohne Einfluss auf die Verfügbarkeit im laufenden Betrieb von Parcer durchgeführt werden können.
 
+[[sec:LQ10]]
+=== /LQ10/ Two-Factor-Login für Kundenadministratoren
+[horizontal]
+Kategorie:: Sicherheit
+Beschreibung:: Kundenadministratoren müssen sich über einen Two-Factor-Login-Verfahren authentifizieren.
