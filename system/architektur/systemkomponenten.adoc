@@ -58,7 +58,7 @@ Verantwortlichkeit::
 Die Komponente `WebAPI` in <<fig:systemkomponenten>> dient zur Kommunikation mit dem Kunden, d.h. HTTP-Requests werden von dieser Komponente geparst und an `IShipmentService` weitergereicht sowie aus Rückgabewerten von `IShipmentService` HTTP-Responses im JSON-Format generiert.
 Schnittstelle `Parcer_WebAPI`::
 Realisierung:: Die Komponente wird in großen Teilen aus einer http://spec.openapis.org/oas/v3.0.2[OpenAPI]-Spezifikation mittels https://swagger.io[Swagger] generiert. Das Generat ist ein Menge von Java-Klassen in Packages mit Präfix `de.thk.parcer.webui`. Die Klassen innerhalb von `de.thk.parcer.webui.contoller` werden manuell angepasst und greifen auf `IShipmentService` zu.
-Diese Schnittstelle wird im <<../spezifikation/api.asciidoc,API-Spezifikationsdokument>> näher beschrieben.  
+Diese Schnittstelle wird im <<../spezifikation/api.adoc,API-Spezifikationsdokument>> näher beschrieben.  
 
 (...)
 
