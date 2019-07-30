@@ -1,0 +1,12 @@
+:sectnums:
+include::anforderungen/uebersicht.asciidoc[]
+
+include::anforderungen/akteure.asciidoc[]
+
+include::anforderungen/anwendungsfaelle.asciidoc[]
+
+include::anforderungen/daten.asciidoc[]
+
+include::anforderungen/qualitaetsanforderungen.asciidoc[]
+
+include::anforderungen/randbedingungen.asciidoc[]
