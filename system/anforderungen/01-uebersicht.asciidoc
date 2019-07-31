@@ -1,11 +1,14 @@
+[[sec:produktuebersicht]]
 == Produktübersicht
 NOTE: In diesem Abschnitt sollen Sie das zu entwickelnde Produkt grob umschreiben. Gehen Sie von der Beschreibung im SYP-Projektkatalog aus und verfeinern sie diese nach Ihrem ersten Gespräch mit Ihrem Betreuer. (Für Absolventen des Software-Praktikums (SWP): Dieser Abschnitt entspricht in etwa dem Abschnitt `Lastenheft/Produkteinsatz`)
 
+[[sec:einsatzzweck]]
 === Einsatzzweck
 NOTE: Stellen Sie hier den fachlichen Zweck Ihres Systems dar ohne dabei auf die technische Realisierung einzugehen.
 
 Parcer steht für **Parc**el S**er**vices und ist ein Versandlogistik-System, das Versandkunden eines Logistikdienstleisters nutzen, um Pakete für den Versand vorzubereiten. Es unterstützt die Anlage von Versandaufträgen, die Validierung von Adressen und die Erzeugung von Versand-Labels als PDF.
 
+[[sec:technik]]
 === Technik
 NOTE: Umreißen Sie kurz die grobe geplante technische Realisierung, damit der Leser ein grobe Vorstellung davon hat, ob es sich um ein Web-Applikation mit Web-UI und/oder Web-API, eine native Smartphone-Applikation, eine native Desktop-Applikation oder um ein eingebettetes System handelt. Schreiben Sie des Weiteren, ob es sich um eine Neuentwicklung oder um eine Erweiterung eines bestehenden Systems handelt. In diesem Fall oder wenn Ihr System sehr eng mit einem bestehenden integriert wird, ist es sinnvoll dieses andere System an dieser Stelle kurz zu nennen. 
 

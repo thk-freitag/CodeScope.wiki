@@ -1,3 +1,4 @@
+[[sec:anwendungsfaelle]]
 == Anwendungsfälle
 NOTE: Stellen Sie in diesem Abschnitt die Funktionen Ihres Systems mittels eines (oder mehrerer) UML-Anwendungsfalldiagramms dar. Vergeben Sie in diesem Anwendungsfalldiagramm IDs wie z.B. ```LF05``` und eine kurze, sprechende Beschreibung (Nomen + Verb). (Für Absolventen des Software-Praktikums (SWP): Dieser Abschnitt entspricht dem Abschnitt `Lastenheft/Produktübersicht` und `Lastenheft/Produktfunktionen`)
 
@@ -37,7 +38,8 @@ Kundenadministrator .> (Kundenuser anlegen)
 Kundenuser .> (Authentifizieren)
 ----
 
-=== [[LF01]] /LF01/ Versandauftrag erstellen
+[[LF01]]
+=== /LF01/ Versandauftrag erstellen
 NOTE: Beschreiben Sie die einzelnen Anwendungsfälle jeweils in einem Unterabschnitt wie diesem. Unten stehender Text enthält eine Beschreibung in der Genauigkeit, wie er nach Meilenstein 1 erwartet wird.
 
 [horizontal]
@@ -51,8 +53,8 @@ Beschreibung:: Ein Versandauftrag wird über die WebUI von Parcer wie folgt erze
 1. eventuelle Fehler korrigieren
 
 
-
-=== [[LF02]] /LF02/ PDF-Label erzeugen
+[[LF02]]
+=== /LF02/ PDF-Label erzeugen
 
 [horizontal]
 Priorität:: Muss

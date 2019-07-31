@@ -1,7 +1,7 @@
 [[sec:systemkomponenten]]
 == Systemkomponenten
 
-NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das in <<Systemkontext>> noch durch eine einzelne Komponente repräsentiert wurde. 
+NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das in <<sec:systemkontext>> noch durch eine einzelne Komponente repräsentiert wurde. 
 
 [plantuml]
 [[fig:systemkomponenten]]

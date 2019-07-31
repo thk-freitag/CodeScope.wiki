@@ -1,2 +1,12 @@
 :sectnums:
-include::architektur/systemkontext.asciidoc[]
+:toc:
+
+[[sec:architektur]]
+
+include::architektur/01-systemkontext.asciidoc[]
+
+include::architektur/02-systemkomponenten.asciidoc[]
+
+include::architektur/03-laufzeitsicht.asciidoc[]
+
+include::architektur/04-verteilung.asciidoc[]

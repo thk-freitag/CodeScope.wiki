@@ -1,12 +1,18 @@
 :sectnums:
-include::anforderungen/uebersicht.asciidoc[]
+:toc:
 
-include::anforderungen/akteure.asciidoc[]
+[[sec:anforderungen]]
+= Anforderungen
 
-include::anforderungen/anwendungsfaelle.asciidoc[]
+include::./anforderungen/01-uebersicht.asciidoc[]
 
-include::anforderungen/daten.asciidoc[]
+include::./anforderungen/02-akteure.asciidoc[]
 
-include::anforderungen/qualitaetsanforderungen.asciidoc[]
+include::./anforderungen/03-anwendungsfaelle.asciidoc[]
 
-include::anforderungen/randbedingungen.asciidoc[]
+include::./anforderungen/04-daten.asciidoc[]
+
+include::./anforderungen/05-qualitaetsanforderungen.asciidoc[]
+
+include::./anforderungen/06-randbedingungen.asciidoc[]
+
