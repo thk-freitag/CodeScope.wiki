@@ -1,7 +1,8 @@
-=== Verteilung
+[[sec:verteilung]]
+= Verteilung
 
 [[sec:buildartefakte]]
-==== Build-Artefakte
+== Build-Artefakte
 NOTE: Beschreiben Sie hier, welche Build-Artefakte relevant für Ihr System sind, d.h. auf verschiedene Stages (insb. Produktionsumgebung) deployt werden müssen. Stellen Sie insbesondere dar, welche Build-Artefakte welche <<komponenten.asciidoc, komponenten>> beinhalten. Ein UML-Verteilungsdiagramm bietet sich hierfür an.
 
 [plantuml]
@@ -31,7 +32,7 @@ artifact ddl.sql
 
 
 [[sec:deployment]]
-==== Deployment
+== Deployment
 NOTE: Beschreiben Sie hier mittels eines UML-Verteilungsdiagramms, wie aus welchen Nodes und Laufzeitumgebungen Ihre Produktivumgebung besteht. Nutzen Sie Stereotypen, um Nodes und Laufzeitumgebungen zu klassifizieren, beispielsweise «AppServer» oder «JRE». Stellen Sie auch dar, welche Artefakte auf welche Nodes deployt bzw. in welchen Laufzeitumgebungen geladen werden.
 
 [plantuml]

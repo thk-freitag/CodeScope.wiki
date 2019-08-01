@@ -1,9 +1,10 @@
 [[sec:testprotokoll]]
-== Testprotokoll
+= Testprotokoll
+
 NOTE: Beschreiben Sie hier Testfälle und -ergebnisse. Sie können die Testfall-Spezifiation von einzelnen Testdurchführungen trennen. Letztlich reicht hier aber das Protokoll der letzten Testdurchführung vor der Übergabe an den Betreuer. Sollten Sie Ihre Tests automatisieren, können Sie an dieser Stelle auch auf generierte Reports verweisen.
 
 [[TF01]]
-=== /TF01/ Anlage eines validen Versandauftrags
+== /TF01/ Anlage eines validen Versandauftrags
 [horizontal]
 Anwendungsfall:: <<../anforerungen/anwendungsfaelle.asciidoc#LF01,/LF01/>>
 Beschreibung:: Folgende Schritte sind auszuführen

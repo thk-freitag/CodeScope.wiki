@@ -1,10 +1,10 @@
 [[sec:laufzeitsicht]]
-=== Laufzeitsicht
+= Laufzeitsicht
 
 NOTE: Schildern Sie in diesem Abschnitt typische Abläufe zur Laufzeit Ihres Systems. Verwenden Sie hierzu beispielsweise UML-Sequenzdiagramme oder UML-Aktivitätsdiagramme.
 
 [[sec:createShipment]]
-==== Anlage eines Versandauftrags
+== Anlage eines Versandauftrags
 [plantuml]
 [[fig:createShipment]]
 .Sequenz zur Anlage eines Versandauftrags

@@ -1,5 +1,6 @@
 [[sec:akteure]]
-=== Akteure
+= Akteure
+
 NOTE: Stellen Sie die Nutzergruppen Ihres System dar.
 
 Kundenuser::

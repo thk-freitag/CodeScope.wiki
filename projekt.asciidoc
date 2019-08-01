@@ -7,6 +7,8 @@
 [[sec:projekt]]
 = Projekt
 
-include::projekt/01-zeitplanung.asciidoc[]
-include::projekt/02-verantwortungsbereiche.asciidoc[]
-include::projekt/03-testprotokoll.asciidoc[]
+include::projekt/01-zeitplanung.asciidoc[leveloffset=+1]
+
+include::projekt/02-verantwortungsbereiche.asciidoc[leveloffset=+1]
+
+include::projekt/03-testprotokoll.asciidoc[leveloffset=+1]
