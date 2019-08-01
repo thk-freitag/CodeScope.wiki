@@ -1,0 +1,81 @@
+:experimental: // for keyboard shortcuts with kbd:
+= Home
+
+Das Wiki in diesem Projekt `doctemplate` dient als Vorlage für die bewertungsrelevante Dokumentation von Projekten in der Lehrveranstaltung "Systementwurfspraktikum" im Studiengang "Technische Informatik (Bachelor)". Im Folgenden wird erläutert, wie Sie basierend auf dieser Vorlage ein eigenes Wiki zwecks Dokumentation erstellen und pflegen können.
+
+In GitLab gibt es pro Projekt immer zwei Git-Repositories: das "eigentliche" Source-Code-Repository zum Versionieren von insbesondere Source-Code und ein begleitendes Wiki-Repository zum Versionieren von Dokumentation. Wiki-Inhalte (inkl. dieser Datei) sind also nichts weiter als Dateien, die in einem Git-Repository versioniert werden. 
+
+Bei den Dateien handelt es sich um Textdateien im http://asciidoc.org[AsciiDoc]-Format. Ähnlich wie https://markdown.de[Markdown] können die Textdateien mit jedem beliebigen Texteditor editiert werden. Das Markup (Links, Überschriften etc.) wird dabei im Text durch bestimmte syntaktische Konstrukte erzeugt. Beispielsweise werden Überschriften `=` vorangestellt, um sie als Überschriften auszuzeichnen.
+
+== Clonen des doctemplate.wikis
+Um sich mit der Struktur und der Editierung von AsciiDoc-Dateien vertraut zu machen, sollten Sie das Wiki-Repository des Projekts `doctemplate` clonen (im Folgenden `doctemplate.wiki` genannt).
+```
+git clone ssh://git@gerona.nt.fh-koeln.de:10022/syp/doctemplate.wiki.git
+```
+
+Die Asciidoc-Dateien enthalten Hinweise und Beispiele, wie Sie Ihr System dokumentieren sollten. Die Beispiele beschreiben eine hypothetische Web-Applikation `Parcer`.
+
+WARNING: In manchen Abschnitten wird nur ein Beispielfall dargestellt. Das bedeutet *nicht*, dass bei Ihrem System nicht (viel) mehr Fälle zu beschreiben sind!
+
+NOTE: Sie können zwar nach Belieben lokale Änderungen an den Dateien im doctemplate.wiki durchführen und committen aber aus naheliegenden Gründen nicht pushen.
+
+== doctemplate.wiki in Visual Studio Code öffnen
+Installieren Sie https://code.visualstudio.com/[Visual Studio Code] (VS Code). 
+
+Starten Sie VS Code anschließend mit diesem lokal geclonten `doctemplate.wiki`:
+```
+code doctemplate.wiki
+```
+
+== Extensions installieren
+Öffnen Sie in VS Code den _Quick-Open_-Dialog mittels kbd:[Ctrl+P] und geben Sie dort
+```
+ext install joaompinto.asciidoctor-vscode
+```
+ein. Hierüber wird die AsciiDoc-Extension installiert. 
+
+Die PlantUML-Extension können Sie auf gleichem Wege installieren:
+```
+ext install plantuml
+```
+Öffnen Sie mittels kbd:[Ctrl+,] die User-Settings und schalten Sie per Klick auf `{}` (oben rechts) auf die JSON-Ansicht um. Ergänzen Sie sie um folgende Einstellungen:
+```
+    "asciidoc.preview.attributes": {
+        "plantuml-server-url": "http://plantuml.com/plantuml"
+    },
+    "asciidoc.preview.useEditorStyle": false,
+    "asciidoc.preview.scrollEditorWithPreview": false
+```
+
+== AsciiDoc-Dateien editieren
+Öffnen Sie die AsciiDoc-Datei `system/01_anforderungen/03_anwendungsfaelle.asciidoc`. Für Details zur AsciiDoc-Syntax sei auf die https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/[AsciiDoc Syntax Quick Reference] und für mehr Details auf das https://asciidoctor.org/docs/user-manual/[Asciidoc User Manual] verwiesen.
+
+== PlantUML-Abschnitte
+Die (UML-)Diagramme im Template sind mittels http://plantuml.com[PlantUML] erstellt, d.h. sie werden aus Textabschnitten in den Asciidoc-Dateien erzeugt, die mit `[plantuml]` markiert sind. Bitte verwenden Sie PlantUML nach Möglichkeit. Sollten Sie damit trotz Bemühen nicht die gewünschten Ergebnisse erzeugen können, können Sie auch https://asciidoctor.org/docs/user-manual/#images[Bilddateien inkludieren].   
+
+== Gerenderte Views
+
+=== VS Code Preview
+Wenn Sie in VS Code eine AsciiDoc-Datei geöffnet haben, können mittels kbd:[Ctrl+K] kbd:[V] eine Preview in einem seitlichen Tab öffnen. Wie Sie sehen, wird die Preview reaktiv aktualisiert, wenn Sie die AsciiDoc-Datei ändern.
+
+=== GitLab
+Der letzte gepushte Stand eines Wikis wird von GitLab direkt gerendert, wenn Sie das Wiki (s. https://gerona.nt.fh-koeln.de/gitlab/syp/doctemplate/wikis/home[doctemplate.wiki]) aufrufen. Die Datei- und Verzeichnisstruktur sehen Sie dabei rechts.
+
+Das Rendering in GitLab ist nicht ganz optimal, reicht aber aus, damit Teammitglieder und der jeweilige Betreuer einen schnellen Einblick in die Dokumentation bekommen können.
+
+NOTE: Die Dateien `projekt.asciidoc` und `system.asciidocs` bestehen nur aus `include`-Direktiven. Sie werden in GitLab leider aktuell nicht richtig angezeigt. 
+
+=== PDF-Export
+Sie können gerenderte AsciiDoc-Dateien in PDF konvertieren. Öffnen Sie dazu in VS Code die betreffende Datei, öffnen Sie die _Command Palette_ mittels kbd:[Ctrl+Shift+P] und wählen Sie dort `AsciiDoc: Export document as PDF` aus.
+
+Da die Dokumentation zur Verringerung der Merge-Konflikt-Wahrscheinlichkeit auf viele kleine AsciiDoc-Dateien aufgeteilt ist, sollten Sie PDFs vorzugsweise aus `system.asciidoc` und `projekt.asciidoc` erzeugen. Diese beiden Dateien aggregieren alle Dateien in sinnvoller Reihenfolgen, die zur Dokumentation Ihres Systems bzw. Projeks dienen. Sollten Sie weitere Asciidoc-Dateien oder Verzeichnisse hinzufügen, löschen oder umbenennen, müssen Sie diese Dateien anpassen.
+
+== Clonen Ihres Team-Wikis
+Das Wiki in Ihrem GitLab-Projekt besitzt bereits die Struktur (Verzeichnisse, Dateien und Überschriften in Dateien) des doctemplate.wiki, jedoch ohne die eigentlichen Inhalte. 
+
+Sie können die Asciidoc-Dateien im Wiki-Repository in GitLab über den `Edit`-Button direkt editieren. Es wird aber empfohlen und im Folgenden davon ausgegangen, dass Sie das Wiki-Git-Repository clonen und AsciiDoc-Dateien lokal editieren.
+
+Sie können Ihr Wiki-Repository folgendermaßen clonen, wobei die Segmente `ws19` und `team99` anzupassen sind.
+```
+git clone ssh://git@gerona.nt.fh-koeln.de:10022/syp/ws19/team99.wiki.git
+```
