@@ -1,4 +1,4 @@
-== Datenschema
+=== Datenschema
 NOTE: Detaillieren Sie hier die Attribute und Zusammenhänge der Daten, die Sie zuvor identifiziert haben. Nutzen Sie hierzu UML-Klassendiagramme, Entity-Relationsshipdiagramme oder andere geeignete Diagrammformen. Stellen Sie auch Daten dar, die ggf. in anderen Systemen gespeichert werden, aber mit den Daten ihres Systems zusammenhängen.
 
 [plantuml]

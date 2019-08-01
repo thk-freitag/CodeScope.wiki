@@ -1,11 +1,11 @@
-[[sec:systemkomponenten]]
-== Systemkomponenten
+[[sec:komponenten]]
+=== Komponente
 
 NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das in <<sec:systemkontext>> noch durch eine einzelne Komponente repräsentiert wurde. 
 
 [plantuml]
-[[fig:systemkomponenten]]
-.Systemkomponenten
+[[fig:komponenten]]
+.Komponenten
 ----
 left to right direction
 frame presentation {
@@ -53,16 +53,16 @@ NOTE: Beschreiben Sie in diesem Abschnitt die *Verantwortlichkeiten* der einzeln
 
 Details interner Schnittstellen (Methodensignaturen) müssen Sie in diesem Dokument nicht spezifizieren, sondern können auf anderweitig vorhandene Dokumentation (z.B. JavaDoc) verweisen.
 
-=== Komponente `WebAPI`
+==== Komponente `WebAPI`
 Verantwortlichkeit:: 
-Die Komponente `WebAPI` in <<fig:systemkomponenten>> dient zur Kommunikation mit dem Kunden, d.h. HTTP-Requests werden von dieser Komponente geparst und an `IShipmentService` weitergereicht sowie aus Rückgabewerten von `IShipmentService` HTTP-Responses im JSON-Format generiert.
+Die Komponente `WebAPI` in <<fig:komponenten>> dient zur Kommunikation mit dem Kunden, d.h. HTTP-Requests werden von dieser Komponente geparst und an `IShipmentService` weitergereicht sowie aus Rückgabewerten von `IShipmentService` HTTP-Responses im JSON-Format generiert.
 Schnittstelle `Parcer_WebAPI`::
 Realisierung:: Die Komponente wird in großen Teilen aus einer http://spec.openapis.org/oas/v3.0.2[OpenAPI]-Spezifikation mittels https://swagger.io[Swagger] generiert. Das Generat ist ein Menge von Java-Klassen in Packages mit Präfix `de.thk.parcer.webui`. Die Klassen innerhalb von `de.thk.parcer.webui.contoller` werden manuell angepasst und greifen auf `IShipmentService` zu.
 Diese Schnittstelle wird im <<../spezifikation/api.asciidoc,API-Spezifikationsdokument>> näher beschrieben.  
 
 (...)
 
-=== Komponente `LabelEngine`
+==== Komponente `LabelEngine`
 Verantwortlichkeit:: Die Komponente `LabelEngine` transformiert Versandauftrags-Daten, die als Menge von Key-Value-Paaren übergeben werden, in ein PDF-Dokument, das als Byte-Strom zurückgeliefert wird. Die Transformation bezieht dabei ein Template ein (HTML mit Handlebar-Placeholder zzgl. CSS), in das die Werte eingesetzt werden und das in ein PDF gedruckt wird. 
 Schnittstelle `ILabelEngine`:: s. Javadoc (kann man ggf. auch verlinken)
 Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
@@ -70,6 +70,6 @@ Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 (...)
 
 [[sec:serviceKomponenten]]
-===  «service»-Komponenten
+====  «service»-Komponenten
 Realsierung:: «service»-Komponenten sind überwiegend manuell in Java implementierte Komponenten. Mit einer solchen «service»-Komponenten `x` korrespondiert eine Menge von Packages mit dem gemeinsamen Präfix `de.thk.parcer.services.x`
 

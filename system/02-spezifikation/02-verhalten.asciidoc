@@ -1,7 +1,7 @@
-== Verhalten
-NOTE: In Meilenstein 2 sollten Sie die Beschreibungen verfeinern und Bezug auf die Beschreibungen im <<Abschnitt Systemkontext>> und <<Abschnitt Systemkomponenten>> nehmen. Verwenden Sie dazu insbesondere Diagramm-Notationen, die Sie aus Software-Engineering kennen.
+=== Verhalten
+NOTE: In Meilenstein 2 sollten Sie die Beschreibungen verfeinern und Bezug auf die Beschreibungen im <<Abschnitt Systemkontext>> und <<Abschnitt komponenten>> nehmen. Verwenden Sie dazu insbesondere Diagramm-Notationen, die Sie aus Software-Engineering kennen.
 
-=== Zustände eines Versandauftrags
+==== Zustände eines Versandauftrags
 [plantuml]
 [[fig:Auftragsstatus]]
 .Mögliche Zustände eines Versandauftrags

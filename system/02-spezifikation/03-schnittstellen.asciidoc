@@ -1,12 +1,12 @@
 [[sec:schnittstellen]]
-== Schnittstellen
+=== Schnittstellen
 
 [[sec:ui]]
-=== User Interface
+==== User Interface
 NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems. Je nach System sind unterschiedliche Darstellungformen geeignet. Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts.
 
-==== Erfassung einer Sendung
-In folgender Abbildung ist der Maskenablauf für die Erfassung einer Sendung skizziert (s. auch link:../anforderungen/03-anwendungsfaelle.asciidoc#LF01[LF01]). Erst ein `speichern` führt dazu, dass die Daten an den Parcer-Server übermittelt werden. Treten Validierungsfehler auf, so wird die Maske mit dem ersten Validierungsfehler zwecks Korrektur angezeigt. Ansonsten wird in einer abschließenden Maske ein Button dargestellt, über den das erzeugte PDF-Label heruntergeladen werden kann. 
+===== Erfassung einer Sendung
+In folgender Abbildung ist der Maskenablauf für die Erfassung einer Sendung skizziert (s. auch <<anforderungen/03-anwendungsfaelle.asciidoc#LF01,LF01>>. Erst ein `speichern` führt dazu, dass die Daten an den Parcer-Server übermittelt werden. Treten Validierungsfehler auf, so wird die Maske mit dem ersten Validierungsfehler zwecks Korrektur angezeigt. Ansonsten wird in einer abschließenden Maske ein Button dargestellt, über den das erzeugte PDF-Label heruntergeladen werden kann. 
 
 [plantuml]
 ----
@@ -73,5 +73,5 @@ Laden Sie Ihr Label herunter:
 (und so weiter)
 
 [[sec:api]]
-=== Application Programming Interface
+==== Application Programming Interface
 NOTE: Beschreiben Sie hier eventuell vorhandene, von Ihrem System angebotene, von externen Clients zugreifbare Schnittstellen zur Integration mit anderen Systemen. Sollten Sie bestimmte Tools (z.B. Swagger) für die Erstellung einer Schnittstellendokumentation verwenden, können Sie gerne auch darauf verweisen.

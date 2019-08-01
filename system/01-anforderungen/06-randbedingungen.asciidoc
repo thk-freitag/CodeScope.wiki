@@ -1,17 +1,17 @@
 [[sec:randbedinungen]]
-== Randbedingungen
+=== Randbedingungen
 NOTE: Stellen Sie hier weitere Anforderungen an Ihr System dar, die keine Funktionen im engeren Sinne darstellen aber trotzdem bei der Entwicklung beachtet werden müssen.
 
 [[LC01]]
-=== /LC01/ Betrieb in der Google Cloud
+==== /LC01/ Betrieb in der Google Cloud
 Aufgrund eines langlaufenden Rahmenvertrags zwischen dem Logistikdienstleister und Google soll Parcer produktiv in der Google Cloud betrieben werden. Dort verfügbare Services, wie beispielsweise Cloud SQL, sollen genutzt statt eigens aufgesetzt werden.
 
 [[LC02]]
-=== /LC02/ Continuous Delivery
+==== /LC02/ Continuous Delivery
 Parcer soll in einem "Continuous Delivery"-Ansatz weiterentwickelt werden. Daher ist eine entsprechende CICD-Umgebung aufzusetzen, die das Bauen neuer Releases, Regressionstesten und das Deployment in verschiedene Stages (inkl. Produktion) automatisiert.
 
 [[LC03]]
-=== /LC03/ Abruf von Kundenstammdaten aus dem Geschäftskundenportal
+==== /LC03/ Abruf von Kundenstammdaten aus dem Geschäftskundenportal
 Abrufe von Kundenstammdaten inkl. authentifizierungsrelevante User-Credentials aus dem Geschäftskundenportal müssen sparsam erfolgen, um die Stabilität des Geschäftskundenportals nicht zu gefährden. Wiederholte Logins in kurzer Abfolge sollen z.B. nicht zu wiederholten Aufrufen der entsprechenden API des Geschäftskundenportals führen.
 
 (und so weiter)

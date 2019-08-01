@@ -1,0 +1,12 @@
+:stylesheet: asciidoctor.css
+:sectnums:
+:toc:
+:toc-title: Inhaltsverzeichnis
+:toclevels: 4
+
+[[sec:projekt]]
+= Projekt
+
+include::projekt/01-zeitplanung.asciidoc[]
+include::projekt/02-verantwortungsbereiche.asciidoc[]
+include::projekt/03-testprotokoll.asciidoc[]

@@ -1,5 +1,42 @@
 :stylesheet: asciidoctor.css
 :sectnums:
-include::system/anforderungen.asciidoc[]
+:toc:
+:toc-title: Inhaltsverzeichnis
+:toclevels: 4
 
-include::system/architektur.asciidoc[]
+[[sec:system]]
+= Systemdokumentation
+
+[[sec:anforderungen]]
+== Anforderungen
+
+include::system/01-anforderungen/01-uebersicht.asciidoc[]
+
+include::system/01-anforderungen/02-akteure.asciidoc[]
+
+include::system/01-anforderungen/03-anwendungsfaelle.asciidoc[]
+
+include::system/01-anforderungen/04-daten.asciidoc[]
+
+include::system/01-anforderungen/05-qualitaetsanforderungen.asciidoc[]
+
+include::system/01-anforderungen/06-randbedingungen.asciidoc[]
+
+[[sec:spezifikation]]
+== Spezifikation
+include::system/02-spezifikation/01-datenschema.asciidoc[]
+
+include::system/02-spezifikation/02-verhalten.asciidoc[]
+
+include::system/02-spezifikation/03-schnittstellen.asciidoc[]
+
+[[sec:architektur]]
+== Architektur
+include::system/03-architektur/01-kontext.asciidoc[]
+
+include::system/03-architektur/02-komponenten.asciidoc[]
+
+include::system/03-architektur/03-laufzeitsicht.asciidoc[]
+
+include::system/03-architektur/04-verteilung.asciidoc[]
+
