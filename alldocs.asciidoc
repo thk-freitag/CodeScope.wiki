@@ -19,6 +19,7 @@ toc::[title=Inhaltsverzeichnis,levels=4]
 
 [[sec:system]]
 = System
+Dieser Dokumentteil dokumentiert das entwickelte System aus verschiedenen Blickwinkeln. 
 
 [[sec:anforderungen]]
 == Anforderungen
@@ -57,6 +58,7 @@ include::system/03_architektur/04_verteilung.asciidoc[leveloffset=+2]
 
 [[sec:projekt]]
 = Projekt
+Dieser Dokumentteil dokumentiert Details zur Projektdurchführung. 
 
 include::projekt/01_zeitplanung.asciidoc[leveloffset=+1]
 
