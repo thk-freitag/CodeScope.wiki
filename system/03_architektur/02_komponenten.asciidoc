@@ -1,7 +1,7 @@
 [[sec:komponenten]]
 = Komponente
 
-NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das in link:systemkontext#sec:systemkontext[Abschnitt Systemkontext] noch durch eine einzelne Komponente repräsentiert wurde. 
+NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das in link:kontext#sec:kontext[Abschnitt Systemkontext] noch durch eine einzelne Komponente repräsentiert wurde. 
 
 [plantuml]
 [[fig:komponenten]]
