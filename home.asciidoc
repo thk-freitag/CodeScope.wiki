@@ -78,12 +78,12 @@ Der letzte gepushte Stand eines Wikis wird von GitLab direkt gerendert, wenn Sie
 
 Das Rendering in GitLab ist nicht ganz optimal, reicht aber aus, damit Teammitglieder und der jeweilige Betreuer einen schnellen Einblick in die Dokumentation bekommen können.
 
-NOTE: Die Dateien `projekt.asciidoc` und `system.asciidocs` bestehen nur aus `include`-Direktiven. Sie werden in GitLab leider aktuell nicht richtig angezeigt. 
+NOTE: Die `alldocs.asciidocs` besteht nur aus `include`-Direktiven. Sie wird in GitLab leider aktuell nicht richtig angezeigt. 
 
 === PDF-Export
 Sie können gerenderte AsciiDoc-Dateien in PDF konvertieren. Öffnen Sie dazu in VS Code die betreffende Datei, öffnen Sie die _Command Palette_ mittels kbd:[Ctrl+Shift+P] und wählen Sie dort `AsciiDoc: Export document as PDF` aus.
 
-Da die Dokumentation zur Verringerung der Merge-Konflikt-Wahrscheinlichkeit auf viele kleine AsciiDoc-Dateien aufgeteilt ist, sollten Sie PDFs vorzugsweise aus `system.asciidoc` und `projekt.asciidoc` erzeugen. Diese beiden Dateien aggregieren alle Dateien in sinnvoller Reihenfolgen, die zur Dokumentation Ihres Systems bzw. Projeks dienen. Sollten Sie weitere Asciidoc-Dateien oder Verzeichnisse hinzufügen, löschen oder umbenennen, müssen Sie diese Dateien anpassen.
+Da die Dokumentation zur Verringerung der Merge-Konflikt-Wahrscheinlichkeit auf viele kleine AsciiDoc-Dateien aufgeteilt ist, sollten Sie PDFs vorzugsweise aus `alldocs.asciidoc`. Diese Datei aggregiert alle Dateien in sinnvoller Reihenfolgen, die zur Dokumentation Ihres Systems und Projeks dienen. Sollten Sie weitere Asciidoc-Dateien oder Verzeichnisse hinzufügen, löschen oder umbenennen, müssen Sie `alldocs.asciidoc` anpassen.
 
 == Clonen Ihres Team-Wikis
 Das Wiki in Ihrem GitLab-Projekt besitzt bereits die Struktur (Verzeichnisse, Dateien und Überschriften in Dateien) des doctemplate.wiki, jedoch ohne die eigentlichen Inhalte. 
