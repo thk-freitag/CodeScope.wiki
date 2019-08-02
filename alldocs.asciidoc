@@ -1,4 +1,3 @@
-:stylesheet: asciidoctor.css
 :sectnums:
 :toc: macro
 
@@ -9,12 +8,11 @@ System- und Projektdokumentation
 [horizontal]
 Team:: 99
 Mitglieder::
-* Babara Mustermann (bmusterm, barbara.mustermann@th-koeln.de)
-* Max Mustermann (mmusterm, max.mustermann@th-koeln.de)
-* Daniel Müller (dmueller, daniel.mueller@th-koeln.de)
+* Babara Schmidt (bschmidt, barbara.schmidt@smail.th-koeln.de)
+* Max Mustermann (mmusterm, max.mustermann@smail.th-koeln.de)
+* Daniel Müller (dmueller, daniel.mueller@smail.th-koeln.de)
 // hier wird letztlich die datetime zum Zeitpunkt der PDF-Erzeugung eingefügt
 Version vom:: {localdate}, {localtime}
-
 // bis hierhin auf jeden Fall anpassen
 
 toc::[title=Inhaltsverzeichnis,levels=4]
