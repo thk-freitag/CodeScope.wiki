@@ -62,7 +62,9 @@ Das Wichtigste zur Syntax ist:
 Für Details zur AsciiDoc-Syntax sei auf die https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/[AsciiDoc Syntax Quick Reference] und für mehr Details auf das https://asciidoctor.org/docs/user-manual/[Asciidoc User Manual] verwiesen.
 
 == PlantUML-Abschnitte
-Die (UML-)Diagramme im Template sind mittels http://plantuml.com[PlantUML] erstellt, d.h. sie werden aus Textabschnitten in den Asciidoc-Dateien erzeugt, die mit `[plantuml]` markiert sind. Bitte verwenden Sie PlantUML nach Möglichkeit. Sollten Sie damit trotz Bemühen nicht die gewünschten Ergebnisse erzeugen können, können Sie auch https://asciidoctor.org/docs/user-manual/#images[Bilddateien inkludieren].   
+Die (UML-)Diagramme im Template sind mittels http://plantuml.com[PlantUML] erstellt, d.h. sie werden aus Textabschnitten in den Asciidoc-Dateien erzeugt, die mit `[plantuml]` markiert sind. Bitte verwenden Sie PlantUML nach Möglichkeit. Sollten Sie damit trotz Bemühen nicht die gewünschten Ergebnisse erzeugen können, können Sie auch https://asciidoctor.org/docs/user-manual/#images[Bilddateien inkludieren], wie z.B. das folgende Logo:
+
+image:logo.svg[width=200px]
 
 == Gerenderte Views
 
