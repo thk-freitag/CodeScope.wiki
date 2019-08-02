@@ -6,7 +6,7 @@ NOTE: Beschreiben Sie hier Testfälle und -ergebnisse. Sie können die Testfall-
 [[TF01]]
 == /TF01/ Anlage eines validen Versandauftrags
 [horizontal]
-Anwendungsfall:: <<../anforerungen/anwendungsfaelle.asciidoc#LF01,/LF01/>>
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF01[/LF01/]
 Beschreibung:: Folgende Schritte sind auszuführen
 1. Login in WebUI mit Credentials test / test
 1. Navigation zur Sendungserfassung

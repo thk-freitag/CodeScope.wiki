@@ -30,7 +30,7 @@ Kundensystem .down.> Parcer_WebAPI: uses
 
 NOTE: Erläutern Sie die einzelnen Komponenten (Systeme) und exponierten Schnittstellen. Standardsysteme wie "Browser" müssen Sie nicht weiter erläutern.
 
-In Abbildung <<Systemkontext>> ist das System "Parcer" dargestellt inklusiver der Systeme, die direkt mit Parcer kommunizieren. Parcer verwendet eine 
+In <<fig:systemkontext,Abbildung Systemkontext>> ist das System "Parcer" dargestellt inklusiver der Systeme, die direkt mit Parcer kommunizieren. Parcer verwendet eine 
 
 == System Parcer
 Beschreibung:: Parcer ist das zu entwickelnde Versandlogistiksystem

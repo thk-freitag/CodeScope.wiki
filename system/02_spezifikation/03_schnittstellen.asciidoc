@@ -6,7 +6,7 @@
 NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems. Je nach System sind unterschiedliche Darstellungformen geeignet. Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts.
 
 === Erfassung einer Sendung
-In folgender Abbildung ist der Maskenablauf für die Erfassung einer Sendung skizziert (s. auch <<anforderungen/03-anwendungsfaelle.asciidoc#LF01,LF01>>. Erst ein `speichern` führt dazu, dass die Daten an den Parcer-Server übermittelt werden. Treten Validierungsfehler auf, so wird die Maske mit dem ersten Validierungsfehler zwecks Korrektur angezeigt. Ansonsten wird in einer abschließenden Maske ein Button dargestellt, über den das erzeugte PDF-Label heruntergeladen werden kann. 
+In folgender Abbildung ist der Maskenablauf für die Erfassung einer Sendung skizziert (s. auch link:../../01_anforderungen/03_anwendungsfaelle#LF01[LF01]. Erst ein `speichern` führt dazu, dass die Daten an den Parcer-Server übermittelt werden. Treten Validierungsfehler auf, so wird die Maske mit dem ersten Validierungsfehler zwecks Korrektur angezeigt. Ansonsten wird in einer abschließenden Maske ein Button dargestellt, über den das erzeugte PDF-Label heruntergeladen werden kann. 
 
 [plantuml]
 ----

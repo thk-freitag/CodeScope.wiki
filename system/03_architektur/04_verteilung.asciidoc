@@ -3,7 +3,7 @@
 
 [[sec:buildartefakte]]
 == Build-Artefakte
-NOTE: Beschreiben Sie hier, welche Build-Artefakte relevant für Ihr System sind, d.h. auf verschiedene Stages (insb. Produktionsumgebung) deployt werden müssen. Stellen Sie insbesondere dar, welche Build-Artefakte welche <<komponenten.asciidoc, komponenten>> beinhalten. Ein UML-Verteilungsdiagramm bietet sich hierfür an.
+NOTE: Beschreiben Sie hier, welche Build-Artefakte relevant für Ihr System sind, d.h. auf verschiedene Stages (insb. Produktionsumgebung) deployt werden müssen. Stellen Sie insbesondere dar, welche Build-Artefakte welche link:komponenten[Komponenten] beinhalten. Ein UML-Verteilungsdiagramm bietet sich hierfür an.
 
 [plantuml]
 [[fig:buildartefakte]]
