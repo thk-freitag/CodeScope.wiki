@@ -1,7 +1,7 @@
 [[sec:komponenten]]
 = Komponente
 
-NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das in link:kontext#sec:kontext[Abschnitt Systemkontext] noch durch eine einzelne Komponente repräsentiert wurde. 
+NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das im link:kontext#fig:kontext[Kontextdiagramm] noch durch eine einzelne Komponente repräsentiert wurde. 
 
 [plantuml]
 [[fig:komponenten]]
@@ -71,5 +71,5 @@ Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 
 [[sec:serviceKomponenten]]
 ==  «service»-Komponenten
-Realsierung:: «service»-Komponenten sind überwiegend manuell in Java implementierte Komponenten. Mit einer solchen «service»-Komponenten `x` korrespondiert eine Menge von Packages mit dem gemeinsamen Präfix `de.thk.parcer.services.x`
+Realisierung:: «service»-Komponenten sind überwiegend manuell in Java implementierte Komponenten. Mit einer solchen «service»-Komponenten `x` korrespondiert eine Menge von Packages mit dem gemeinsamen Präfix `de.thk.parcer.services.x`
 

@@ -14,7 +14,7 @@ Um sich mit der Struktur und der Editierung von AsciiDoc-Dateien vertraut zu mac
 git clone ssh://git@gerona.nt.fh-koeln.de:10022/syp/doctemplate.wiki.git
 ```
 
-Die Asciidoc-Dateien enthalten Hinweise und Beispiele, wie Sie Ihr System dokumentieren sollten. Die Beispiele beschreiben eine hypothetische Web-Applikation `Parcer`.
+Die Asciidoc-Dateien enthalten Hinweise als NOTE-Anmerkungen und Beispiele, wie Sie Ihr System dokumentieren sollten. Die Beispiele beschreiben eine hypothetische Web-Applikation `Parcer`.
 
 WARNING: In manchen Abschnitten wird nur ein Beispielfall dargestellt. Das bedeutet *nicht*, dass bei Ihrem System nicht (viel) mehr Fälle zu beschreiben sind!
 

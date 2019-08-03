@@ -30,7 +30,6 @@ parcer.jar ..> ProductModel: <<manifest>>
 artifact ddl.sql
 ----
 
-
 [[sec:deployment]]
 == Deployment
 NOTE: Beschreiben Sie hier mittels eines UML-Verteilungsdiagramms, wie aus welchen Nodes und Laufzeitumgebungen Ihre Produktivumgebung besteht. Nutzen Sie Stereotypen, um Nodes und Laufzeitumgebungen zu klassifizieren, beispielsweise «AppServer» oder «JRE». Stellen Sie auch dar, welche Artefakte auf welche Nodes deployt bzw. in welchen Laufzeitumgebungen geladen werden.

@@ -5,11 +5,11 @@ NOTE: Stellen Sie hier weitere Anforderungen an Ihr System dar, die keine Funkti
 
 [[LC01]]
 == /LC01/ Betrieb in der Google Cloud
-Aufgrund eines langlaufenden Rahmenvertrags zwischen dem Logistikdienstleister und Google soll Parcer produktiv in der Google Cloud betrieben werden. Dort verfügbare Services, wie beispielsweise Cloud SQL, sollen genutzt statt eigens aufgesetzt werden.
+Aufgrund eines langlaufenden Rahmenvertrags zwischen dem Logistikdienstleister und Google soll Parcer in der Google Cloud betrieben werden. Dort verfügbare Managed-Services, wie beispielsweise Cloud SQL, sollen genutzt statt eigens aufgesetzt werden.
 
 [[LC02]]
 == /LC02/ Continuous Delivery
-Parcer soll in einem "Continuous Delivery"-Ansatz weiterentwickelt werden. Daher ist eine entsprechende CICD-Umgebung aufzusetzen, die das Bauen neuer Releases, Regressionstesten und das Deployment in verschiedene Stages (inkl. Produktion) automatisiert.
+Parcer soll in einem "Continuous Delivery"-Ansatz weiterentwickelt werden. Daher ist eine entsprechende CICD-Umgebung aufzusetzen, die das Bauen neuer Releases, Regressionstests und das Deployment in verschiedene Stages (inkl. Produktion) automatisiert.
 
 [[LC03]]
 == /LC03/ Abruf von Kundenstammdaten aus dem Geschäftskundenportal

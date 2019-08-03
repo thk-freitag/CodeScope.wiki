@@ -36,5 +36,3 @@ end
 NOTE: Vergessen Sie nicht, Ihre Diagramm textuell zu erläutern. 
 
 In der <<fig:createShipment,Abbildung oben>> ist der Ablauf zur Anlage eine Versandauftrags dargestellt. Die eingangs dargestellten Schritte finden im Wesentlichen vorher in der Interaktion des Kundenusers mit dem Browser statt. Sollten nicht valide Daten (`ShipmentOrderData`) and Parcer übermittelt werden, so antwortet Parcer mit einem Redirect auf die Eingabeseite mit den fehlerhalften Daten, so dass sie dort korrigiert werden können.
-
-NOTE: Manche Erläuterungen wie die Folgenden passen nicht genau unter einen Anwendungsfall sondern unter keinen oder mehrere gleichgut. Verweisen Sie in der Beschreibung dann auf andere Anwendungsfälle.
