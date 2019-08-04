@@ -1,5 +1,5 @@
 [[sec:installation]]
-== Installation
+= Installation
 
 NOTE: Beschreiben Sie die nötigen Schritte, um ihr System von Grund auf zu installieren. Sie können an dieser Stelle auch auf eine ggf. vorhandene README-Datei im Wurzelverzeichnis des Source-Code-Repositories verweisen, in der Installationsschritte normalerweise beschrieben werden.
 
@@ -9,7 +9,7 @@ http://<host>:8080
 ```
 erreichbar.
 
-=== Installation über den Source-Code
+== Installation über den Source-Code
 Clonen Sie das Source-Code-Repository
 ```
 $ git clone https://gerona.nt.fh-koeln.de/gitlab/parcer.git
@@ -24,7 +24,7 @@ $ cd parcer.git
 $ ./mvnw spring:boot
 ```
 
-=== Installation über Docker
+== Installation über Docker
 Installieren Sie https://docker.io[Docker].
 
 Führen Sie `docker-compose` aus
