@@ -68,6 +68,8 @@ include::system/04_benutzer/02_administration.asciidoc[leveloffset=+2]
 
 include::system/04_benutzer/03_benutzung.asciidoc[leveloffset=+2]
 
+include::system/04_benutzer/04_entwicklung.asciidoc[leveloffset=+2]
+
 [[sec:projekt]]
 = Projekt
 Dieser Dokumentteil dokumentiert Details zur Projektdurchführung. 
