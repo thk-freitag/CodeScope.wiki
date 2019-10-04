@@ -90,7 +90,7 @@ Das Wiki in Ihrem GitLab-Projekt besitzt bereits die Struktur (Verzeichnisse, Da
 
 Sie können die Asciidoc-Dateien im Wiki-Repository in GitLab über den `Edit`-Button direkt editieren. Es wird aber empfohlen und im Folgenden davon ausgegangen, dass Sie das Wiki-Git-Repository clonen und AsciiDoc-Dateien lokal editieren.
 
-Sie können Ihr Wiki-Repository folgendermaßen clonen, wobei die Segmente `ws19` und `team99` anzupassen sind.
+Sie können Ihr Wiki-Repository folgendermaßen clonen, wobei ggf. das Segment `syp19` (hier: SYP im Wintersemester 2019/20) und in jedem Fall `team99` anzupassen ist.
 ```
-git clone ssh://git@gerona.nt.fh-koeln.de:10022/syp/ws19/team99.wiki.git
+git clone ssh://git@gerona.nt.fh-koeln.de:10022/syp19/team99.wiki.git
 ```
