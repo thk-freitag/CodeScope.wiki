@@ -47,6 +47,15 @@ ext install plantuml
     "asciidoc.preview.useEditorStyle": false,
     "asciidoc.preview.scrollEditorWithPreview": false
 ```
+Öffnen Sie erneut den _Quick-Open_-Dialog mittels kbd:[Ctrl+P] und wählen Sie
+```
+AsciiDoc: Change Preview Security Settings ein
+```
+aus und in den folgenden Auswahloptionen
+```
+Allow insecure content
+```
+damit die oben angegebenene `plant-server-url` so, d.h. mit `http`, verwendet werden kann.
 
 == AsciiDoc-Dateien editieren
 Öffnen Sie die AsciiDoc-Datei `system/01_anforderungen/03_anwendungsfaelle.asciidoc`. 
