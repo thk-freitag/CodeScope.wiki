@@ -1,5 +1,11 @@
+ifndef::imagesdir[]
+:imagesdir: ./abbildungen
+endif::[]
+
 :sectnums:
 :toc: macro
+// :data-uri: ist notwendig, damit Bilder auch im PDF-Export richtig eingebunden werden 
+:data-uri:
 
 // Folgende Zeilen bitte in jedem Fall auf Ihr Projekt anpassen
 = Parcer

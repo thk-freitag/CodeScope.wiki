@@ -1,9 +1,19 @@
+// In dieser Datei wird ein Bild mittels image: eingebunden.
+// Daher sollte die relative Lage des Abbildungsverzeichnisses angegeben werden.
+ifndef::imagesdir[]
+:imagesdir: ../../abbildungen
+endif::[]
+
 [[sec:schnittstellen]]
 = Schnittstellen
 
 [[sec:ui]]
 == User Interface
-NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems. Je nach System sind unterschiedliche Darstellungformen geeignet. Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts. Falls Sie andere (lizenzpflichtige) Tools als PlantUML einsetzen, z.B. https://balsamiq.com/wireframes/[Balsamiq Wireframes] oder sogar https://www.invisionapp.com/[Invision], inkludieren Sie bitte hier die jeweiligen Exporte oder verlinken Sie sie geeignet.
+NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems. Je nach System sind unterschiedliche Darstellungformen geeignet. Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts. Falls Sie andere (lizenzpflichtige) Tools als PlantUML einsetzen, z.B. https://balsamiq.com/wireframes/[Balsamiq Wireframes] oder sogar https://www.invisionapp.com/[Invision], bitte Sie bitte hier die jeweiligen Exporte ein per `image:` oder verlinken Sie sie geeignet.
+
+.Balsamiq-Beispiel einer anderen Anwendung
+[[fig:balsamiq]]
+image::balsamiq.jpg[width=50%]
 
 === Erfassung einer Sendung
 In folgender Abbildung ist der Maskenablauf für die Erfassung einer Sendung skizziert (s. auch link:../../01_anforderungen/03_anwendungsfaelle#LF01[LF01]). Erst ein `speichern` führt dazu, dass die Daten an den Parcer-Server übermittelt werden. Treten Validierungsfehler auf, so wird die Maske mit dem ersten Validierungsfehler zwecks Korrektur angezeigt. Ansonsten wird in einer abschließenden Maske ein Button dargestellt, über den das erzeugte PDF-Label heruntergeladen werden kann. 

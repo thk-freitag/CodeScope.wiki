@@ -70,19 +70,52 @@ Das Wichtigste zur Syntax ist:
 
 Für Details zur AsciiDoc-Syntax sei auf die https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/[AsciiDoc Syntax Quick Reference] und für mehr Details auf das https://asciidoctor.org/docs/user-manual/[Asciidoc User Manual] verwiesen.
 
-== PlantUML-Abschnitte
-Die (UML-)Diagramme im Template sind mittels http://plantuml.com[PlantUML] erstellt, d.h. sie werden aus Textabschnitten in den Asciidoc-Dateien erzeugt, die mit `[plantuml]` markiert sind. Bitte verwenden Sie PlantUML nach Möglichkeit. Sollten Sie damit trotz Bemühen nicht die gewünschten Ergebnisse erzeugen können, können Sie auch https://asciidoctor.org/docs/user-manual/#images[Bilddateien inkludieren], wie z.B. das folgende Logo:
+== Abbildungen 
+=== PlantUML-Diagramme
+Die (UML-)Diagramme im Template sind mittels http://plantuml.com[PlantUML] erstellt, d.h. sie werden aus Textabschnitten in den Asciidoc-Dateien erzeugt, die mit `[plantuml]` markiert sind. Bitte verwenden Sie PlantUML nach Möglichkeit. 
+
+=== Bilddateien einbinden
+Sollten Sie damit trotz Bemühen nicht die gewünschten Ergebnisse erzeugen können, können Sie auch https://asciidoctor.org/docs/user-manual/#images[Bilddateien inkludieren].
+
+Damit die Bilder in allen Views und auch im Zusammenspiel mit `include::` funktionieren, sollten alle Bilder in einem Verzeichnis `abbildungen` ablegen (`uploads` funktioniert auch). In jeder Datei, in der eine Bilddatei mittels `image:` eingebettet werden soll, sollten Sie (ganz am Anfang der Datei) die relative Lage des Verzeichnis `abbildungen` angeben. Im Fall dieser Datei `homedoc.asciidoc` wie auch `alldocs.asciidoc` geschieht das über den Dreizeiler:
+
+```
+\ifndef::imagesdir[]
+:imagesdir: ./abbildungen
+\endif::[]
+```
+ifndef::imagesdir[]
+:imagesdir: ./abbildungen
+endif::[]
+
+Nun können Sie in der betreffenden einbettenden Datei eingebettete Bilder ohne Pfad angeben, also z.B.
+```
+image:logo.svg[width=200px]
+```
+was folgendes Bild anzeigt
 
 image:logo.svg[width=200px]
+
+Vergleichen Sie dies auch mit der Datei link:system/02_spezifikation/03_schnittstellen[], in der zunächst 
+```
+\ifndef::imagesdir[]
+:imagesdir: ../../abbildungen
+\endif::[]
+```
+angegeben wird, um das Bild `balsamiq.jpg` einzubinden.
 
 == Gerenderte Views
 
 === VS Code Preview
+Die Preview-Funktion in VS Code eignet sich für Teammitglieder (Entwickler), die beim Editieren das Ergebnis möglichst schnell, d.h. ohne Push in GitLab und ohne PDF-Erzeugung kontrollieren wollen.
+
 Wenn Sie in VS Code eine AsciiDoc-Datei geöffnet haben, können mittels kbd:[Ctrl+K] kbd:[V] eine Preview in einem seitlichen Tab öffnen. Wie Sie sehen, wird die Preview reaktiv aktualisiert, wenn Sie die AsciiDoc-Datei ändern.
 
 Falls PlantUML-Diagramme nicht gerendert werden, müssen Sie ganz am Ende des Previews auf den Link _Some content has been disabled in this document_ klicken und dann _Allow insecure content_ auswählen. 
 
 === GitLab
+Die gerenderte Ansicht in GitLab eignet sich für Betreuer und Teammitglieder, um sich einen Überblick über den zuletzt gepushten stand zu verschaffen.
+
 Der letzte gepushte Stand eines Wikis wird von GitLab direkt gerendert, wenn Sie das Wiki (s. https://gerona.nt.fh-koeln.de/gitlab/syp/doctemplate/wikis/home[doctemplate.wiki]) aufrufen. Die Datei- und Verzeichnisstruktur sehen Sie dabei rechts.
 
 Das Rendering in GitLab ist nicht ganz optimal, reicht aber aus, damit Teammitglieder und der jeweilige Betreuer einen schnellen Einblick in die Dokumentation bekommen können.
@@ -90,7 +123,9 @@ Das Rendering in GitLab ist nicht ganz optimal, reicht aber aus, damit Teammitgl
 NOTE: Die `alldocs.asciidocs` besteht nur aus `include`-Direktiven. Sie wird in GitLab leider aktuell nicht richtig angezeigt. 
 
 === PDF-Export
-Sie können gerenderte AsciiDoc-Dateien in PDF konvertieren. Öffnen Sie dazu in VS Code die betreffende Datei, öffnen Sie die _Command Palette_ mittels kbd:[Ctrl+Shift+P] und wählen Sie dort `AsciiDoc: Export document as PDF` aus.
+Der PDF-Export eignet für Interessierte und Betreuer, die keinen Zugriff auf GitLab haben oder wünschen. 
+
+Öffnen Sie dazu in VS Code die betreffende Datei, öffnen Sie die _Command Palette_ mittels kbd:[Ctrl+Shift+P] und wählen Sie dort `AsciiDoc: Export document as PDF` aus.
 
 Da die Dokumentation zur Verringerung der Merge-Konflikt-Wahrscheinlichkeit auf viele kleine AsciiDoc-Dateien aufgeteilt ist, sollten Sie PDFs vorzugsweise aus `alldocs.asciidoc`. Diese Datei aggregiert alle Dateien in sinnvoller Reihenfolgen, die zur Dokumentation Ihres Systems und Projeks dienen. Sollten Sie weitere Asciidoc-Dateien oder Verzeichnisse hinzufügen, löschen oder umbenennen, müssen Sie `alldocs.asciidoc` anpassen.
 
