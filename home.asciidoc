@@ -1,4 +1,6 @@
 :experimental: // for keyboard shortcuts with kbd:
+:data-uri:
+
 [[sec:home]]
 = Home
 
