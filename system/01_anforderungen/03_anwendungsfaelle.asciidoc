@@ -28,10 +28,10 @@ actor "Parceradministrator"
 
 Kundenuser -- (LF01)
 Kundenadministrator -- (LF04)
-(LF01) .> (LF02) : includes
-(LF01) .> (LF03) : includes
-(LF03) .> (LF05) : includes
-(LF07) .> (LF01) : extends
+(LF01) .> (LF02) : <<include>>
+(LF01) .> (LF03) : <<include>>
+(LF03) .> (LF05) : <<include>>
+(LF07) .> (LF01) : <<extend>>
 Kundenadministrator --|> Kundenuser
 Parceradministrator .> (LF06)
 

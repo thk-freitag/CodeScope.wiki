@@ -1,5 +1,5 @@
 [[sec:komponenten]]
-= Komponente
+= Komponenten
 
 NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das im link:kontext#fig:kontext[Kontextdiagramm] noch durch eine einzelne Komponente repräsentiert wurde. 
 
@@ -9,11 +9,11 @@ NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten I
 ----
 left to right direction
 frame presentation {
-    component WebUI <<UI-component>>
+    component WebUI <<UI>>
     interface Parcer_WebUI
     WebUI -up- Parcer_WebUI
 
-    component WebAPI <<API-component>>
+    component WebAPI <<API>>
     interface Parcer_WebAPI
     WebAPI -up- Parcer_WebAPI
 }
