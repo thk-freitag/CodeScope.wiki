@@ -20,7 +20,7 @@ Mitglieder::
 * Max Mustermann (mmusterm, max.mustermann@smail.th-koeln.de)
 * Daniel Müller (dmueller, daniel.mueller@smail.th-koeln.de)
 // hier wird letztlich die datetime zum Zeitpunkt der PDF-Erzeugung eingefügt
-Version vom:: {localdate}, {localtime}
+PDF erzeugt am:: {localdate}, {localtime}
 // bis hierhin auf jeden Fall anpassen
 
 toc::[title=Inhaltsverzeichnis,levels=4]
