@@ -2,8 +2,8 @@
 = Verteilung
 
 [[sec:buildartefakte]]
-== Build-Artefakte
-NOTE: Beschreiben Sie hier, welche Build-Artefakte relevant für Ihr System sind, d.h. auf verschiedene Stages (insb. Produktionsumgebung) deployt werden müssen. Stellen Sie insbesondere dar, welche Build-Artefakte welche link:02_komponenten[Komponenten] beinhalten. Ein UML-Verteilungsdiagramm bietet sich hierfür an.
+== Artefakte
+NOTE: Beschreiben Sie hier, welche Artefakte (i. d. R. Datein) relevant für die Installation Ihres System sind, d.h. auf verschiedene Stages (insb. Produktionsumgebung) deployt werden müssen. Stellen Sie insbesondere dar, welche Artefakte welche link:02_komponenten[Komponenten] beinhalten. Ein UML-Verteilungsdiagramm bietet sich hierfür an.
 
 [[sec:datenverteilung]]
 == Daten-Verteilung
