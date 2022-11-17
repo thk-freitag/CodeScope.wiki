@@ -95,5 +95,3 @@ include::projekt/01_zeitplanung.asciidoc[leveloffset=+1]
 include::projekt/02_verantwortungsbereiche.asciidoc[leveloffset=+1]
 
 include::projekt/03_testprotokoll.asciidoc[leveloffset=+1]
-
-NOTE: Es ist ein bekannter Bug, dass diese Datei im GitLab-Preview nicht richtig angezeigt wird. Sie dient in erster Linie dem PDF-Export der Gesamtdokumentation.
