@@ -1,3 +1,2 @@
-[[sec:daten]]
-= Daten
+= [[sec:daten]] Daten
 NOTE: Beschreiben Sie in diesem Abschnitt die in Ihrem System verarbeiteten Daten. Es geht in diesem Abschnitt weniger um die technisch Ausgestaltung der Daten, sondern in erster Linie darum, ein gemeinesames Verständnis der verschiedenen, für das System relevanten Entitätstypen und deren Zusammenhänge herzustellen.

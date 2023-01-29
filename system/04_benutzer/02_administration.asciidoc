@@ -1,5 +1,4 @@
-[[sec:administration]]
-= Administration
+= [[sec:administration]] Administration
 
 [NOTE] 
 ====

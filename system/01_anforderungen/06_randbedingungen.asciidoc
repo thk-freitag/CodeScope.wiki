@@ -1,4 +1,3 @@
-[[sec:randbedinungen]]
-= Randbedingungen
+= [[sec:randbedinungen]] Randbedingungen
 
 NOTE: Stellen Sie hier weitere Anforderungen an Ihr System dar, die keine Funktionen im engeren Sinne darstellen aber trotzdem bei der Entwicklung beachtet werden müssen. Formulieren Sie hier insbesondere Anforderungen an die Dokumentation des Systems.
