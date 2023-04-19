@@ -1,3 +1,4 @@
+[[sec:kontext]]
 = [[sec:kontext]] Kontext
 
 NOTE: Modellieren Sie hier Ihr System als eine einzige, nicht weiter aufgebrochene Komponente im technischen Zusammenhang mit umgebenen Systemen. Sie müssen insbesondere hier *nicht* separat darstellen, "worauf" ihr System läuft, d.h. Betriebssysteme (z.B. Linux oder Android), Laufzeitumgebungen (z.B. Java Runtime Environment) oder gar (virtualisierte) Hardware sollen nicht hier als eigene separate Komponenten dargestellt werden. Ebenso können Middleware-Tiers (HTTP-Proxies, Message-Brokers etc.) und Datenbankmanagement-Systeme (PostgeSQL, MariaDB etc.) noch weggelassen werden.

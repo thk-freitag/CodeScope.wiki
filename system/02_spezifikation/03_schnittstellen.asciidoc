@@ -4,13 +4,16 @@ ifndef::imagesdir[]
 :imagesdir: ../../abbildungen
 endif::[]
 
+[[sec:schnittstellen]]
 = [[sec:schnittstellen]] Schnittstellen
 
+[[sec:ui]]
 == [[sec:ui]] User Interface `Parcer_WebUI`
 NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems, also die Schnittstelle zwischen System und menschlichem Benutzer. Je nach System und Art der Schnittstelle sind unterschiedliche Darstellungformen geeignet. 
 Bei kommandozeilenorientierten Benutzungsschnittstellen sollte hier die Aufrufsyntax mit allen möglichen Parametern und Optionen dargestellt werden, also das, was einem typischerweise später durch einen Aufruf wie `mysystem --help` angezeigt würde.
 Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts. Falls Sie andere (lizenzpflichtige) Tools als PlantUML einsetzen, z.B. https://draw.io[draw.io] (mit aktivierten Mockup-Shapes), https://balsamiq.com/wireframes/[Balsamiq Wireframes] oder sogar Adobe XD (Adobe Creative Cloud sollte für Studierende der TH über https://th-koeln.onthehub.com/ kostenlos zu beziehen sein), binden Sie bitte hier die jeweiligen Exporte ein per `image:` oder verlinken Sie sie geeignet.
 
+[[sec:api]]
 == [[sec:api]] API `Parcer_WebAPI`
 NOTE: Beschreiben Sie Schnittstellen, über die Ihr System mit anderen Daten austauscht, also Schnittstellen, die Ihr System für andere Systeme anbietet und Schnittstellen, die Ihr System voraussetzt. Sollten Sie bestimmte Tools (z.B. https://swagger.io[Swagger]) für die Erstellung einer Schnittstellendokumentation verwenden, können Sie gerne auch darauf verweisen. Bei genutzten Schnittstellen anderer Systeme können Sie deren Schnittstellenspezifikation an dieser Stelle verlinken.
 
