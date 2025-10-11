@@ -14,11 +14,12 @@ endif::[]
 System- und Projektdokumentation
 
 [horizontal]
-Team:: 99
+Team:: 06
 Mitglieder::
-* Babara Schmidt (bschmidt, barbara.schmidt@smail.th-koeln.de)
-* Max Mustermann (mmusterm, max.mustermann@smail.th-koeln.de)
-* Daniel Müller (dmueller, daniel.mueller@smail.th-koeln.de)
+* Fabian Freitag (fabian_lukas.freitag@smail.th-koeln.de)
+* Lukas Kanthak (lukas.kanthak@smail.th-koeln.de)
+* Maximilian Ehling (maximilian.ehling@smail.th-koeln.de)
+* Abraham Schwarthoff (abraham.schwarthoff@smail.th-koeln.de)
 // hier wird letztlich die datetime zum Zeitpunkt der PDF-Erzeugung eingefügt
 PDF erzeugt am:: {localdate}, {localtime}
 // bis hierhin auf jeden Fall anpassen
