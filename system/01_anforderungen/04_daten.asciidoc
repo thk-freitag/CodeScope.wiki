@@ -1,3 +1,73 @@
 [[sec:daten]]
 = [[sec:daten]] Daten
 NOTE: Beschreiben Sie in diesem Abschnitt die in Ihrem System verarbeiteten Daten. Es geht in diesem Abschnitt weniger um die technisch Ausgestaltung der Daten, sondern in erster Linie darum, ein gemeinesames Verständnis der verschiedenen, für das System relevanten Entitätstypen und deren Zusammenhänge herzustellen.
+[[sec:daten]]
+
+Im System „??? KI-Code Checks“ werden verschiedene Entitätstypen verarbeitet, die für die Durchführung und Verwaltung von automatisierten Codeanalysen notwendig sind. Die folgenden Abschnitte beschreiben die fachlich relevanten Datenobjekte und ihre Beziehungen auf konzeptioneller Ebene. Ziel ist es, ein gemeinsames Verständnis der zentralen Entitäten zu schaffen, ohne dabei auf technische Details der Speicherung (z. B. in Firebase) einzugehen.
+
+== /LD01/ Projekt
+Ein *Projekt* repräsentiert eine von einem Nutzer hochgeladene Codebasis, die durch die KI analysiert werden soll. 
+Jedes Projekt enthält Metadaten (z. B. Projektname, Upload-Datum, Dateipfad oder Git-Repository-Link) sowie Referenzen auf den zugehörigen Kriterienkatalog und die Analyseergebnisse.
+
+Attribute (Beispiele):
+- Projektname
+- Besitzer (User-ID)
+- Upload-Datum
+- Quelle (lokal / GitLab / Google Drive)
+- Status (z. B. „hochgeladen“, „analysiert“, „bewertet“)
+
+== /LD02/ Kriterienkatalog
+Ein *Kriterienkatalog* ist eine Sammlung von Fragen und Bewertungskriterien, anhand derer die KI den Quellcode bewertet. 
+Dozenten oder Administratoren können mehrere unterschiedliche Kataloge definieren, z. B. für verschiedene Bewertungsebenen (Aufgabenstellung, Codequalität, Dokumentation).
+Ein Projekt kann auf Basis mehrerer Kriterienkataloge analysiert werden. 
+
+Attribute (Beispiele):
+- Katalog-ID
+- Titel / Beschreibung (z. B. „Aufgabenstellung erfüllt“, „Codequalität“)
+- Liste von Bewertungskriterien (Fragen + Gewichtung)
+- Kategorie (Funktionalität / Stil / Dokumentation / Sonstiges)
+- Ersteller (User-ID)
+- Letzte Änderung
+
+== /LD03/ Analyseergebnis
+Ein *Analyseergebnis* ist das Resultat einer durch die KI durchgeführten Codeanalyse. Es enthält den Bewertungsscore, die erkannten Schwächen, Stärken sowie Verbesserungsvorschläge. 
+Das Analyseergebnis ist eindeutig einem Projekt zugeordnet.
+
+Attribute (Beispiele):
+- Ergebnis-ID
+- Bewertungsdatum
+- Gesamtscore (z. B. 0–100)
+- Kommentare / Empfehlungen der KI
+- Referenz auf verwendetes KI-Modell
+- Referenz auf Kriterienkataloge
+
+== /LD04/ Benutzer
+Ein *Benutzer* stellt eine Person dar, die das System verwendet. Benutzer können Studierende, Dozenten oder wissenschaftliche Mitarbeiter sein. 
+Benutzerdaten werden über Google-Login (Firebase Authentication) verwaltet. Benutzer können eigene Projekte und Analysen hochladen und verwalten.
+
+Attribute (Beispiele):
+- User-ID
+- Name
+- E-Mail-Adresse
+- Rolle (Student / Dozent)
+- Liste eigener Projekte
+- Cloud-Speicher-Referenz
+
+== /LD05/ KI-Modell
+Ein *KI-Modell* definiert die zugrunde liegende Analyse-Engine, die für die Codebewertung eingesetzt wird. Standardmäßig wird das Gemini-Modell von Google verwendet, alternative Modelle können jedoch konfiguriert werden.
+
+Attribute (Beispiele):
+- Modell-ID
+- Modellname (z. B. Gemini 1.5 Pro)
+- Version
+- Beschreibung / Stärken
+- Aktiv-Status (true/false)
+
+== Beziehungen zwischen den Entitäten
+
+- Ein *Benutzer* kann mehrere *Projekte* besitzen.
+- Ein *Projekt* kann mit mehreren *Kriterienkatalogen* bewertet werden.
+- Jedes *Analyseergebnis* gehört zu genau einem *Projekt* und bezieht sich auf einen *Kriterienkatalog*.
+- Ein *Kriterienkatalog* kann von mehreren Projekten genutzt werden.
+- Jedes *Analyseergebnis* verwendet ein spezifisches *KI-Modell*.
+- Ein *Dozent* kann Kriterienkataloge erstellen und verwalten, die dann von Studierenden verwendet werden.
