@@ -10,7 +10,7 @@ endif::[]
 :sectanchors: 
 
 // Folgende Zeilen bitte in jedem Fall auf Ihr Projekt anpassen
-= Parcer
+= Die ??? Ki-Code Checks
 System- und Projektdokumentation
 
 [horizontal]

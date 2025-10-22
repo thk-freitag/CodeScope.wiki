@@ -3,4 +3,82 @@
 
 NOTE: Stellen Sie in diesem Abschnitt die Funktionen Ihres Systems mittels eines (oder mehrerer) UML-Anwendungsfalldiagramms dar. Vergeben Sie in diesem Anwendungsfalldiagramm IDs wie z.B. ```LF05``` und eine kurze, sprechende Beschreibung (Nomen + Verb). (Für Absolventen des Software-Praktikums (SWP): Dieser Abschnitt entspricht dem Abschnitt `Lastenheft/Produktübersicht` und `Lastenheft/Produktfunktionen`)
 
+[plantuml]
+.UML-Anwendungsfalldiagramm für Parcer
+----
+left to right direction
+:User: as User
+rectangle Die-???-KI-Code-Checks {
+    usecase (/LF10/ Quellcode Hochladen) as LF10
+    usecase (/LF20/ Fragenkataloge Hochladen) as LF20
+    usecase (/LF30/ Quellcode bewerten) as LF30
+    usecase (/LF40/ Feedback/Bewertung Historie Anzeigen) as LF40
+    usecase (/LF50/ KI model ändern) as LF50
+    usecase (/LF60/ User Registrieren) as LF60
+    usecase (/LF61/ Einloggen/Aussloggen) as LF61
+}
+User --> LF10
+User --> LF20
+User --> LF30
+User --> LF40
+User --> LF50
+User --> LF60
+User --> LF61
 
+----
+
+[[sec:LF10]]
+== [[sec:LF10]] /LF10/ Quellcode Hochladen
+
+[horizontal]
+Priorität:: Muss
+Akteur:: User
+Beschreibung:: Der User kann sein Quellcode mit Google Drive oder File Explorer(windows datei system) Hochladen damit es von der KI bewertet werden kann. Der user macht das indem er im windows file system oder in Google Drive ein ordner auswahlt wo der ordner und sein inhalt runtergeladen werden.
+
+[[sec:LF20]]
+== [[sec:LF20]] /LF20/ Fragenkataloge Hochladen
+
+[horizontal]
+Priorität:: Muss
+Akteur:: User
+Beschreibung:: Der User kann ein Fragenkataloge in form einer PDF datei hochladen das die KI benutzen kann um Quellcode zu Bewerten.
+
+[[sec:LF30]]
+== [[sec:LF30]] /LF30/ Quellcode bewerten
+
+[horizontal]
+Priorität:: Muss
+Akteur:: User
+Beschreibung:: Der User kann der KI sein Quellcode bewerten lassen. Der Quellcode wird anhand von einem hochgeladenen Fragenkataloge bewertet. Damit diese aktion ausgefuhrt werden kann muss vorher Quellcode und ein Fragenkataloge hochgeladen werden.
+
+[[sec:LF40]]
+== [[sec:LF40]] /LF40/ Feedback/Bewertung Historie Anzeigen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: User
+Beschreibung:: Der User kann seine vorherige bewertung sehen. Wenn er eingeloggt ist kann er alle bewertung die mit diesem konto gemacht worden sind sehen, when nicht kann er nur bewertung sehen die auf dem localen gerat gemacht worden.
+
+[[sec:LF50]]
+== [[sec:LF50]] /LF50/ KI model ändern
+
+[horizontal]
+Priorität:: Optional
+Akteur:: User
+Beschreibung:: Der User kann das KI model das benutzt wird um Quellcode zu bewerten andern. Der User wird eine kleine auswahl and modelen gegeben und kann dann eine auswahlen.
+
+[[sec:LF60]]
+== [[sec:LF60]] /LF60/ User Registrieren
+
+[horizontal]
+Priorität:: Optional
+Akteur:: User
+Beschreibung:: Der User kann mit ein Google konto ein konto für die app erstellen. Das konto kann benutzt werden um Bewertungen in der clould zu speichern.
+
+[[sec:LF61]]
+== [[sec:LF61]] /LF61/ Einloggen/Aussloggen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: User
+Beschreibung:: Der User kann sich mit sein Google Konto Ein oder Aussloggen. Er kann auch ohne ein konto die app benutzen.
