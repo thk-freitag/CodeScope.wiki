@@ -18,7 +18,7 @@ Attribute (Beispiele):
 
 == /LD02/ Kriterienkatalog
 Ein *Kriterienkatalog* ist eine Sammlung von Fragen und Bewertungskriterien, anhand derer die KI den Quellcode bewertet. 
-Dozenten oder Administratoren können mehrere unterschiedliche Kataloge definieren, z. B. für verschiedene Bewertungsebenen (Aufgabenstellung, Codequalität, Dokumentation).
+Dozenten können mehrere unterschiedliche Kataloge definieren, z. B. für verschiedene Bewertungsebenen (Aufgabenstellung, Codequalität, Dokumentation).
 Ein Projekt kann auf Basis mehrerer Kriterienkataloge analysiert werden. 
 
 Attribute (Beispiele):
@@ -30,7 +30,7 @@ Attribute (Beispiele):
 - Letzte Änderung
 
 == /LD03/ Analyseergebnis
-Ein *Analyseergebnis* ist das Resultat einer durch die KI durchgeführten Codeanalyse. Es enthält den Bewertungsscore, die erkannten Schwächen, Stärken sowie Verbesserungsvorschläge. 
+Ein *Analyseergebnis* ist das Resultat einer durch die KI durchgeführten Codeanalyse. Es enthält die erkannten Schwächen, Stärken sowie Verbesserungsvorschläge. 
 Das Analyseergebnis ist eindeutig einem Projekt zugeordnet.
 
 Attribute (Beispiele):
@@ -42,8 +42,8 @@ Attribute (Beispiele):
 - Referenz auf Kriterienkataloge
 
 == /LD04/ Benutzer
-Ein *Benutzer* stellt eine Person dar, die das System verwendet. Benutzer können Studierende, Dozenten oder wissenschaftliche Mitarbeiter sein. 
-Benutzerdaten werden über Google-Login (Firebase Authentication) verwaltet. Benutzer können eigene Projekte und Analysen hochladen und verwalten.
+Ein *Benutzer* stellt eine Person dar, die das System verwendet. Benutzer können Studierende oder Dozenten sein. 
+Benutzerdaten werden über (Google-)Login (Firebase Authentication) verwaltet. Benutzer können eigene Projekte und Analysen hochladen und verwalten.
 
 Attribute (Beispiele):
 - User-ID
@@ -53,21 +53,10 @@ Attribute (Beispiele):
 - Liste eigener Projekte
 - Cloud-Speicher-Referenz
 
-== /LD05/ KI-Modell
-Ein *KI-Modell* definiert die zugrunde liegende Analyse-Engine, die für die Codebewertung eingesetzt wird. Standardmäßig wird das Gemini-Modell von Google verwendet, alternative Modelle können jedoch konfiguriert werden.
-
-Attribute (Beispiele):
-- Modell-ID
-- Modellname (z. B. Gemini 1.5 Pro)
-- Version
-- Beschreibung / Stärken
-- Aktiv-Status (true/false)
-
 == Beziehungen zwischen den Entitäten
 
 - Ein *Benutzer* kann mehrere *Projekte* besitzen.
 - Ein *Projekt* kann mit mehreren *Kriterienkatalogen* bewertet werden.
 - Jedes *Analyseergebnis* gehört zu genau einem *Projekt* und bezieht sich auf einen *Kriterienkatalog*.
 - Ein *Kriterienkatalog* kann von mehreren Projekten genutzt werden.
-- Jedes *Analyseergebnis* verwendet ein spezifisches *KI-Modell*.
 - Ein *Dozent* kann Kriterienkataloge erstellen und verwalten, die dann von Studierenden verwendet werden.

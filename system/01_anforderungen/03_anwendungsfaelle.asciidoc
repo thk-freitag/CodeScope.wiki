@@ -55,7 +55,7 @@ Beschreibung:: Der User kann der KI sein Quellcode bewerten lassen. Der Quellcod
 == [[sec:LF40]] /LF40/ Feedback/Bewertung Historie Anzeigen
 
 [horizontal]
-Priorität:: Optional
+Priorität:: Muss
 Akteur:: User
 Beschreibung:: Der User kann seine vorherige bewertung sehen. Wenn er eingeloggt ist kann er alle bewertung die mit diesem konto gemacht worden sind sehen, when nicht kann er nur bewertung sehen die auf dem localen gerat gemacht worden.
 
@@ -71,7 +71,7 @@ Beschreibung:: Der User kann das KI model das benutzt wird um Quellcode zu bewer
 == [[sec:LF60]] /LF60/ User Registrieren
 
 [horizontal]
-Priorität:: Optional
+Priorität:: Muss
 Akteur:: User
 Beschreibung:: Der User kann mit ein Google konto ein konto für die app erstellen. Das konto kann benutzt werden um Bewertungen in der clould zu speichern.
 
@@ -79,6 +79,18 @@ Beschreibung:: Der User kann mit ein Google konto ein konto für die app erstell
 == [[sec:LF61]] /LF61/ Einloggen/Aussloggen
 
 [horizontal]
-Priorität:: Optional
+Priorität:: Muss
 Akteur:: User
 Beschreibung:: Der User kann sich mit sein Google Konto Ein oder Aussloggen. Er kann auch ohne ein konto die app benutzen.
+
+lF70 - Kurs anlegen - optional
+
+LF71 - Kurs beitreten - optional
+
+LF31 - Bewertung an Student schicken - optional
+
+LF72 - Kurs einsicht anshauen - optional
+
+LF21 - Dozent kann Fragebogen optional mit Studierenden im jeweiligen Kurs hochladen und zur Verfügung stellen - optional 
+
+*Aktuere ändern*

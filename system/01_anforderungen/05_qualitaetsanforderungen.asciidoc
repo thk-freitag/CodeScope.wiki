@@ -3,50 +3,70 @@
 
 NOTE: Beschreiben und klassifizieren Sie hier die Qualitätsanforderungen Ihres Systems. Unten finden Sie Beispiele für jeweils eine Kategorie.
 
+[horizontal]
 == /LQ01/ Reaktionszeit der Benutzeroberfläche
 Kategorie:: Performance / Antwortszeit
 Beschreibung:: Das System muss unabhängig von der externen KI-Analyse (Gemini API) flüssig bedienbar bleiben. Aktionen wie Uploads, Navigation und das Anzeigen vergangener Bewertungen dürfen eine Reaktionszeit von 1 Sekunde nicht überschreiten.
 
+[horizontal]
 == /LQ02/ Asynchrone Verarbeitung von Analysen
 Kategorie:: Performance / Durchsatz
 Beschreibung:: Die Bewertung von Quellcode durch die KI erfolgt asynchron. Während die Analyse läuft, zeigt das System den aktuellen Status („Analyse läuft“, „Ergebnisse werden geladen“) an. Dadurch kann der Nutzer weiterarbeiten, ohne dass die App blockiert.
 
+[horizontal]
 == /LQ03/ Skalierbarkeit der Cloud-Datenbank
 Kategorie:: Performance / Skalierbarkeit
-Beschreibung:: Das System muss bis zu 250 aktive Nutzer gleichzeitig unterstützen können, wobei mindestens 4 gleichzeitige Mitarbeiter (Administratoren) mit der Datenbank interagieren dürfen, ohne dass Antwortzeiten spürbar steigen.
+Beschreibung:: Das System muss bis zu 250 aktive Nutzer gleichzeitig unterstützen können, ohne dass Antwortzeiten spürbar steigen.
 
+[horizontal]
 == /LQ04/ Verfügbarkeit
 Kategorie:: Verlässlichkeit / Verfügbarkeit
 Beschreibung:: Das Gesamtsystem (Backend, Firebase, Gemini-API-Anbindung) muss zu 99,5 % verfügbar sein. Kurzzeitige Ausfälle der KI-Analyse dürfen die Nutzung der App (Anzeige gespeicherter Ergebnisse etc.) nicht beeinträchtigen.
 
+[horizontal]
 == /LQ05/ Datensicherheit
 Kategorie:: Sicherheit / Datenschutz
-Beschreibung:: Alle Datenübertragungen (z. B. hochgeladene Quellcodes, Bewertungsberichte) müssen verschlüsselt über HTTPS erfolgen. Der Zugriff auf Cloud-Daten darf nur mit einem authentifizierten Google-Konto erfolgen.
+Beschreibung:: Alle Datenübertragungen (z. B. hochgeladene Quellcodes, Bewertungsberichte) müssen verschlüsselt über HTTPS erfolgen. Der Zugriff auf Cloud-Daten darf nur mit einem authentifizierten Konto erfolgen.
 
+[horizontal]
 == /LQ06/ Datenkonsistenz und Synchronisierung
 Kategorie:: Zuverlässigkeit / Konsistenz
 Beschreibung:: Änderungen an Projekten, Bewertungen oder Kriterienkatalogen müssen innerhalb von 30 Sekunden auf allen verbundenen Geräten synchronisiert werden.
 
+[horizontal]
 == /LQ07/ Nachvollziehbarkeit von Analysen
 Kategorie:: Wartbarkeit / Nachvollziehbarkeit
 Beschreibung:: Jede Analyse muss mit einem eindeutigen Zeitstempel, Nutzer-ID, Modellnamen des verwendeten KI-Modells und der zugehörigen Kriterienversion gespeichert werden, um spätere Prüfungen oder Vergleiche zu ermöglichen.
 
+[horizontal]
 == /LQ08/ Änderbarkeit der Bewertungslogik
 Kategorie:: Wartbarkeit / Änderbarkeit
 Beschreibung:: Anpassungen an Kriterienkatalogen oder Bewertungsparametern müssen serverseitig über Firebase oder Cloud Functions möglich sein, ohne dass eine neue App-Version veröffentlicht werden muss.
 
+[horizontal]
 == /LQ09/ Benutzerfreundlichkeit
 Kategorie:: Benutzbarkeit / UI-Design
 Beschreibung:: Die Benutzeroberfläche muss sowohl auf Desktop- als auch auf Android-Geräten intuitiv bedienbar sein. Zentrale Funktionen (z. B. „Projekt hochladen“, „Analyse starten“) dürfen maximal zwei Interaktionsschritte entfernt sein.
 
+[horizontal]
 == /LQ10/ Robustheit gegenüber fehlerhaften Dateien
 Kategorie:: Verlässlichkeit / Robustheit
 Beschreibung:: Das System darf bei fehlerhaften oder unvollständigen Uploads (z. B. fehlende Dateien im Projektordner) nicht abstürzen. Stattdessen soll eine verständliche Fehlermeldung angezeigt werden.
 
+[horizontal]
 == /LQ11/ Reproduzierbarkeit der Ergebnisse
 Kategorie:: Zuverlässigkeit / Korrektheit
-Beschreibung:: Bei erneuter Analyse des gleichen Projekts mit identischem Kriterienkatalog und KI-Modell müssen die Ergebnisse mit einer Abweichung von maximal 5 % übereinstimmen.
+Beschreibung:: Bei erneuter Analyse des gleichen Projekts mit identischem Kriterienkatalog und KI-Modell muss die KI bei der Bewertung annähernd ähnliche Endergebnisse liefern.
 
+[horizontal]
 == /LQ12/ Datenschutz und Löschbarkeit
 Kategorie:: Sicherheit / Datenschutz
 Beschreibung:: Nutzer sollen ihre gespeicherten Projekte und Analyseergebnisse jederzeit manuell löschen können. Alle personenbezogenen Daten werden gemäß DSGVO nur solange gespeichert, wie sie für den Analysezweck notwendig sind.
+
+[horizontal]
+== /LQ13/ Plattformkompatibilität
+Das System besteht aus einer Android-App und einer Desktop-Version für Windows. Die Desktop-Version dient insbesondere der Verwaltung und Analyse mehrerer Projekte durch Dozenten und wissenschaftliche Mitarbeiter. Eine Unterstützung für macOS ist aktuell nicht vorgesehen.
+
+[horizontal]
+== /LQ14/ Erweiterbarkeit
+Das System muss so aufgebaut sein, dass zukünftig weitere KI-Modelle oder zusätzliche Kriterienkataloge integriert werden können, ohne dass grundlegende Änderungen an der Architektur nötig sind.

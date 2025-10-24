@@ -5,12 +5,12 @@ NOTE: Stellen Sie die Nutzergruppen Ihres System dar.
 
 Es existieren folgende Akteure, die mit der Anwendung interagieren. Die Interaktion zwischen dem System und den Akteuren wird mittels der Kotlin Multiplatform-Anwendung (Desktop und Android) realisiert.
 
-*Dozent / Wissenschaftlicher Mitarbeiter*::
-Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie können automatisierte Überprüfungen ganzer Software-Projekte auf Basis eines vordefinierten, detaillierten Kriterienkatalogs durch die KI durchführen lassen. Dazu können die Akteuere auch ganze Abgabeordner (z. B. aller Projektgruppen eines Praktikums) hochladen um eine Vielzahl an Projekten zu bewerten. Nach der Analyse können sie die Ergebnisse bzw. Bemerkungen einsehen, den Status (z. B. "bestanden" / "nicht bestanden") setzen und Feedback für die Studierenden hinterlegen.
+*Dozent*::
+Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie können automatisierte Überprüfungen ganzer Software-Projekte auf Basis eines vordefinierten, detaillierten Kriterienkatalogs durch die KI durchführen lassen. Dazu können die Akteuere auch ganze Abgabeordner (z. B. aller Projektgruppen eines Praktikums) hochladen um eine Vielzahl an Projekten zu bewerten. Nach der Analyse können sie die Ergebnisse bzw. Bemerkungen von ihrem jeweiligen Kurs einsehen, den Status (z. B. "bestanden" / "nicht bestanden") setzen und Feedback für die Studierenden hinterlegen.
 +
 Über die Android-App können Dozenten die Ergebnisse und den Status aller Abgaben mobil einsehen, um diese beispielsweise während eines Praktikumstermins direkt mit den Studierenden zu besprechen.
 
 *Student*::
-Studierende nutzen die Desktop-Anwendung, um ihre eigenen Softwareprojekte (z. B. von GitLab oder lokal) hochzuladen und mit einem eigenen oder einem vorgegebenen Kriterienkatalog von der KI überprüfen zu lassen. Sie erhalten direktes Feedback und Verbesserungsvorschläge zum Code.
+Studierende nutzen die Desktop-Anwendung, um ihre eigenen Softwareprojekte (z. B. von GitLab oder lokal) hochzuladen und mit einem eigenen oder einem vorgegebenen Kriterienkatalog von der KI überprüfen zu lassen. Sie erhalten direktes Feedback und Verbesserungsvorschläge zum Code, welcher nur vom Studierenden selbst eingesehen werden kann.
 +
 Zudem können Studierende in der Android-App (oder Desktop-App) das finale Ergebnis ihrer Abgabe  inklusive des Status (bestanden/nicht bestanden) und das Feedback einsehen, sobald diese vom Dozenten bewertet wurde.

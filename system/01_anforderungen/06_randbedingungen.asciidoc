@@ -9,6 +9,7 @@ Das System nutzt die Gemini-API von Google zur Codeanalyse. Die API ist ein exte
 == /LC02/ Verwendung von Google Firebase
 Die Authentifizierung (Google Login), Datenspeicherung und Synchronisierung erfolgen über Google Firebase. Hierbei gelten die Sicherheits- und Datenschutzrichtlinien von Google Cloud. Eine stabile Internetverbindung ist Voraussetzung für die Nutzung der Cloud-Funktionen.
 
+// *siehe in Uebersicht unter Technik*
 == /LC03/ Kotlin Multiplatform (KMP) Architektur
 Die Anwendung wird mit Kotlin Multiplatform entwickelt. Dabei werden eine gemeinsame Codebasis für Geschäftslogik und Datenverwaltung genutzt, während die Benutzeroberflächen mit Compose Multiplatform umgesetzt werden. Änderungen an der Plattformarchitektur müssen Kompatibilität mit Desktop- und Android-Zielen sicherstellen.
 
@@ -21,26 +22,15 @@ Die Projektdokumentation wird ausschließlich über das GitLab-Wiki gepflegt. Ä
 == /LC06/ Datenschutz und Zugriffskontrolle
 Personenbezogene Nutzerdaten (z. B. Google-Konten, E-Mail-Adressen) dürfen nur im Rahmen der Authentifizierung gespeichert und verarbeitet werden. Quellcode-Uploads werden ausschließlich temporär für die Analyse gespeichert und danach gelöscht.
 
+// Clients benötigen auch API Schlüssel !?
 == /LC07/ API-Schlüssel-Management
 Alle API-Keys (Firebase, Gemini) dürfen nicht im Code-Repository liegen. Sie müssen über lokale `.env`-Dateien oder GitLab-CI-Umgebungsvariablen verwaltet werden. Der Zugriff auf API-Schlüssel ist nur autorisierten Teammitgliedern gestattet.
 
-== /LC08/ Plattformkompatibilität
-Das System besteht aus einer Android-App und einer Desktop-Version für Windows. Die Desktop-Version dient insbesondere der Verwaltung und Analyse mehrerer Projekte durch Dozenten und wissenschaftliche Mitarbeiter. Eine Unterstützung für macOS ist aktuell nicht vorgesehen.
-
-== /LC09/ Erweiterbarkeit
-Das System muss so aufgebaut sein, dass zukünftig weitere KI-Modelle oder zusätzliche Kriterienkataloge integriert werden können, ohne dass grundlegende Änderungen an der Architektur nötig sind.
-
-== /LC10/ Build-Management
+== /LC08/ Build-Management
 Das Projekt wird über Gradle verwaltet. Abhängigkeiten müssen in der gemeinsamen `build.gradle.kts` definiert werden, um plattformübergreifende Konsistenz sicherzustellen. Build-Vorgänge sollen reproduzierbar sein, d.h. alle Teammitglieder müssen denselben Gradle Wrapper verwenden.
 
-== /LC11/ Versionsverwaltung
-Das Projekt wird mit Git in GitLab versioniert. Branches folgen dem Schema `feature/*`, `bugfix/*` und `release/*`. Merges in den `main`-Branch dürfen nur erfolgen, wenn das Projekt erfolgreich gebaut wurde.
-
-== /LC12/ Logging und Fehlerbehandlung
-Das System soll einheitliche Logging-Mechanismen (z. B. über Ktor oder Android-Logger) verwenden. Fehler während der Codeanalyse oder API-Kommunikation müssen in der App angezeigt und in Firebase Crashlytics protokolliert werden.
-
-== /LC13/ Speicherung von Quellcode
+== /LC09/ Speicherung von Quellcode
 Hochgeladener Quellcode darf nur temporär verarbeitet und nicht dauerhaft gespeichert werden. Nach Abschluss der Analyse werden alle Dateien gelöscht oder anonymisiert.
 
-== /LC14/ Wartung und Zukunftssicherheit
+== /LC10/ Wartung und Zukunftssicherheit
 Nach Abschluss des Projekts soll der Code so dokumentiert und modular aufgebaut sein, dass zukünftige Studierende das System erweitern oder übernehmen können. Änderungen an KI-Modulen oder Kriterienkatalogen sollen ohne großen Anpassungsaufwand möglich sein.

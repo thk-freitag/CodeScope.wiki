@@ -20,3 +20,5 @@ Es handelt sich um eine Neuentwicklung. Das System besteht aus zwei Hauptkompone
 Beide Anwendungen werden mittels Kotlin-Multiplatform (KMP) entwickelt, um eine gemeinsame Codebasis (insbesondere für die Geschäftslogik und Datenverwaltung) zu nutzen. Die Benutzeroberflächen (UI) werden mit Compose-Multiplatform (CMP) realisiert, um ein konsistentes Erscheinungsbild auf dem Desktop und auf Android (analog zu Jetpack Compose) zu gewährleisten.
 
 Als zentraler Datenspeicher für Analyseergebnisse, Kriterienkataloge und Nutzerdaten dient eine Google Firebase Datenbank. Die KI-gestützte Code-Analyse wird durch die Anbindung an die Gemini API von Google realisiert.
+
+*Anpassen* Persistenz: Google Firebase
