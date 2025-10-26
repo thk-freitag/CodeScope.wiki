@@ -12,13 +12,13 @@ rectangle Die-???-KI-Code-Checks {
     usecase (/LF20/ Fragenkataloge Hochladen) as LF20
     usecase (/LF21/ Kriterienkatalog im Kurs teilen) as LF21
     usecase (/LF25/ Kriterienkatalog verwalten) as LF25
-    usecase (/LF30/ Quellcode analyse starten) as LF30
+    usecase (/LF30/ Quellcodeanalyse starten) as LF30
     usecase (/LF31/ Bewertung an Studierende senden) as LF31
-    usecase (/LF40/ Feedback/Bewertung Historie Anzeigen) as LF40
+    usecase (/LF40/ Feedback-/Bewertunghistorie anzeigen) as LF40
     usecase (/LF41/ Analyseergebnisse löschen) as LF41
-    usecase (/LF50/ KI model ändern) as LF50
+    usecase (/LF50/ KI-Modell ändern) as LF50
     usecase (/LF60/ Registrieren) as LF60
-    usecase (/LF61/ Einloggen/Aussloggen) as LF61
+    usecase (/LF61/ Einloggen/Ausloggen) as LF61
     usecase (/LF70/ Kurs anlegen) as LF70
     usecase (/LF71/ Kurs beitreten) as LF71
     usecase (/LF72/ Kursansicht anzeigen) as LF72
@@ -55,7 +55,7 @@ User --> LF71
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für den Quellcode aus (z.B. lokaler Ordner, Google Drive Ordner, Git-Repository-URL). Das System lädt den Quellcode zur temporären Verarbeitung für die Analyse hoch. Dozenten können auch Archive mit mehreren Projekten (Batch-Upload) hochladen.
+Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für den Quellcode aus (z.B. lokaler Ordner, Google-Drive-Ordner, Git-Repository-URL). Das System lädt den Quellcode zur temporären Verarbeitung für die Analyse hoch. Dozenten können auch Archive mit mehreren Projekten (Batch-Upload) hochladen.
 
 
 [[sec:LF20]]
@@ -79,11 +79,11 @@ Beschreibung:: Der Dozent kann einen von ihm verwalteten Kriterienkatalog (siehe
 
 [horizontal]
 Priorität:: Optional
-Akteur:: Dozent
-Beschreibung:: Der Dozent kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen/ändern/löschen, Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm und ggf. geteilten Kursen zur Verfügung.
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen; Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen zur Verfügung.
 
 [[sec:LF30]]
-== [[sec:LF30]] /LF30/ Quellcode analyse starten
+== [[sec:LF30]] /LF30/ Quellcodeanalyse starten
 
 [horizontal]
 Priorität:: Muss
@@ -99,7 +99,7 @@ Akteur:: Dozent
 Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts geprüft und ggf. kommentiert hat (/LF81/), kann er die finale Bewertung explizit für den betreffenden Studierenden freigeben bzw. senden. Der Student wird darüber benachrichtigt (z.B. in der App).
 
 [[sec:LF40]]
-== [[sec:LF40]] /LF40/ Feedback/Bewertung Historie Anzeigen
+== [[sec:LF40]] /LF40/ Feedback-/Bewertunghistorie anzeigen
 
 [horizontal]
 Priorität:: Muss
@@ -112,7 +112,7 @@ Beschreibung:: Der Benutzer kann eine Liste seiner vergangenen Code-Analysen ein
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer kann Analyseergebnisse die von der KI erstellt wurde (/LF30/) von seiner Historie (/LF40/) loschen. Dozenten konnen auch die bewertung die sie an Studente geshickt haben loschen.
+Beschreibung:: Der Benutzer kann Analyseergebnisse, die von der KI erstellt wurden (/LF30/), aus seiner Historie (/LF40/) löschen. Dozenten können auch die Bewertungen löschen, die sie an Studierende geschickt haben.
 
 [[sec:LF50]]
 == [[sec:LF50]] /LF50/ KI-Modell auswählen
@@ -120,7 +120,7 @@ Beschreibung:: Der Benutzer kann Analyseergebnisse die von der KI erstellt wurde
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer Liste verfügbarer KI-Modelle (z.B. verschiedene Gemini-Versionen, Chat-GPT) auswählen, welches für die Bewertung verwendet werden soll. Ein Standardmodell ist vorkonfiguriert.
+Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer Liste verfügbarer KI-Modelle (z.B. verschiedene Gemini-Versionen, ChatGPT) auswählen, welches für die Bewertung verwendet werden soll. Ein Standardmodell ist vorkonfiguriert.
 
 [[sec:LF60]]
 == [[sec:LF60]] /LF60/ Registrieren
@@ -128,10 +128,10 @@ Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer 
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Applikation registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Analysedaten.
+Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Anwendung registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Analysedaten.
 
 [[sec:LF61]]
-== [[sec:LF61]] /LF61/ Einloggen/Aussloggen
+== [[sec:LF61]] /LF61/ Einloggen/Ausloggen
 
 [horizontal]
 Priorität:: Muss
@@ -152,7 +152,7 @@ Beschreibung:: Der Dozent kann über die Desktop-Anwendung einen neuen Kurs erst
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Ein Student kann einem vom Dozenten erstellten Kurs beitreten, z.B. durch Eingabe eines Kurscodes oder über eine Einladung. Nach Beitritt erhält der Student Zugriff auf geteilte Kriterienkataloge (/LF21/).
+Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, entweder durch Eingabe eines Kurscodes oder über eine Einladung. Nach Beitritt erhälten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/).
 
 [[sec:LF72]]
 == [[sec:LF72]] /LF72/ Kursansicht anzeigen
