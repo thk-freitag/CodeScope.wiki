@@ -1,30 +1,51 @@
 [[sec:anwendungsfaelle]]
 = [[sec:anwendungsfaelle]] Anwendungsfälle
 
-NOTE: Stellen Sie in diesem Abschnitt die Funktionen Ihres Systems mittels eines (oder mehrerer) UML-Anwendungsfalldiagramms dar. Vergeben Sie in diesem Anwendungsfalldiagramm IDs wie z.B. ```LF05``` und eine kurze, sprechende Beschreibung (Nomen + Verb). (Für Absolventen des Software-Praktikums (SWP): Dieser Abschnitt entspricht dem Abschnitt `Lastenheft/Produktübersicht` und `Lastenheft/Produktfunktionen`)
-
-NOTE: Noch anpassen:
 [plantuml]
-.UML-Anwendungsfalldiagramm für Parcer
+.UML-Anwendungsfalldiagramm für ???
 ----
 left to right direction
-:User: as User
+:Student: as User
+:Dozent: as Dozent
 rectangle Die-???-KI-Code-Checks {
     usecase (/LF10/ Quellcode Hochladen) as LF10
     usecase (/LF20/ Fragenkataloge Hochladen) as LF20
-    usecase (/LF30/ Quellcode bewerten) as LF30
+    usecase (/LF21/ Kriterienkatalog im Kurs teilen) as LF21
+    usecase (/LF25/ Kriterienkatalog verwalten) as LF25
+    usecase (/LF30/ Quellcode analyse starten) as LF30
+    usecase (/LF31/ Bewertung an Studierende senden) as LF31
     usecase (/LF40/ Feedback/Bewertung Historie Anzeigen) as LF40
+    usecase (/LF41/ Analyseergebnisse löschen) as LF41
     usecase (/LF50/ KI model ändern) as LF50
-    usecase (/LF60/ User Registrieren) as LF60
+    usecase (/LF60/ Registrieren) as LF60
     usecase (/LF61/ Einloggen/Aussloggen) as LF61
+    usecase (/LF70/ Kurs anlegen) as LF70
+    usecase (/LF71/ Kurs beitreten) as LF71
+    usecase (/LF72/ Kursansicht anzeigen) as LF72
+    usecase (/LF80/ Batch-Analyse starten) as LF80
+    usecase (/LF81/ Analyseergebnisse verwalten) as LF81
 }
+
+User <|-U- Dozent
+Dozent --> LF21
+Dozent --> LF31
+Dozent --> LF70
+Dozent --> LF72
+Dozent --> LF80
+Dozent --> LF81
+
+LF80 .> LF10 : includes
+
 User --> LF10
 User --> LF20
+User --> LF25
 User --> LF30
 User --> LF40
+User --> LF41
 User --> LF50
 User --> LF60
 User --> LF61
+User --> LF71
 
 ----
 
@@ -38,7 +59,7 @@ Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für 
 
 
 [[sec:LF20]]
-== [[sec:LF20]] /LF20/ Fragenkataloge Hochladen
+== [[sec:LF20]] /LF20/ Kriterienkataloge Hochladen
 
 [horizontal]
 Priorität:: Muss
@@ -53,8 +74,8 @@ Priorität:: Optional
 Akteur:: Dozent
 Beschreibung:: Der Dozent kann einen von ihm verwalteten Kriterienkatalog (siehe /LF25/) für einen bestimmten Kurs (/LF70/) freigeben. Studierende dieses Kurses (/LF71/) können diesen Katalog dann für ihre Analysen auswählen (/LF20/).
 
-[[sec:LF25]]
-== [[sec:LF25]] /LF25/ Kriterienkatalog verwalten
+[[sec:LF22]]
+== [[sec:LF22]] /LF22/ Kriterienkatalog verwalten
 
 [horizontal]
 Priorität:: Optional
@@ -62,7 +83,7 @@ Akteur:: Dozent
 Beschreibung:: Der Dozent kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen/ändern/löschen, Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm und ggf. geteilten Kursen zur Verfügung.
 
 [[sec:LF30]]
-== [[sec:LF30]] /LF30/ Quellcode bewerten
+== [[sec:LF30]] /LF30/ Quellcode analyse starten
 
 [horizontal]
 Priorität:: Muss
@@ -85,6 +106,14 @@ Priorität:: Muss
 Akteur:: Student, Dozent
 Beschreibung:: Der Benutzer kann eine Liste seiner vergangenen Code-Analysen einsehen. Bei eingeloggtem Zustand (/LF61/) werden die in der Cloud gespeicherten Ergebnisse angezeigt, andernfalls kann er nur die Historie einsehen. Zu jeder Analyse werden Metadaten (Projektname, Datum, Katalog) und das Ergebnis (Status, Feedback) angezeigt.
 
+[[sec:LF41]]
+== [[sec:LF41]] /LF41/ Analyseergebnisse löschen
+
+[horizontal]
+Priorität:: Muss
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer kann Analyseergebnisse die von der KI erstellt wurde (/LF30/) von seiner Historie (/LF40/) loschen. Dozenten konnen auch die bewertung die sie an Studente geshickt haben loschen.
+
 [[sec:LF50]]
 == [[sec:LF50]] /LF50/ KI-Modell auswählen
 
@@ -94,7 +123,7 @@ Akteur:: Student, Dozent
 Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer Liste verfügbarer KI-Modelle (z.B. verschiedene Gemini-Versionen, Chat-GPT) auswählen, welches für die Bewertung verwendet werden soll. Ein Standardmodell ist vorkonfiguriert.
 
 [[sec:LF60]]
-== [[sec:LF60]] /LF60/ Benutzer registrieren
+== [[sec:LF60]] /LF60/ Registrieren
 
 [horizontal]
 Priorität:: Muss
@@ -122,7 +151,7 @@ Beschreibung:: Der Dozent kann über die Desktop-Anwendung einen neuen Kurs erst
 
 [horizontal]
 Priorität:: Optional
-Akteur:: Student
+Akteur:: Student, Dozent
 Beschreibung:: Ein Student kann einem vom Dozenten erstellten Kurs beitreten, z.B. durch Eingabe eines Kurscodes oder über eine Einladung. Nach Beitritt erhält der Student Zugriff auf geteilte Kriterienkataloge (/LF21/).
 
 [[sec:LF72]]
@@ -145,6 +174,6 @@ Beschreibung:: Der Dozent kann über die Desktop-Anwendung mehrere Projekte glei
 == [[sec:LF81]] /LF81/ Analyseergebnisse verwalten
 
 [horizontal]
-Priorität:: Muss
+Priorität:: Optional
 Akteur:: Dozent
 Beschreibung:: Der Dozent kann die automatisch generierten Analyseergebnisse (/LF30/) für einzelne Projekte (insbesondere im Kontext eines Kurses /LF72/) einsehen, manuell überprüfen, einen finalen Status (z.B. "in Ordnung", "nicht in Ordnung - Nachbesserung erforderlich") setzen und zusätzliches schriftliches Feedback hinzufügen, bevor die Bewertung an den Studierenden gesendet wird (/LF31/).
