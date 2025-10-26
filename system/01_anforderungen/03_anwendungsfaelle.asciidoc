@@ -3,6 +3,7 @@
 
 NOTE: Stellen Sie in diesem Abschnitt die Funktionen Ihres Systems mittels eines (oder mehrerer) UML-Anwendungsfalldiagramms dar. Vergeben Sie in diesem Anwendungsfalldiagramm IDs wie z.B. ```LF05``` und eine kurze, sprechende Beschreibung (Nomen + Verb). (Für Absolventen des Software-Praktikums (SWP): Dieser Abschnitt entspricht dem Abschnitt `Lastenheft/Produktübersicht` und `Lastenheft/Produktfunktionen`)
 
+NOTE: Noch anpassen:
 [plantuml]
 .UML-Anwendungsfalldiagramm für Parcer
 ----
@@ -32,65 +33,118 @@ User --> LF61
 
 [horizontal]
 Priorität:: Muss
-Akteur:: User
-Beschreibung:: Der User kann sein Quellcode mit Google Drive oder File Explorer(windows datei system) Hochladen damit es von der KI bewertet werden kann. Der user macht das indem er im windows file system oder in Google Drive ein ordner auswahlt wo der ordner und sein inhalt runtergeladen werden.
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für den Quellcode aus (z.B. lokaler Ordner, Google Drive Ordner, Git-Repository-URL). Das System lädt den Quellcode zur temporären Verarbeitung für die Analyse hoch. Dozenten können auch Archive mit mehreren Projekten (Batch-Upload) hochladen.
+
 
 [[sec:LF20]]
 == [[sec:LF20]] /LF20/ Fragenkataloge Hochladen
 
 [horizontal]
 Priorität:: Muss
-Akteur:: User
-Beschreibung:: Der User kann ein Fragenkataloge in form einer PDF datei hochladen das die KI benutzen kann um Quellcode zu Bewerten.
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer wählt einen vorhandenen Fragenkatalog/Kriterienkatalog aus der Liste aus oder lädt eine neue Katalogdatei (Format: TXT, JSON/YAML, ggf. PDF) für die Analyse hoch.
+
+[[sec:LF21]]
+== [[sec:LF21]] /LF21/ Kriterienkatalog im Kurs teilen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Der Dozent kann einen von ihm verwalteten Kriterienkatalog (siehe /LF25/) für einen bestimmten Kurs (/LF70/) freigeben. Studierende dieses Kurses (/LF71/) können diesen Katalog dann für ihre Analysen auswählen (/LF20/).
+
+[[sec:LF25]]
+== [[sec:LF25]] /LF25/ Kriterienkatalog verwalten
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Der Dozent kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen/ändern/löschen, Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm und ggf. geteilten Kursen zur Verfügung.
 
 [[sec:LF30]]
 == [[sec:LF30]] /LF30/ Quellcode bewerten
 
 [horizontal]
 Priorität:: Muss
-Akteur:: User
-Beschreibung:: Der User kann der KI sein Quellcode bewerten lassen. Der Quellcode wird anhand von einem hochgeladenen Fragenkataloge bewertet. Damit diese aktion ausgefuhrt werden kann muss vorher Quellcode und ein Fragenkataloge hochgeladen werden.
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer startet die KI-basierte Analyse für ein hochgeladenes Projekt (/LF10/) unter Verwendung eines ausgewählten Kriterienkatalogs (/LF20/) und KI-Modells (/LF50/). Die Analyse läuft asynchron im Hintergrund. Das Ergebnis wird nach Abschluss gespeichert und in der Historie (/LF40/) angezeigt.
+
+[[sec:LF31]]
+== [[sec:LF31]] /LF31/ Bewertung an Studierende senden
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts geprüft und ggf. kommentiert hat (/LF81/), kann er die finale Bewertung explizit für den betreffenden Studierenden freigeben bzw. senden. Der Student wird darüber benachrichtigt (z.B. in der App).
 
 [[sec:LF40]]
 == [[sec:LF40]] /LF40/ Feedback/Bewertung Historie Anzeigen
 
 [horizontal]
 Priorität:: Muss
-Akteur:: User
-Beschreibung:: Der User kann seine vorherige bewertung sehen. Wenn er eingeloggt ist kann er alle bewertung die mit diesem konto gemacht worden sind sehen, when nicht kann er nur bewertung sehen die auf dem localen gerat gemacht worden.
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer kann eine Liste seiner vergangenen Code-Analysen einsehen. Bei eingeloggtem Zustand (/LF61/) werden die in der Cloud gespeicherten Ergebnisse angezeigt, andernfalls kann er nur die Historie einsehen. Zu jeder Analyse werden Metadaten (Projektname, Datum, Katalog) und das Ergebnis (Status, Feedback) angezeigt.
 
 [[sec:LF50]]
-== [[sec:LF50]] /LF50/ KI model ändern
+== [[sec:LF50]] /LF50/ KI-Modell auswählen
 
 [horizontal]
 Priorität:: Optional
-Akteur:: User
-Beschreibung:: Der User kann das KI model das benutzt wird um Quellcode zu bewerten andern. Der User wird eine kleine auswahl and modelen gegeben und kann dann eine auswahlen.
+Akteur:: Student, Dozent
+Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer Liste verfügbarer KI-Modelle (z.B. verschiedene Gemini-Versionen, Chat-GPT) auswählen, welches für die Bewertung verwendet werden soll. Ein Standardmodell ist vorkonfiguriert.
 
 [[sec:LF60]]
-== [[sec:LF60]] /LF60/ User Registrieren
+== [[sec:LF60]] /LF60/ Benutzer registrieren
 
 [horizontal]
 Priorität:: Muss
-Akteur:: User
-Beschreibung:: Der User kann mit ein Google konto ein konto für die app erstellen. Das konto kann benutzt werden um Bewertungen in der clould zu speichern.
+Akteur:: Student, Dozent
+Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Applikation registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Analysedaten.
 
 [[sec:LF61]]
 == [[sec:LF61]] /LF61/ Einloggen/Aussloggen
 
 [horizontal]
 Priorität:: Muss
-Akteur:: User
-Beschreibung:: Der User kann sich mit sein Google Konto Ein oder Aussloggen. Er kann auch ohne ein konto die app benutzen.
+Akteur:: Student, Dozent
+Beschreibung:: Ein registrierter Benutzer kann sich mit seinem Google-Konto in der Desktop- oder Android-Anwendung ein- und ausloggen. Der Login ist Voraussetzung für den Zugriff auf in der Cloud gespeicherte Daten (Projekte, Historie, Kurse). Die Basis-Analysefunktionen könnten auch ohne Login verfügbar sein.
 
-lF70 - Kurs anlegen - optional
+[[sec:LF70]]
+== [[sec:LF70]] /LF70/ Kurs anlegen
 
-LF71 - Kurs beitreten - optional
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Der Dozent kann über die Desktop-Anwendung einen neuen Kurs erstellen (z.B. "SYP WS25/26"). Kurse dienen zur Organisation von Projekten und Kriterienkatalogen für eine Gruppe von Studierenden.
 
-LF31 - Bewertung an Student schicken - optional
+[[sec:LF71]]
+== [[sec:LF71]] /LF71/ Kurs beitreten
 
-LF72 - Kurs einsicht anshauen - optional
+[horizontal]
+Priorität:: Optional
+Akteur:: Student
+Beschreibung:: Ein Student kann einem vom Dozenten erstellten Kurs beitreten, z.B. durch Eingabe eines Kurscodes oder über eine Einladung. Nach Beitritt erhält der Student Zugriff auf geteilte Kriterienkataloge (/LF21/).
 
-LF21 - Dozent kann Fragebogen optional mit Studierenden im jeweiligen Kurs hochladen und zur Verfügung stellen - optional 
+[[sec:LF72]]
+== [[sec:LF72]] /LF72/ Kursansicht anzeigen
 
-*Aktuere ändern*
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Dozenten können eine Übersicht aller Projekte und deren Analysestatus innerhalb eines von ihnen verwalteten Kurses anzeigen. 
+
+[[sec:LF80]]
+== [[sec:LF80]] /LF80/ Batch-Analyse starten
+
+[horizontal]
+Priorität:: Muss
+Akteur:: Dozent
+Beschreibung:: Der Dozent kann über die Desktop-Anwendung mehrere Projekte gleichzeitig hochladen (z.B. als ZIP-Archiv mit Unterordnern pro Student/Gruppe) und die Analyse für alle Projekte mit einem ausgewählten Kriterienkatalog und KI-Modell starten.
+
+[[sec:LF81]]
+== [[sec:LF81]] /LF81/ Analyseergebnisse verwalten
+
+[horizontal]
+Priorität:: Muss
+Akteur:: Dozent
+Beschreibung:: Der Dozent kann die automatisch generierten Analyseergebnisse (/LF30/) für einzelne Projekte (insbesondere im Kontext eines Kurses /LF72/) einsehen, manuell überprüfen, einen finalen Status (z.B. "in Ordnung", "nicht in Ordnung - Nachbesserung erforderlich") setzen und zusätzliches schriftliches Feedback hinzufügen, bevor die Bewertung an den Studierenden gesendet wird (/LF31/).
