@@ -1,9 +1,16 @@
 [[sec:akteure]]
 = [[sec:akteure]] Akteure
 
-NOTE: Stellen Sie die Nutzergruppen Ihres System dar.
-
 Es existieren folgende Akteure, die mit der Anwendung interagieren. Die Interaktion zwischen dem System und den Akteuren wird mittels der Kotlin Multiplatform-Anwendung (Desktop und Android) realisiert.
+
+*Admin*::  
+Administratoren verwalten und überwachen die gesamte Plattform. Sie besitzen die höchsten Zugriffsrechte im System und können sämtliche Funktionen von Dozenten nutzen.  
++  
+Ihre Rolle ist notwendig, damit es im System einen zentralen Benutzer gibt, der **Rollen und Rechte verwalten** sowie Benutzer den entsprechenden Gruppen zuordnen kann – beispielsweise Studierende zu Dozenten. Dadurch wird sichergestellt, dass die Plattform **organisiert, sicher und konsistent** bleibt.  
++  
+Admins greifen über eine **separate Administrationsoberfläche** auf erweiterte Systemfunktionen zu. Sie können Benutzerkonten bearbeiten oder löschen und Rollen ändern.  
++  
+Darüber hinaus sind sie befugt, **KI-Modelle zu aktualisieren** sowie **Systemstatistiken und Protokolle einzusehen**, um die Stabilität und Sicherheit der Anwendung dauerhaft sicherzustellen.
 
 *Dozent*::
 Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie können automatisierte Überprüfungen ganzer Software-Projekte auf Basis eines vordefinierten, detaillierten Kriterienkatalogs durch die KI durchführen lassen. Dazu können die Akteuere auch ganze Abgabeordner (z. B. aller Projektgruppen eines Praktikums) hochladen um eine Vielzahl an Projekten zu bewerten. Nach der Analyse können sie die Ergebnisse bzw. Bemerkungen von ihrem jeweiligen Kurs einsehen, den Status (z. B. "bestanden" / "nicht bestanden") setzen und Feedback für die Studierenden hinterlegen.
