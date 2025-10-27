@@ -6,7 +6,7 @@
 .UML-Anwendungsfalldiagramm für CodeScope
 ----
 left to right direction
-:Student: as User
+:Student: as Student
 :Dozent: as Dozent
 :Admin: as Admin
 
@@ -34,26 +34,26 @@ rectangle CodeScope {
     usecase (/LF100/ Rollen vergeben) as LF100
 }
 Dozent <|-- Admin
-User <|-l- Dozent
+Student <|-l- Dozent
 
-User --> LF10
-User --> LF20
-User --> LF21
+Student --> LF10
+Student --> LF20
+Student --> LF21
 LF22 .u.> LF72 : <<includes>>
 LF23 .u.> LF21 : <<includes>>
-User --> LF30
+Student --> LF30
 LF31 .u.> LF40 : <<extends>> \n[nur Dozent]
-User --> LF40
+Student --> LF40
 LF41 .u.> LF40 : <<includes>>
-User --> LF50
-User --> LF60
-User --> LF61
+Student --> LF50
+Student --> LF60
+Student --> LF61
 Dozent --> LF70
-User --> LF71
+Student --> LF71
 Dozent --> LF72
 LF73 .u.> LF72 : <<includes>>
 LF74 .u.> LF75 : <<includes>>
-User --> LF75
+Student --> LF75
 Dozent --> LF80
 LF90 .u.> LF40 : <<extends>> \n[nur Dozent]
 Admin -d-> LF100
@@ -210,7 +210,7 @@ Beschreibung:: Studenten können Mitglieder und den Dozenten eines Kurses, an de
 == [[sec:LF80]] /LF80/ Batch-Analyse starten
 
 [horizontal]
-Priorität:: Muss
+Priorität:: Optional
 Akteur:: Dozent
 Beschreibung:: Dozenten können über die Desktop-Anwendung mehrere Projekte gleichzeitig hochladen und die Analyse für alle Projekte mit einem ausgewählten Kriterienkatalog und KI-Modell starten.
 
