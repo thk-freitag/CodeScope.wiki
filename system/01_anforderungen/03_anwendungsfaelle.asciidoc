@@ -2,16 +2,20 @@
 = [[sec:anwendungsfaelle]] Anwendungsfälle
 
 [plantuml]
-.UML-Anwendungsfalldiagramm für ???
+:plantuml-format: svg
+.UML-Anwendungsfalldiagramm für CodeScope
 ----
 left to right direction
 :Student: as User
 :Dozent: as Dozent
-rectangle Die-???-KI-Code-Checks {
+:Admin: as Admin
+
+rectangle CodeScope {
     usecase (/LF10/ Quellcode Hochladen) as LF10
-    usecase (/LF20/ Fragenkataloge Hochladen) as LF20
-    usecase (/LF21/ Kriterienkatalog im Kurs teilen) as LF21
-    usecase (/LF25/ Kriterienkatalog verwalten) as LF25
+    usecase (/LF20/ Kriterienkatalog Hochladen) as LF20
+    usecase (/LF21/ Kriterienkataloge Anzeigen) as LF21
+    usecase (/LF22/ Kriterienkatalog im Kurs teilen) as LF22
+    usecase (/LF23/ Kriterienkatalog verwalten) as LF23
     usecase (/LF30/ Quellcodeanalyse starten) as LF30
     usecase (/LF31/ Bewertung an Studierende senden) as LF31
     usecase (/LF40/ Feedback-/Bewertunghistorie anzeigen) as LF40
@@ -21,31 +25,39 @@ rectangle Die-???-KI-Code-Checks {
     usecase (/LF61/ Einloggen/Ausloggen) as LF61
     usecase (/LF70/ Kurs anlegen) as LF70
     usecase (/LF71/ Kurs beitreten) as LF71
-    usecase (/LF72/ Kursansicht anzeigen) as LF72
+    usecase (/LF72/ Dozenten Kursansicht anzeigen) as LF72
+    usecase (/LF73/ Kursmitlied entfernen) as LF73
+    usecase (/LF74/ Kursmitliedschaft beenden) as  LF74
+    usecase (/LF75/ Studenten Kursansicht anzeigen) as LF75
     usecase (/LF80/ Batch-Analyse starten) as LF80
-    usecase (/LF81/ Analyseergebnisse verwalten) as LF81
+    usecase (/LF90/ Analyseergebnisse verwalten) as LF90
+    usecase (/LF100/ Rolen vegeben) as LF100
 }
-
-User <|-U- Dozent
-Dozent --> LF21
-Dozent --> LF31
-Dozent --> LF70
-Dozent --> LF72
-Dozent --> LF80
-Dozent --> LF81
-
-LF80 .> LF10 : includes
+Dozent <|-- Admin
+User <|-l- Dozent
 
 User --> LF10
 User --> LF20
-User --> LF25
+User --> LF21
+LF22 .u.> LF72 : <<includes>>
+LF23 .u.> LF21 : <<includes>>
 User --> LF30
+LF31 .u.> LF40 : <<extends>> \n[nur Dozent]
 User --> LF40
-User --> LF41
+LF41 .u.> LF40 : <<includes>>
 User --> LF50
 User --> LF60
 User --> LF61
+Dozent --> LF70
 User --> LF71
+Dozent --> LF72
+LF73 .u.> LF72 : <<includes>>
+LF74 .u.> LF75 : <<includes>>
+User --> LF75
+Dozent --> LF80
+LF90 .u.> LF40 : <<extends>> \n[nur Dozent]
+Admin -d-> LF100
+
 
 ----
 
@@ -55,32 +67,40 @@ User --> LF71
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für den Quellcode aus (z.B. lokaler Ordner, Google-Drive-Ordner, Git-Repository-URL). Das System lädt den Quellcode zur temporären Verarbeitung für die Analyse hoch. Dozenten können auch Archive mit mehreren Projekten (Batch-Upload) hochladen.
+Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für den Quellcode aus (z.B. lokaler Ordner, Google-Drive-Ordner, Git-Repository-URL). Das System lädt den Quellcode zur temporären Verarbeitung für die Analyse hoch. Dozenten können auch Archive mit mehreren Projekten (/LF80/) hochladen.
 
 
 [[sec:LF20]]
-== [[sec:LF20]] /LF20/ Kriterienkataloge Hochladen
+== [[sec:LF20]] /LF20/ Kriterienkatalog Hochladen
 
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer wählt einen vorhandenen Fragenkatalog/Kriterienkatalog aus der Liste aus oder lädt eine neue Katalogdatei (Format: TXT, JSON/YAML, ggf. PDF) für die Analyse hoch.
+Beschreibung:: Der Benutzer wählt einen vorhandenen Kriterienkatalog aus der Liste aus oder lädt eine neue Katalogdatei (Format: TXT, JSON/YAML, ggf. PDF) für die Analyse hoch.
 
 [[sec:LF21]]
-== [[sec:LF21]] /LF21/ Kriterienkatalog im Kurs teilen
+== [[sec:LF21]] /LF21/ Kriterienkataloge Anzeigen
+
+[horizontal]
+Priorität:: Muss
+Akteur:: Student, Dozent
+Beschreibung:: Benutzer können ihre kriterienkataloge(selbst hochgeladen, erstellt oder vom kurs bekommen) anzeigen lassen und exportieren.
+
+[[sec:LF22]]
+== [[sec:LF22]] /LF22/ Kriterienkatalog im Kurs teilen
 
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Der Dozent kann einen von ihm verwalteten Kriterienkatalog (siehe /LF25/) für einen bestimmten Kurs (/LF70/) freigeben. Studierende dieses Kurses (/LF71/) können diesen Katalog dann für ihre Analysen auswählen (/LF20/).
+Beschreibung:: Dozenten können einen von ihm verwalteten Kriterienkatalog (siehe /LF22/) für einen bestimmten Kurs (/LF70/) freigeben. Studierende dieses Kurses (/LF71/) können diesen Katalog dann für ihre Analysen auswählen (/LF20/).
 
-[[sec:LF22]]
-== [[sec:LF22]] /LF22/ Kriterienkatalog verwalten
+[[sec:LF23]]
+== [[sec:LF23]] /LF23/ Kriterienkatalog verwalten
 
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen; Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen zur Verfügung.
+Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen; Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. (/LF22/) geteilten Kursen zur Verfügung.
 
 [[sec:LF30]]
 == [[sec:LF30]] /LF30/ Quellcodeanalyse starten
@@ -96,7 +116,7 @@ Beschreibung:: Der Benutzer startet die KI-basierte Analyse für ein hochgeladen
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts geprüft und ggf. kommentiert hat (/LF81/), kann er die finale Bewertung explizit für den betreffenden Studierenden freigeben bzw. senden. Der Student wird darüber benachrichtigt (z.B. in der App).
+Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts geprüft und ggf. kommentiert hat (/LF90/), kann er die finale Bewertung explizit für den betreffenden Studierenden in seinem Kurs freigeben bzw. senden. Der Student kriegt dazu eine push notification.
 
 [[sec:LF40]]
 == [[sec:LF40]] /LF40/ Feedback-/Bewertunghistorie anzeigen
@@ -104,7 +124,7 @@ Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts 
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer kann eine Liste seiner vergangenen Code-Analysen einsehen. Bei eingeloggtem Zustand (/LF61/) werden die in der Cloud gespeicherten Ergebnisse angezeigt, andernfalls kann er nur die Historie einsehen. Zu jeder Analyse werden Metadaten (Projektname, Datum, Katalog) und das Ergebnis (Status, Feedback) angezeigt.
+Beschreibung:: Der Benutzer kann eine Liste seiner vergangenen Code-Analysen einsehen. Bei eingeloggtem Zustand (/LF61/) werden die in der Cloud gespeicherten Ergebnisse angezeigt, andernfalls kann er nur die Historie einsehen. Zu jeder Analyse werden Metadaten (Datum, Kriterienkatalog) und das Ergebnis (Status, Feedback) angezeigt.
 
 [[sec:LF41]]
 == [[sec:LF41]] /LF41/ Analyseergebnisse löschen
@@ -128,7 +148,7 @@ Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer 
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Anwendung registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Analysedaten.
+Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Anwendung registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Nutzerdaten(Analysehistorie, Kriterienkataloge) und das beitreten eines Kurses.
 
 [[sec:LF61]]
 == [[sec:LF61]] /LF61/ Einloggen/Ausloggen
@@ -136,7 +156,7 @@ Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Anw
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Ein registrierter Benutzer kann sich mit seinem Google-Konto in der Desktop- oder Android-Anwendung ein- und ausloggen. Der Login ist Voraussetzung für den Zugriff auf in der Cloud gespeicherte Daten (Projekte, Historie, Kurse). Die Basis-Analysefunktionen könnten auch ohne Login verfügbar sein.
+Beschreibung:: Ein registrierter Benutzer kann sich mit seinem Google-Konto in der Desktop- oder Android-Anwendung ein- und ausloggen. Der Login ist Voraussetzung für den Zugriff auf in der Cloud gespeicherte Daten (Analysehistorie, Kriterienkataloge, Kurse).
 
 [[sec:LF70]]
 == [[sec:LF70]] /LF70/ Kurs anlegen
@@ -144,7 +164,7 @@ Beschreibung:: Ein registrierter Benutzer kann sich mit seinem Google-Konto in d
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Der Dozent kann über die Desktop-Anwendung einen neuen Kurs erstellen (z.B. "SYP WS25/26"). Kurse dienen zur Organisation von Projekten und Kriterienkatalogen für eine Gruppe von Studierenden.
+Beschreibung:: Dozenten können einen neuen Kurs erstellen (z.B. "SYP WS25/26"). Kurse dienen zur Bewertung von Projekten und das teilen Kriterienkataloge für eine Gruppe von Studierenden.
 
 [[sec:LF71]]
 == [[sec:LF71]] /LF71/ Kurs beitreten
@@ -152,15 +172,39 @@ Beschreibung:: Der Dozent kann über die Desktop-Anwendung einen neuen Kurs erst
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, entweder durch Eingabe eines Kurscodes oder über eine Einladung. Nach Beitritt erhälten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/).
+Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, durch Eingabe des Kurscode. Nach Beitritt erhälten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierenden kursansicht(/LF75/).
 
 [[sec:LF72]]
-== [[sec:LF72]] /LF72/ Kursansicht anzeigen
+== [[sec:LF72]] /LF72/ Dozenten Kursansicht anzeigen
 
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können eine Übersicht aller Projekte und deren Analysestatus innerhalb eines von ihnen verwalteten Kurses anzeigen. 
+Beschreibung:: Dozenten können alle studierende die in ihrem kurs sind sehen und vervalten. Dozenten können auch zur jeden student alle Analysen die der Dozent and den Studierenden geschickt hat anzeigen lassen.
+
+[[sec:LF73]]
+== [[sec:LF73]] /LF73/ Kursmitlied entfernen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Dozenten können uber die Kursansicht(/LF72/) studentierende im kurs enfernen.
+
+[[sec:LF74]]
+== [[sec:LF74]] /LF74/ Kursmitliedschaft beenden
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Studenten können ein kurs indem sie sind verlassen indem sie den button im Studenten kuransicht(/LF75/) clicken.
+
+[[sec:LF75]]
+== [[sec:LF75]] /LF75/ Studentenkursansicht anzeigen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Dozent
+Beschreibung:: Studenten können Mitlieder und den Dozent von einem kurs, wo der Student drin ist sehen. Von dieser ansicht konnen sie auch den kurs verlassen(/LF74/)
 
 [[sec:LF80]]
 == [[sec:LF80]] /LF80/ Batch-Analyse starten
@@ -168,12 +212,20 @@ Beschreibung:: Dozenten können eine Übersicht aller Projekte und deren Analyse
 [horizontal]
 Priorität:: Muss
 Akteur:: Dozent
-Beschreibung:: Der Dozent kann über die Desktop-Anwendung mehrere Projekte gleichzeitig hochladen (z.B. als ZIP-Archiv mit Unterordnern pro Student/Gruppe) und die Analyse für alle Projekte mit einem ausgewählten Kriterienkatalog und KI-Modell starten.
+Beschreibung:: Dozenten können über die Desktop-Anwendung mehrere Projekte gleichzeitig hochladen und die Analyse für alle Projekte mit einem ausgewählten Kriterienkatalog und KI-Modell starten.
 
-[[sec:LF81]]
-== [[sec:LF81]] /LF81/ Analyseergebnisse verwalten
+[[sec:LF90]]
+== [[sec:LF90]] /LF90/ Analyseergebnisse verwalten
 
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Der Dozent kann die automatisch generierten Analyseergebnisse (/LF30/) für einzelne Projekte (insbesondere im Kontext eines Kurses /LF72/) einsehen, manuell überprüfen, einen finalen Status (z.B. "in Ordnung", "nicht in Ordnung - Nachbesserung erforderlich") setzen und zusätzliches schriftliches Feedback hinzufügen, bevor die Bewertung an den Studierenden gesendet wird (/LF31/).
+Beschreibung:: Dozenten können die automatisch generierten Analyseergebnisse (/LF30/) für einzelne Projekte (insbesondere im Kontext eines Kurses /LF72/) einsehen, manuell überprüfen, einen finalen Status (z.B. "in Ordnung", "nicht in Ordnung - Nachbesserung erforderlich") setzen und zusätzliches schriftliches Feedback hinzufügen, bevor die Bewertung an den Studierenden gesendet wird (/LF31/).
+
+[[sec:LF100]]
+== [[sec:LF100]] /LF100/ Rolen vegeben
+
+[horizontal]
+Priorität:: Muss
+Akteur:: Admin
+Beschreibung:: Admins können an existerende User mit der role Student die Dozent role vergeben indem sie die Email einen existierenden User eingeben.
