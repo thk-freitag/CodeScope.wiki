@@ -26,12 +26,12 @@ rectangle CodeScope {
     usecase (/LF70/ Kurs anlegen) as LF70
     usecase (/LF71/ Kurs beitreten) as LF71
     usecase (/LF72/ Dozenten Kursansicht anzeigen) as LF72
-    usecase (/LF73/ Kursmitlied entfernen) as LF73
-    usecase (/LF74/ Kursmitliedschaft beenden) as  LF74
+    usecase (/LF73/ Kursmitglied entfernen) as LF73
+    usecase (/LF74/ Kursmitgliedschaft beenden) as  LF74
     usecase (/LF75/ Studenten Kursansicht anzeigen) as LF75
     usecase (/LF80/ Batch-Analyse starten) as LF80
     usecase (/LF90/ Analyseergebnisse verwalten) as LF90
-    usecase (/LF100/ Rolen vegeben) as LF100
+    usecase (/LF100/ Rollen vergeben) as LF100
 }
 Dozent <|-- Admin
 User <|-l- Dozent
@@ -84,7 +84,7 @@ Beschreibung:: Der Benutzer wählt einen vorhandenen Kriterienkatalog aus der Li
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Benutzer können ihre kriterienkataloge(selbst hochgeladen, erstellt oder vom kurs bekommen) anzeigen lassen und exportieren.
+Beschreibung:: Benutzer können ihre Kriterienkataloge(selbst hochgeladen, erstellt oder vom Kurs erhalten) anzeigen lassen und exportieren.
 
 [[sec:LF22]]
 == [[sec:LF22]] /LF22/ Kriterienkatalog im Kurs teilen
@@ -92,7 +92,7 @@ Beschreibung:: Benutzer können ihre kriterienkataloge(selbst hochgeladen, erste
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können einen von ihm verwalteten Kriterienkatalog (siehe /LF22/) für einen bestimmten Kurs (/LF70/) freigeben. Studierende dieses Kurses (/LF71/) können diesen Katalog dann für ihre Analysen auswählen (/LF20/).
+Beschreibung:: Dozenten können einen von ihm verwalteten Kriterienkatalog (siehe /LF23/) für einen bestimmten Kurs (/LF70/) freigeben. Studierende dieses Kurses (/LF71/) können diesen Katalog dann für ihre Analysen auswählen (/LF20/).
 
 [[sec:LF23]]
 == [[sec:LF23]] /LF23/ Kriterienkatalog verwalten
@@ -100,7 +100,7 @@ Beschreibung:: Dozenten können einen von ihm verwalteten Kriterienkatalog (sieh
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen; Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. (/LF22/) geteilten Kursen zur Verfügung.
+Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen; Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen (/LF22/) zur Verfügung.
 
 [[sec:LF30]]
 == [[sec:LF30]] /LF30/ Quellcodeanalyse starten
@@ -116,7 +116,7 @@ Beschreibung:: Der Benutzer startet die KI-basierte Analyse für ein hochgeladen
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts geprüft und ggf. kommentiert hat (/LF90/), kann er die finale Bewertung explizit für den betreffenden Studierenden in seinem Kurs freigeben bzw. senden. Der Student kriegt dazu eine push notification.
+Beschreibung:: Nachdem ein Dozent die Analyseergebnisse eines Studentenprojekts geprüft und ggf. kommentiert hat (/LF90/), kann er die finale Bewertung explizit für den betreffenden Studierenden in seinem Kurs freigeben bzw. senden. Der Student erhält dazu eine Push-Notification.
 
 [[sec:LF40]]
 == [[sec:LF40]] /LF40/ Feedback-/Bewertunghistorie anzeigen
@@ -148,7 +148,7 @@ Beschreibung:: Vor dem Start einer Analyse (/LF30/) kann der Benutzer aus einer 
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Anwendung registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Nutzerdaten(Analysehistorie, Kriterienkataloge) und das beitreten eines Kurses.
+Beschreibung:: Ein neuer Benutzer kann sich über sein Google-Konto für die Anwendung registrieren. Das System legt ein Benutzerprofil in Firebase Authentication an und verknüpft es für die Cloud-Speicherung von Nutzerdaten (Analysehistorie, Kriterienkataloge) und das Beitreten zu einem Kurs.
 
 [[sec:LF61]]
 == [[sec:LF61]] /LF61/ Einloggen/Ausloggen
@@ -164,7 +164,7 @@ Beschreibung:: Ein registrierter Benutzer kann sich mit seinem Google-Konto in d
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können einen neuen Kurs erstellen (z.B. "SYP WS25/26"). Kurse dienen zur Bewertung von Projekten und das teilen Kriterienkataloge für eine Gruppe von Studierenden.
+Beschreibung:: Dozenten können einen neuen Kurs erstellen (z.B. "SYP WS25/26"). Kurse dienen zur Bewertung von Projekten und zum Teilen vom Kriterienkatalogen für eine Gruppe von Studierenden.
 
 [[sec:LF71]]
 == [[sec:LF71]] /LF71/ Kurs beitreten
@@ -172,7 +172,7 @@ Beschreibung:: Dozenten können einen neuen Kurs erstellen (z.B. "SYP WS25/26").
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, durch Eingabe des Kurscode. Nach Beitritt erhälten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierenden kursansicht(/LF75/).
+Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, durch Eingabe des Kurscode. Nach dem Beitritt erhalten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierendenkursansicht(/LF75/).
 
 [[sec:LF72]]
 == [[sec:LF72]] /LF72/ Dozenten Kursansicht anzeigen
@@ -180,7 +180,7 @@ Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten,
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können alle studierende die in ihrem kurs sind sehen und vervalten. Dozenten können auch zur jeden student alle Analysen die der Dozent and den Studierenden geschickt hat anzeigen lassen.
+Beschreibung:: Dozenten können alle Studierende, die in ihrem Kurs sind, sehen und verw alten. Sie können außerdem für jeden Studierenden alle Analysen anzeigen lassen, die der Dozent an ihn gesendet hat.
 
 [[sec:LF73]]
 == [[sec:LF73]] /LF73/ Kursmitlied entfernen
@@ -188,7 +188,7 @@ Beschreibung:: Dozenten können alle studierende die in ihrem kurs sind sehen un
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können uber die Kursansicht(/LF72/) studentierende im kurs enfernen.
+Beschreibung:: Dozenten können über die Kursansicht (/LF72/) Studierende aus dem Kurs enfernen.
 
 [[sec:LF74]]
 == [[sec:LF74]] /LF74/ Kursmitliedschaft beenden
@@ -196,7 +196,7 @@ Beschreibung:: Dozenten können uber die Kursansicht(/LF72/) studentierende im k
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Studenten können ein kurs indem sie sind verlassen indem sie den button im Studenten kuransicht(/LF75/) clicken.
+Beschreibung:: Studenten können ein Kurs, in dem sie sind, verlassen, indem sie den Button im Studentenkuransicht (/LF75/) klicken.
 
 [[sec:LF75]]
 == [[sec:LF75]] /LF75/ Studentenkursansicht anzeigen
@@ -204,7 +204,7 @@ Beschreibung:: Studenten können ein kurs indem sie sind verlassen indem sie den
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Studenten können Mitlieder und den Dozent von einem kurs, wo der Student drin ist sehen. Von dieser ansicht konnen sie auch den kurs verlassen(/LF74/)
+Beschreibung:: Studenten können Mitglieder und den Dozenten eines Kurses, an dem sie teilnehmen, sehen. Von dieser Ansicht können sie auch den Kurs verlassen(/LF74/)
 
 [[sec:LF80]]
 == [[sec:LF80]] /LF80/ Batch-Analyse starten
@@ -228,4 +228,4 @@ Beschreibung:: Dozenten können die automatisch generierten Analyseergebnisse (/
 [horizontal]
 Priorität:: Muss
 Akteur:: Admin
-Beschreibung:: Admins können an existerende User mit der role Student die Dozent role vergeben indem sie die Email einen existierenden User eingeben.
+Beschreibung:: Admins können bestehenden Nutzenden mit der Rolle Student die Rolle Dozent zuweisen, indem sie die E-Mail-Adresse eines bestehenden Nutzenden eingeben.
