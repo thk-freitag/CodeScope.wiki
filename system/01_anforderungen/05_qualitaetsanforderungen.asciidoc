@@ -4,7 +4,7 @@
 [horizontal]
 == /LQ01/ Reaktionszeit der Benutzeroberfläche
 Kategorie:: Performance / Antwortszeit
-Beschreibung:: Das System muss unabhängig von der externen KI-Analyse (Gemini API) flüssig bedienbar bleiben. Aktionen wie Uploads, Navigation und das Anzeigen vergangener Bewertungen dürfen eine Reaktionszeit von 1 Sekunde nicht überschreiten.
+Beschreibung:: Das System muss unabhängig von der externen KI-Analyse (Gemini API) flüssig bedienbar bleiben. Aktionen wie Navigation und das Anzeigen vergangener Bewertungen dürfen eine Reaktionszeit von ca. 1 Sekunde nicht überschreiten.
 
 [horizontal]
 == /LQ02/ Asynchrone Verarbeitung von Analysen
@@ -12,9 +12,9 @@ Kategorie:: Performance / Durchsatz
 Beschreibung:: Die Bewertung von Quellcode durch die KI erfolgt asynchron. Während die Analyse läuft, zeigt das System den aktuellen Status („Analyse läuft“, „Ergebnisse werden geladen“) an. Dadurch kann der Nutzer weiterarbeiten, ohne dass die App blockiert.
 
 [horizontal]
-== /LQ03/ Skalierbarkeit der Cloud-Datenbank
+== /LQ03/ Skalierbarkeit der Cloud-Datenbank (Free Tier)
 Kategorie:: Performance / Skalierbarkeit
-Beschreibung:: Das System muss bis zu 250 aktive Nutzer gleichzeitig unterstützen können, ohne dass Antwortzeiten spürbar steigen.
+Beschreibung:: Das System muss unter Nutzung des Firebase Spark Plans (Free Tier) stabil funktionieren. Bei Nutzung von Cloud Firestore als primärer Datenbank sollen typische Interaktionen (Ergebnisse laden, Kataloge anzeigen) auch bei bis zu 100 gleichzeitig aktiven Nutzern performant bleiben, solange die täglichen Lese-/Schreiblimits des Free Tiers nicht überschritten werden.
 
 [horizontal]
 == /LQ04/ Verfügbarkeit

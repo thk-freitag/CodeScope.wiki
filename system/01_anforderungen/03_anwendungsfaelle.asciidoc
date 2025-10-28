@@ -228,7 +228,7 @@ Akteur:: Dozent
 Beschreibung:: Dozenten können die automatisch generierten Analyseergebnisse (/LF30/) für einzelne Projekte (insbesondere im Kontext eines Kurses /LF72/) einsehen, manuell überprüfen, einen finalen Status (z.B. "in Ordnung", "nicht in Ordnung - Nachbesserung erforderlich") setzen und zusätzliches schriftliches Feedback hinzufügen, bevor die Bewertung an den Studierenden gesendet wird (/LF31/).
 
 [[sec:LF100]]
-== [[sec:LF100]] /LF100/ Rolen vegeben
+== [[sec:LF100]] /LF100/ Rollen vegeben
 
 [horizontal]
 Priorität:: Muss
