@@ -39,23 +39,23 @@ Student <|-l- Dozent
 Student --> LF10
 Student --> LF20
 Student --> LF21
-LF22 .u.> LF72 : <<includes>>
-LF23 .u.> LF21 : <<includes>>
+LF22 .u.> LF72 : <<include>>
+LF23 .u.> LF21 : <<include>>
 Student --> LF30
-LF31 .u.> LF40 : <<extends>> \n[nur Dozent]
+LF31 .u.> LF40 : <<include>>
 Student --> LF40
-LF41 .u.> LF40 : <<includes>>
+LF41 .u.> LF40 : <<include>>
 Student --> LF50
 Student --> LF60
 Student --> LF61
 Dozent --> LF70
 Student --> LF71
 Dozent --> LF72
-LF73 .u.> LF72 : <<includes>>
-LF74 .u.> LF75 : <<includes>>
+LF73 .u.> LF72 : <<include>>
+LF74 .u.> LF75 : <<include>>
 Student --> LF75
 Dozent --> LF80
-LF90 .u.> LF40 : <<extends>> \n[nur Dozent]
+LF90 .u.> LF40 : <<include>>
 Admin -d-> LF100
 
 
