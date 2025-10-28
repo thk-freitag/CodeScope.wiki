@@ -1,9 +1,9 @@
 [[sec:daten]]
 = [[sec:daten]] Daten
-NOTE: Beschreiben Sie in diesem Abschnitt die in Ihrem System verarbeiteten Daten. Es geht in diesem Abschnitt weniger um die technisch Ausgestaltung der Daten, sondern in erster Linie darum, ein gemeinesames Verständnis der verschiedenen, für das System relevanten Entitätstypen und deren Zusammenhänge herzustellen.
+
 [[sec:daten]]
 
-Im System „??? KI-Code Checks“ werden verschiedene Entitätstypen verarbeitet, die für die Durchführung und Verwaltung von automatisierten Codeanalysen notwendig sind. Die folgenden Abschnitte beschreiben die fachlich relevanten Datenobjekte und ihre Beziehungen auf konzeptioneller Ebene. Ziel ist es, ein gemeinsames Verständnis der zentralen Entitäten zu schaffen, ohne dabei auf technische Details der Speicherung (z. B. in Firebase) einzugehen.
+Im System CodeScope werden verschiedene Entitätstypen verarbeitet, die für die Durchführung und Verwaltung von automatisierten Codeanalysen notwendig sind. Die folgenden Abschnitte beschreiben die fachlich relevanten Datenobjekte und ihre Beziehungen auf konzeptioneller Ebene. Ziel ist es, ein gemeinsames Verständnis der zentralen Entitäten zu schaffen, ohne dabei auf technische Details der Speicherung (z. B. in Firebase) einzugehen.
 
 == /LD01/ Projekt
 Ein *Projekt* repräsentiert eine von einem Nutzer hochgeladene Codebasis, die durch die KI analysiert werden soll. 
