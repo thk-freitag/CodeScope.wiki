@@ -10,6 +10,8 @@ left to right direction
 :Dozent: as Dozent
 :Admin: as Admin
 
+:KI: as KI
+
 rectangle CodeScope {
     usecase (/LF10/ Quellcode Hochladen) as LF10
     usecase (/LF20/ Kriterienkatalog Hochladen) as LF20
@@ -32,6 +34,7 @@ rectangle CodeScope {
     usecase (/LF80/ Batch-Analyse starten) as LF80
     usecase (/LF90/ Analyseergebnisse verwalten) as LF90
     usecase (/LF100/ Rollen vergeben) as LF100
+    usecase (/LF110/ Quellcodeanalyse durchführen) as LF110
 }
 Dozent <|-- Admin
 Student <|-l- Dozent
@@ -57,6 +60,8 @@ Student --> LF75
 Dozent --> LF80
 LF90 .u.> LF40 : <<include>>
 Admin -d-> LF100
+KI --> LF110
+LF30 --> KI
 
 
 ----
@@ -229,3 +234,11 @@ Beschreibung:: Dozenten können die automatisch generierten Analyseergebnisse (/
 Priorität:: Muss
 Akteur:: Admin
 Beschreibung:: Admins können bestehenden Nutzenden mit der Rolle Student die Rolle Dozent zuweisen, indem sie die E-Mail-Adresse eines bestehenden Nutzenden eingeben.
+
+[[sec:LF110]]
+== [[sec:LF110]] /LF110/ Quellcodeanalyse durchführen
+
+[horizontal]
+Priorität:: Muss
+Akteur:: KI
+Beschreibung:: Die KI(Google Gemeni API als Default) verwendet einen angegebenen Kriterienkatalog (/LF20/), und Quellcode (/LF10/), um eine Quellcodeanalyse durchzuführen.
