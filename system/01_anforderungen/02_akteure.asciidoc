@@ -21,3 +21,12 @@ Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie 
 Studierende nutzen die Desktop-Anwendung, um ihre eigenen Softwareprojekte (z. B. von GitLab oder lokal) hochzuladen und mit einem eigenen oder einem vorgegebenen Kriterienkatalog von der KI überprüfen zu lassen. Sie erhalten direktes Feedback und Verbesserungsvorschläge zum Code, welcher nur vom Studierenden selbst eingesehen werden kann.
 +
 Zudem können Studierende in der Android-App (oder Desktop-App) das finale Ergebnis ihrer Abgabe  inklusive des Status (bestanden/nicht bestanden) und das Feedback einsehen, sobald diese vom Dozenten bewertet wurde.
+
+*KI*::  
+Die Künstliche Intelligenz (KI) bildet das technische Kernsystem der Plattform und fungiert als automatisierter Akteur. Sie analysiert und bewertet den eingereichten Quellcode anhand eines oder mehreren vordefinierten Kriterienkatalogs.  
++  
+Die KI führt **Code-Analysen** sowohl syntaktisch (z. B. Formatierung, Struktur, Code-Smells) als auch semantisch (z. B. Logik, Funktionalität, Effizienz) durch. Auf dieser Grundlage erstellt sie **Feedback und Verbesserungsvorschläge**, die den Studierenden und Dozenten zur Verfügung gestellt werden.  
++  
+Dozenten können mithilfe der KI automatisierte **Projektbewertungen** für einzelne oder mehrere Abgaben (Batch-Analysen) initiieren. Studierende können hingegen gezielte **Einzelprüfungen** ihrer Projekte durchführen lassen, um vor der finalen Abgabe Verbesserungspotenzial zu erkennen.  
++  
+Die KI kommuniziert über eine API-Schnittstelle mit der Kotlin-Multiplattform-Anwendung.
