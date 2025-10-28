@@ -13,7 +13,7 @@ Admins greifen über eine **separate Administrationsoberfläche** auf erweiterte
 Darüber hinaus sind sie befugt, **KI-Modelle zu aktualisieren** sowie **Systemstatistiken und Protokolle einzusehen**, um die Stabilität und Sicherheit der Anwendung dauerhaft sicherzustellen.
 
 *Dozent*::
-Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie können automatisierte Überprüfungen ganzer Software-Projekte auf Basis eines vordefinierten, detaillierten Kriterienkatalogs durch die KI durchführen lassen. Dazu können die Akteuere auch ganze Abgabeordner (z. B. aller Projektgruppen eines Praktikums) hochladen um eine Vielzahl an Projekten zu bewerten. Nach der Analyse können sie die Ergebnisse bzw. Bemerkungen von ihrem jeweiligen Kurs einsehen, den Status (z. B. "bestanden" / "nicht bestanden") setzen und Feedback für die Studierenden hinterlegen.
+Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie können automatisierte Überprüfungen ganzer Software-Projekte auf Basis eines vordefinierten, detaillierten Kriterienkatalogs durch die KI durchführen lassen. Dazu können die Akteuere auch ganze Abgabeordner (z. B. aller Projektgruppen eines Praktikums) hochladen um eine Vielzahl an Projekten zu bewerten. Nach der Analyse können sie die Ergebnisse bzw. Bemerkungen von ihrem jeweiligen Kurs einsehen, den Status (z. B. "in Ordnung" / "nicht in Ordnung") setzen und Feedback für die Studierenden hinterlegen.
 +
 Über die Android-App können Dozenten die Ergebnisse und den Status aller Abgaben mobil einsehen, um diese beispielsweise während eines Praktikumstermins direkt mit den Studierenden zu besprechen.
 
