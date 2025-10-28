@@ -29,7 +29,7 @@ Alle API-Keys (Firebase, Gemini) dürfen nicht im Code-Repository liegen. Sie m�
 Das Projekt wird über Gradle verwaltet. Abhängigkeiten müssen in der gemeinsamen `build.gradle.kts` definiert werden, um plattformübergreifende Konsistenz sicherzustellen. Build-Vorgänge sollen reproduzierbar sein, d.h. alle Teammitglieder müssen denselben Gradle Wrapper verwenden.
 
 == /LC09/ Speicherung von Quellcode
-Hochgeladener Quellcode darf nur temporär verarbeitet und nicht dauerhaft gespeichert werden. Nach Abschluss der Analyse werden alle Dateien gelöscht oder anonymisiert.
+Hochgeladener Quellcode darf dauerhaft gespeichert werden.
 
 == /LC10/ Wartung und Zukunftssicherheit
 Nach Abschluss des Projekts soll der Code so dokumentiert und modular aufgebaut sein, dass zukünftige Studierende das System erweitern oder übernehmen können. Änderungen an KI-Modulen oder Kriterienkatalogen sollen ohne großen Anpassungsaufwand möglich sein.
