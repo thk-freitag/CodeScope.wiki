@@ -1,5 +1,15 @@
 [[sec:verantwortungsbereiche]]
 = [[sec:verantwortungsbereiche]] Verantwortungsbereiche
 
-NOTE: Zum Teil ergeben sich Verantwortungsbereiche aus der link:zeitplanung#fig:zeitplanung[Zeitplanung] oben. Manche Verantwortungsbereiche münden aber in wiederkehrenden Aufgaben und lassen sich daher schlecht in eine einer Darstellung wie in der obigen link:zeitplanung#fig:zeitplanung[Zeitplanung] unterbringen. Listen Sie die Verantwortungsbereiche und zugehörige Verantwortliche daher zusätzlich auf.
-Verteilen Sie hierbei insbesondere auch sämtliche, selbst zu implementierende Komponenten, die Sie in der link:../03_architektur/02_komponenten[Komponenten-Beschreibung] identifiziert haben. Achten Sie bitte wiederum darauf, dass Sie hier die Komponenten exakt so nennen, wie in der link:../03_architektur/02_komponenten[Komponenten-Beschreibung]. 
+NOTE: Zum Teil ergeben sich Verantwortungsbereiche aus der link:01_zeitplanung#fig:zeitplanung[Zeitplanung] oben. Manche Verantwortungsbereiche münden aber in wiederkehrenden Aufgaben und lassen sich daher schlecht in eine einer Darstellung wie in der obigen link:01_zeitplanung#fig:zeitplanung[Zeitplanung] unterbringen. Listen Sie die Verantwortungsbereiche und zugehörige Verantwortliche daher zusätzlich auf.
+Verteilen Sie hierbei insbesondere auch sämtliche, selbst zu implementierende Komponenten, die Sie in der link:../03_architektur/02_komponenten[Komponenten-Beschreibung] identifiziert haben. Achten Sie bitte wiederum darauf, dass Sie hier die Komponenten exakt so nennen, wie in der link:../03_architektur/02_komponenten[Komponenten-Beschreibung].
+
+.Verantwortungsbereiche
+|===
+|Verantwortlicher | Verantwortungsbereich
+
+|Abraham Schwarthoff|System Verhalten Dokumentation
+|Fabian Freitag|Datenschema Erstellen und Dokumentieren
+|Lukas Kantak|System Schnitstellen Dokumentieren
+|Maximilian Ehling|System APIs dokumentieren
+|===

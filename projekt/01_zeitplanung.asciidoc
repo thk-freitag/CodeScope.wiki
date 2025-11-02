@@ -18,9 +18,11 @@ project starts the 2025/10/04
 [MS3.0 Sitzung] happens at 2025/12/19
 [MS4.0] happens at 2026/01/21
 
-[Datenschema erstellen] on {all} starts at [MS1.0]'s end and ends at [MS2.0]'s start
-[System Verhalten definieren] on {all} starts at [MS1.0]'s end and ends at [MS2.0]'s start
-[System Schnittstellen dokumentieren] on {TBD} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[Datenschema erstellen] on {Fabian} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[System Verhalten definieren] on {aschwart} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[System Schnittstellen dokumentieren] on {Lukas} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+
+[System APIs dokumentieren] on {Max} starts at [MS1.0]'s end and ends at [MS2.0]'s start
 
 
 @end
