@@ -22,7 +22,7 @@ project starts the 2025/10/04
 [System Verhalten definieren] on {aschwart} starts at [MS1.0]'s end and ends at [MS2.0]'s start
 [System Schnittstellen dokumentieren] on {Lukas} starts at [MS1.0]'s end and ends at [MS2.0]'s start
 
-[System APIs dokumentieren] on {Max} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[System APIs dokumentieren] on {mehling} starts at [MS1.0]'s end and ends at [MS2.0]'s start
 
 
 @end
