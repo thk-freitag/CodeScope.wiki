@@ -3,3 +3,104 @@
 
 NOTE: Detaillieren Sie hier die Attribute und Zusammenhänge der Daten, die Sie link:../01_anforderungen/04_daten[bereits] identifiziert haben. Sie können hierzu im begleitenden Text die betreffenden Abschnitt aus den Anforderungen referenzieren.
 Nutzen Sie hier UML-Klassendiagramme, Entity-Relationship-Diagramme oder andere geeignete Diagrammformen. Stellen Sie auch Daten dar, die ggf. in anderen Systemen gespeichert werden, aber mit den Daten ihres Systems zusammenhängen, machen Sie die Unterscheidung aber kenntlich (ggf. durch Erläuterungen im begleitenden Text). Die spätere Verteilung des Speicherung und Übertragung der Daten auf verschiedene Datenbanken(-Schemata), Dateien, Cloud-Buckets, Endpoints etc. spielt hier noch keine Rolle.
+
+
+@startuml
+title Klassendiagramm - CodeScope
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F9F9F9
+  BorderColor #444
+}
+
+'==========================
+' Klassen
+'==========================
+
+class Benutzer {
+  - id : String
+  - name : String
+  - email : String
+  - rolle : Rolle
+  - registriertAm : Date
+  + anmelden()
+  + abmelden()
+  + rolleZuweisen(rolle : Rolle)
+}
+
+enum Rolle {
+  ADMIN
+  DOZENT
+  STUDENT
+}
+
+class Projekt {
+  - id : String
+  - titel : String
+  - beschreibung : String
+  - erstelltAm : Date
+  - status : ProjektStatus
+  - codePfad : String
+  - besitzerId : String
+  + hochladen(datei : File)
+  + analysieren(katalog : Kriterienkatalog)
+  + feedbackAnzeigen()
+}
+
+enum ProjektStatus {
+  HOCHGELADEN
+  ANALYSIERT
+  BEWERTET
+}
+
+class Kriterienkatalog {
+  - id : String
+  - name : String
+  - beschreibung : String
+  - erstelltVon : Benutzer
+  - fragen : List<Kriterium>
+  + hinzufügen(k : Kriterium)
+  + entfernen(k : Kriterium)
+  + exportieren() : File
+}
+
+class Kriterium {
+  - id : String
+  - frage : String
+  - gewichtung : Int
+  - erwartung : String
+}
+
+class Analyseergebnis {
+  - id : String
+  - projektId : String
+  - erstelltAm : Date
+  - bewertung : Float
+  - feedback : String
+  - erstelltVon : KI_Modell
+  + speichern()
+  + löschen()
+}
+
+class KI_Modell {
+  - name : String
+  - version : String
+  - apiEndpoint : String
+  + analysieren(code : String) : Analyseergebnis
+  + aktualisieren()
+}
+
+'==========================
+' Beziehungen
+'==========================
+
+Benutzer "1" --> "0..*" Projekt : besitzt >
+Projekt "1" --> "1" Analyseergebnis : erzeugt >
+Projekt "1" --> "1" Kriterienkatalog : verwendet >
+Kriterienkatalog "1" --> "0..*" Kriterium : enthält >
+Analyseergebnis "1" --> "1" KI_Modell : erstelltVon >
+Kriterienkatalog "1" --> "1" Benutzer : erstelltVon >
+
+@enduml
