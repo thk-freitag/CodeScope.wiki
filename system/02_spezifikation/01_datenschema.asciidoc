@@ -92,13 +92,6 @@ class Analyseergebnis {
   + löschen()
 }
 
-class KI_Modell {
-  - name : String
-  - version : String
-  - apiEndpoint : String
-  + analysieren(code : String) : Analyseergebnis
-  + aktualisieren()
-}
 
 '==========================
 ' Beziehungen
