@@ -49,7 +49,7 @@ Attribute (Beispiele):
 - User-ID
 - Name
 - E-Mail-Adresse
-- Rolle (Student / Dozent)
+- Rolle (Student / Dozent / Admin)
 - Liste eigener Projekte
 - Cloud-Speicher-Referenz
 

@@ -40,6 +40,11 @@ enum Rolle {
   STUDENT
 }
 
+class Kurs {
+  - kursId: String
+  - kursname : String
+}
+
 class Projekt {
   - id : String
   - titel : String
@@ -47,10 +52,16 @@ class Projekt {
   - erstelltAm : Date
   - status : ProjektStatus
   - codePfad : String
-  - besitzerId : String
   + hochladen(datei : File)
   + analysieren(katalog : Kriterienkatalog)
   + feedbackAnzeigen()
+}
+
+enum BewertungsStatus {
+  IN_ORDNUNG
+  NICHT_IN_ORDNUNG
+  NACHBESSERUNG_ERFORDERLICH
+  OFFEN
 }
 
 enum ProjektStatus {
@@ -63,27 +74,20 @@ class Kriterienkatalog {
   - id : String
   - name : String
   - beschreibung : String
-  - erstelltVon : Benutzer
+  - letzteAenderung : Date
   - fragen : List<Kriterium>
   + hinzufügen(k : Kriterium)
   + entfernen(k : Kriterium)
   + exportieren() : File
 }
 
-class Kriterium {
-  - id : String
-  - frage : String
-  - gewichtung : Int
-  - erwartung : String
-}
-
 class Analyseergebnis {
   - id : String
-  - projektId : String
   - erstelltAm : Date
   - bewertung : Float
   - feedback : String
-  - erstelltVon : KI_Modell
+  - kiModellName : String
+  - kiModellVersion : String
   + speichern()
   + löschen()
 }
@@ -101,10 +105,11 @@ class KI_Modell {
 '==========================
 
 Benutzer "1" --> "0..*" Projekt : besitzt >
-Projekt "1" --> "1" Analyseergebnis : erzeugt >
-Projekt "1" --> "1" Kriterienkatalog : verwendet >
-Kriterienkatalog "1" --> "0..*" Kriterium : enthält >
-Analyseergebnis "1" --> "1" KI_Modell : erstelltVon >
+Benutzer "1" --> "0..*" Kurs : leitet (Dozent) >
+Benutzer "0..*" --> "0..*" Kurs : ist Mitglied (Student) >
+Kurs  "1" --> "0..*" Kriterienkatalog : teilt >
+Projekt "1" --> "0..*" Analyseergebnis : hat >
+Analyseergebnis "*" --> "1" Kriterienkatalog : basiert auf >
 Kriterienkatalog "1" --> "1" Benutzer : erstelltVon >
 
 @enduml
