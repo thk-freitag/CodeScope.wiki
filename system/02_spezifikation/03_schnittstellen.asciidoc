@@ -14,62 +14,61 @@ Bei kommandozeilenorientierten Benutzungsschnittstellen sollte hier die Aufrufsy
 Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts. Falls Sie andere (lizenzpflichtige) Tools als PlantUML einsetzen, z.B. https://draw.io[draw.io] (mit aktivierten Mockup-Shapes), https://balsamiq.com/wireframes/[Balsamiq Wireframes] oder sogar Adobe XD (Adobe Creative Cloud sollte für Studierende der TH über https://th-koeln.onthehub.com/ kostenlos zu beziehen sein), binden Sie bitte hier die jeweiligen Exporte ein per `image:` oder verlinken Sie sie geeignet.
 
 [[sec:api]]
-== [[sec:api]] API `Parcer_WebAPI`
+== [[sec:api]] API `CodeScope_WebAPI`
 
-Dieser Abschnitt beschreibt alle Schnittstellen, über die das Parcer-System (CodeScope) mit externen Systemen und den beiden Client-Anwendungen
-(Android-App und Desktop-Anwendung) kommuniziert. Hierzu gehören sowohl die bereitgestellten Backend-APIs (Cloud Functions, Firestore, Storage)
-als auch die genutzten externen Schnittstellen wie die Google Gemini API.
+Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System selbst implementiert und den beiden Client-Anwendungen
+(Android-App und Desktop-Anwendung) zur Verfügung stellt. Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese
+APIs zu. Die Kommunikation erfolgt über das Firebase-SDK, technisch werden die Aufrufe dabei über HTTPS übertragen.
 
 === Überblick
 
-Parcer_WebAPI stellt eine REST-basierte HTTPS-Schnittstelle bereit, über die die Clients Analyseprozesse starten, Kriterienkataloge verwalten,
-Benutzerinformationen abrufen sowie Kurs- und Analyseergebnisse synchronisieren können. Die API wird vollständig durch Google Firebase
-bereitgestellt und besteht aus den folgenden Komponenten:
+CodeScope_WebAPI stellt eine REST-artige Schnittstelle bereit, über die die Clients Analyseprozesse starten, Kriterienkataloge verwalten,
+Benutzer- und Kursdaten lesen sowie Analyseergebnisse abrufen können. Die API wird serverseitig durch Google Firebase bereitgestellt und
+besteht im Wesentlichen aus:
 
-* Firebase Authentication (Token-basierte Authentifizierung)
-* Firestore (Persistenzschicht, Dokumentorientiert)
-* Firebase Storage (Upload von Quellcodedateien)
-* Cloud Functions (HTTPS-/Event-getriggerte Backend-Logik)
-* Externe Google Gemini API (LLM-basierte Codeanalyse)
+* HTTPS-getriggerten Cloud Functions
+* Firestore als dokumentenorientierte Datenbank
+* Firebase Storage zur Ablage von hochgeladenen ZIP-Archiven und Kriterienkatalogen
+* Firebase Authentication zur Authentifizierung der Benutzer
 
-Alle API-Aufrufe erfolgen über HTTPS-Endpunkte oder über Firebase-SDK-Funktionen.
+In der aktuellen Ausbaustufe unterstützt das System **Kriterienkataloge ausschließlich als einfache Textdateien (`.txt`)**. Diese Dateien werden
+im Storage abgelegt und über Metadaten (z. B. Pfad, Name, Besitzer) in Firestore referenziert.
 
 === Kommunikationsmodell
 
-Die Client-Anwendungen interagieren ausschließlich mit Cloud Functions und Firestore.
-Es findet **keine direkte Kommunikation** der Clients zur Gemini API statt.
-API-Schlüssel bleiben vollständig im Backend verborgen.
+Das Kommunikationsmodell zwischen Clients und Backend sieht wie folgt aus:
 
-Kommunikationsfluss:
+1. Der Benutzer authentifiziert sich über Firebase Authentication (z. B. Google-Login).
+2. Der Client lädt ein ZIP mit dem Quellcode-Projekt in Firebase Storage hoch.
+3. Der Client ruft eine HTTPS Cloud Function (z. B. `/analyze`) über das Firebase-SDK auf und übergibt Referenzen auf Projekt und Kriterienkatalog.
+4. Die Cloud Function liest Quellcode und Kriterienkatalog aus Storage, führt die Analyse (inkl. KI-Aufruf) aus und schreibt die Ergebnisse nach Firestore.
+5. Die Clients beobachten relevante Firestore-Dokumente (oder rufen sie explizit ab) und stellen die Analyseergebnisse in der UI dar.
 
-1. Client authentifiziert sich per Firebase Authentication.
-2. Client lädt Dateien in Firebase Storage hoch.
-3. Client ruft eine HTTPS Cloud Function auf (REST).
-4. Cloud Function ruft Gemini API zur Analyse auf.
-5. Ergebnisse werden in Firestore gespeichert.
-6. Client synchronisiert Ergebnisse über Listener/REST.
-
-Damit stellt Parcer_WebAPI die zentrale Integrationsschicht zwischen UI, Datenhaltung und KI-Analyse dar.
+Damit stellt CodeScope_WebAPI die zentrale Integrationsschicht zwischen UI, Persistenz und Analyse-Logik dar.
 
 === Bereitgestellte API-Endpunkte (Cloud Functions)
 
+Im Folgenden werden die wichtigsten von CodeScope_WebAPI bereitgestellten Cloud-Function-Endpunkte beschrieben. Alle Anfragen sind
+authentifizierungspflichtig und erwarten ein gültiges Firebase-ID-Token.
+
 ==== POST /analyze
+
 Startet eine neue Analyse eines Projekts.
 
 *Beschreibung:*  
-Startet die Codeanalyse basierend auf einem Kriterienkatalog und einer Speicher-Referenz
-zu hochgeladenen Quellen.
+Startet eine Codeanalyse für ein bestimmtes Projekt unter Verwendung eines Kriterienkatalogs, der als `.txt`-Datei im Storage abgelegt ist.
 
 *Request Body (JSON Beispiel):*
 ----
 {
   "projectId": "12345",
   "catalogId": "katalog_01",
-  "storageRef": "projects/abc123.zip"
+  "sourceZipRef": "uploads/user123/project123/source.zip",
+  "catalogTxtRef": "catalogs/user123/katalog_01.txt"
 }
 ----
 
-*Response:*
+*Response (JSON Beispiel):*
 ----
 {
   "analysisId": "a_67890",
@@ -78,119 +77,107 @@ zu hochgeladenen Quellen.
 ----
 
 ==== GET /analysis/{id}
-Ruft das Analyseergebnis ab.
 
-*Response (Beispiel):*
+Liefert den aktuellen Status und – falls vorhanden – das Ergebnis einer Analyse.
+
+*Response (JSON Beispiel):*
 ----
 {
   "analysisId": "a_67890",
   "status": "finished",
   "score": 78,
-  "feedback": [...]
-}
-----
-
-==== POST /courses/{id}/shareCatalog
-Dozent gibt einen Kriterienkatalog für einen Kurs frei.
-
-*Beschreibung:*  
-Ermöglicht Studierenden des Kurses die Nutzung dieses Katalogs.
-
-*Request Body:*
-----
-{
-  "catalogId": "katalog_01"
-}
-----
-
-==== GET /catalogs
-Liefert die Liste der verfügbaren Kriterienkataloge eines Nutzers.
-
-==== POST /catalogs
-Erstellt oder importiert einen neuen Kriterienkatalog.
-
-=== Firebase Storage Schnittstellen
-
-Die Desktop- und Android-App laden Quellcodedateien als ZIP-Archive in folgenden Pfaden hoch:
-
-----
-/uploads/{userId}/{projectId}/source.zip
-----
-
-Ein Upload löst folgende Abläufe aus:
-
-* Speicherung der Datei im Storage
-* Eintrag/Update des entsprechenden Projekt-Dokuments in Firestore
-* Optional: Auslösen einer Analysefunktion (Storage Trigger)
-
-=== Firestore Datenmodell (Kurzüberblick)
-
-Parcer_WebAPI verwendet folgende Kern-Kollektionen:
-
-* `users` – Benutzerprofile, Rollen (über Custom Claims)
-* `courses` – Kursinformationen, Rollen, Teilnehmer
-* `catalogs` – Kriterienkataloge der Nutzer oder Kurse
-* `projects` – Projekte mit Metadaten
-* `analysis` – Analysejobs & Ergebnisse
-
-Einträge werden über Cloud Functions validiert (z. B. Besitzrechte, Rollenmodell).
-
-=== Externe APIs (Google Gemini)
-
-Die KI-Analyse erfolgt über Google Gemini API v1beta.
-
-* Verwendete Endpunkte:  
-  * `models/{model}:generateContent`
-  * `models/{model}:batchAnalyzeCode` (falls verfügbar)
-* Anfrage erfolgt serverseitig innerhalb einer Cloud Function.
-* Clients haben keinen Zugriff auf API Keys.
-
-*Beispiel-Payload:*
-----
-{
-  "model": "gemini-2.0-flash",
-  "contents": [
+  "feedback": [
     {
-      "role": "user",
-      "parts": [
-        {"text": "Hier ist der Quellcode:\n<...>"},
-        {"text": "Hier ist der Kriterienkatalog:\n<...>"}
-      ]
+      "criterion": "Verwendung sinnvoller Klassennamen",
+      "comment": "Die Klassennamen sind überwiegend sprechend.",
+      "rating": "OK"
     }
   ]
 }
 ----
 
-*Antwort:*  
-Gemini liefert strukturiertes Feedback, Scores und Verbesserungsvorschläge, welche anschließend in Firestore gespeichert werden.
+==== GET /catalogs
 
-=== Authentifizierung & Berechtigungssystem
+Liefert eine Liste der Kriterienkataloge, die dem Benutzer zur Verfügung stehen.
 
-* Alle API-Aufrufe erfordern ein gültiges Firebase-ID-Token.
-* Berechtigungen basieren auf Custom Claims:
-  * `role = student`
-  * `role = lecturer`
-  * `role = admin`
-* Cloud Functions prüfen Zugriffsrechte auf:
-  * Kurse
-  * Projekte
-  * Kataloge
-  * Analyseergebnisse
+*Response (JSON Beispiel):*
+----
+[
+  {
+    "catalogId": "katalog_01",
+    "name": "SE-Praktikum: Code-Review",
+    "storageRef": "catalogs/user123/katalog_01.txt"
+  }
+]
+----
 
-Anfragen ohne gültige Berechtigungen werden mit HTTP 403 abgelehnt.
+==== POST /catalogs
+
+Erzeugt einen neuen Kriterienkatalogeintrag in Firestore und verknüpft ihn mit einer bereits im Storage abgelegten `.txt`-Datei.
+
+*Request (JSON Beispiel):*
+----
+{
+  "name": "Neuer Kriterienkatalog",
+  "storageRef": "catalogs/user123/katalog_neu.txt"
+}
+----
+
+=== Firebase Storage Schnittstellen
+
+Die von CodeScope_WebAPI genutzten Storage-Schnittstellen definieren vor allem die erwarteten Speicherpfade und Dateitypen:
+
+* Quellcode-Archive:
++
+----
+/uploads/{userId}/{projectId}/source.zip
+----
+* Kriterienkataloge (aktuelle Ausbaustufe nur `.txt`):
++
+----
+/catalogs/{userId}/{catalogId}.txt
+----
+
+Die Clients sind dafür verantwortlich, die Dateien in diesen Pfaden abzulegen. Cloud Functions greifen anhand der übergebenen Storage-Referenzen
+auf die Dateien zu.
+
+=== Firestore Datenmodell (Kurzüberblick)
+
+Für die API-relevanten Daten werden insbesondere folgende Kollektionen verwendet:
+
+* `users` – Benutzerprofile und Rolleninformationen
+* `courses` – Kurse und Kurszuordnungen
+* `catalogs` – Metadaten zu Kriterienkatalogen (ID, Name, Besitzer, Storage-Referenz)
+* `projects` – Metadaten zu analysierten Projekten
+* `analysis` – Analysejobs und Analyseergebnisse
+
+Die Cloud Functions validieren bei Lese- und Schreibzugriffen, ob der aufrufende Benutzer über ausreichende Berechtigungen verfügt
+(z. B. Dozent vs. Studierender).
+
+=== Authentifizierung und Berechtigungen
+
+Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. Auf Basis von Custom Claims (z. B. `role = student`, `role = lecturer`,
+`role = admin`) werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt. Unberechtigte Zugriffe führen zu einer HTTP-Antwort
+mit Statuscode `403 Forbidden`.
 
 === Datenformate
 
-* JSON für alle HTTPS-Endpunkte
-* ZIP-Dateien für Quellcode-Uploads
-* Firestore serialisiert dokumentenorientiert (JSON-ähnlich)
-* KI-Antworten werden ebenfalls in JSON gespeichert
+* **API-Transportformat:**  
+  Alle Anfragen und Antworten der Cloud Functions verwenden JSON als Datenformat (Request- und Response-Body).
+
+* **Kriterienkataloge:**  
+  In der aktuellen Ausbaustufe werden Kriterienkataloge als einfache Textdateien (`.txt`, MIME-Typ `text/plain`) im Firebase Storage abgelegt.
+  Die API arbeitet mit JSON-Metadaten (z. B. `storageRef`, `name`, `catalogId`), die auf diese Dateien verweisen.
+
+* **Quellcode:**  
+  Quellcode wird als ZIP-Archiv (`.zip`, MIME-Typ `application/zip`) im Storage abgelegt und nicht direkt im JSON der API mitgeschickt.
 
 === Zusammenfassung
 
-Parcer_WebAPI definiert die zentrale Integrationsschicht zwischen Clients, Backend und externer KI.  
-Die Schnittstellen sind REST-basiert, sicherheitsgeprüft und vollständig in Firebase integriert.  
-Durch die Trennung von Authentifizierung, Backend-Logik, Storage und Datenhaltung entsteht ein modular erweiterbares API-Design.
+CodeScope_WebAPI stellt eine REST-artige, JSON-basierte Backend-Schnittstelle bereit, über die die beiden Clients des Systems (Android und Desktop)
+Analysen starten, Metadaten zu Projekten und Kriterienkatalogen verwalten und Analyseergebnisse abrufen können. Die eigentlichen
+Kriterienkataloge werden in der aktuellen Ausbaustufe als `.txt`-Dateien im Storage gespeichert und über JSON-Metadaten referenziert. Durch
+diese Trennung lässt sich das System später leicht erweitern, um zusätzliche Katalog-Formate (z. B. JSON, YAML, PDF) zu unterstützen.
 
 
 NOTE: Beschreiben Sie Schnittstellen, über die Ihr System mit anderen Daten austauscht, also Schnittstellen, die Ihr System für andere Systeme anbietet und Schnittstellen, die Ihr System voraussetzt. Sollten Sie bestimmte Tools (z.B. https://swagger.io[Swagger]) für die Erstellung einer Schnittstellendokumentation verwenden, können Sie gerne auch darauf verweisen. Bei genutzten Schnittstellen anderer Systeme können Sie deren Schnittstellenspezifikation an dieser Stelle verlinken.
