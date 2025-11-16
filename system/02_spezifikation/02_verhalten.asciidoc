@@ -2,3 +2,90 @@
 = [[sec:verhalten]] Verhalten
 
 NOTE: In Meilenstein 2 sollten Sie die Beschreibungen verfeinern und Bezug auf die Beschreibungen im link:../03_architektur/01_kontext[Kontext] und link:../03_architektur/02_komponenten[Komponenten] nehmen. Verwenden Sie dazu insbesondere Diagramm-Notationen, die Sie aus Software-Engineering kennen.
+
+
+== LF30/LF80/LF110 Quellcodeanalyse
+[plantuml]
+--------
+title LF30/LF80/LF110 Quellcodeanalyse Sequenzdiagramm
+actor Student as Student
+participant System as Sys
+actor KI as KI
+
+skinparam sequenceMessageAlign center
+Student -> Sys: Quellcodeanalyse starten(Project)
+activate Sys
+loop Für jedes Project (Batch-Analyse LF80)
+    Sys -> Sys: Bewertung status setzen
+    Sys -> Sys: Project quellcode aufrufen
+    Sys -> Sys: Kriterienkatalog aufrufen
+    Sys -> KI: Analyseauftrag senden (Quellcode, Kriterienkatalog)
+    activate KI
+    KI -> KI: Quellcodeanalyse durchführen
+    return Analyseergebnis
+    Sys -> Sys: Ergebnis Bearbeiten
+    Sys -> Sys: Bewertung status setzen
+end
+return Quellcodeanalyse ergebnis
+--------
+
+== LF10/LF20 Kriterienkatalog/Quellcode hochladen
+[plantuml]
+-----------
+actor Student as Student
+Participant System as Sys
+
+Student -> Sys: Datei/Ordner hochladen
+activate Sys
+Sys -> Sys: Daten Validieren
+Sys -> Sys: Kriterienkatalog/Quellcode speichern
+Sys -> Student: Bestatigung anzeigen
+deactivate Sys
+-----------
+
+== LF70 Kurs Anlegen
+[cols="1,1", frame=none, grid="none"]
+|===
+
+a|
+[plantuml]
+----
+@startuml
+Start
+    :Dozent druckt auf "Kurs erstellen";
+    :Eingabe maske wird angezeigt;
+repeat
+    :Dozent gibt kursdaten ein;
+repeat while (Eingaben Valide?) is (nein) not (ja)
+:System Erstellt Kurs mit eine KursID;
+:System zeigt erfolgsmeldung;
+stop
+@enduml
+----
+|hello
+
+|===
+
+== LF71 Kurs Beitreten
+[cols="1,1", frame=none, grid="none"]
+|===
+
+a|
+[plantuml]
+--------
+Start
+    :Student druckt auf "Kurs beitreten";
+    :Eingabe maske wird angezeigt;
+repeat
+    repeat
+        :Student gibt kurscode ein;
+    repeat while (Kurscode Existiert?) is (nein) not (ja)
+    :System sucht kurs;
+repeat while (Student im kurs?) is (ja) not (nein)
+:Student wird zum kurs hinzugefugt;
+:System zeigt erfolgsmeldung;
+stop
+--------
+|hello
+
+|===
