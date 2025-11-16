@@ -185,7 +185,7 @@ Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten,
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können alle Studierende, die in ihrem Kurs sind, sehen und verw alten. Sie können außerdem für jeden Studierenden alle Analysen anzeigen lassen, die der Dozent an ihn gesendet hat.
+Beschreibung:: Dozenten können alle Studierende, die in ihrem Kurs sind, sehen und verwalten. Sie können außerdem für jeden Studierenden alle Analysen anzeigen lassen, die der Dozent an ihn gesendet hat.
 
 [[sec:LF73]]
 == [[sec:LF73]] /LF73/ Kursmitlied entfernen

@@ -1,8 +1,6 @@
 [[sec:daten]]
 = [[sec:daten]] Daten
 
-[[sec:daten]]
-
 Im System CodeScope werden verschiedene Entitätstypen verarbeitet, die für die Durchführung und Verwaltung von automatisierten Codeanalysen notwendig sind. Die folgenden Abschnitte beschreiben die fachlich relevanten Datenobjekte und ihre Beziehungen auf konzeptioneller Ebene. Ziel ist es, ein gemeinsames Verständnis der zentralen Entitäten zu schaffen, ohne dabei auf technische Details der Speicherung (z. B. in Firebase) einzugehen.
 
 == /LD01/ Projekt
@@ -53,10 +51,23 @@ Attribute (Beispiele):
 - Liste eigener Projekte
 - Cloud-Speicher-Referenz
 
+== /LD05/ Kurs
+Ein *Kurs* dient der Bündelung von Benutzern (Dozenten und Studierenden) und Ressourcen. Er ermöglicht es Dozenten, Kriterienkataloge gezielt mit einer Gruppe von Studierenden zu teilen und deren Analyseergebnisse einzusehen. Studierende treten einem Kurs mittels eines Kurscodes bei.
+
+Attribute (Beispiele):
+- Kurs-ID
+- Kursname (z.B. "SYP WS25/26")
+- Kurscode (für Beitritt)
+- Dozent (Ersteller-Referenz auf Benutzer)
+- Mitgliederliste (Referenzen auf Benutzer)
+
 == Beziehungen zwischen den Entitäten
 
 - Ein *Benutzer* kann mehrere *Projekte* besitzen.
+- Ein *Benutzer* (Dozent) kann mehrere *Kurse* erstellen und leiten.
+- Ein *Benutzer* (Student) kann Mitglied in mehreren *Kursen* sein.
 - Ein *Projekt* kann mit mehreren *Kriterienkatalogen* bewertet werden.
 - Jedes *Analyseergebnis* gehört zu genau einem *Projekt* und bezieht sich auf einen *Kriterienkatalog*.
 - Ein *Kriterienkatalog* kann von mehreren Projekten genutzt werden.
 - Ein *Dozent* kann Kriterienkataloge erstellen und verwalten, die dann von Studierenden verwendet werden.
+- Ein *Kurs* kann mehrere *Kriterienkataloge* mit seinen Mitgliedern teilen.

@@ -108,3 +108,20 @@ Kriterienkatalog "1" --> "1" Benutzer : erstelltVon >
 @enduml
 
 ----
+
+Das obige UML-Klassendiagramm spezifiziert das konzeptionelle Datenschema für das CodeScope-System. Es detailliert die Entitäten, die in dem Kapitel 04_daten (`/LD01/` bis `/LD05/`) identifiziert wurden. Gemäß der definierten Architektur (siehe `/LC02/`) werden alle persistenten Daten in der Google Cloud gespeichert. Das Datenschema ist auf die Anforderungen von Firebase (NoSQL) ausgelegt, weshalb alle IDs als `String` (UUIDs oder Firebase-IDs) und nicht als Inkrement-Integer (wie bei SQL) definiert sind.
+
+Die Zusammenhänge der Daten stellen sich wie folgt dar:
+
+* **Benutzer und Rolle:** Die zentrale Entität ist der **`Benutzer`** (`/LD04/`), der über Firebase Authentication verwaltet wird. Jeder Benutzer besitzt genau eine **`Rolle`** (STUDENT, DOZENT, ADMIN), die seine Berechtigungen im System steuert (siehe `/LF100/`).
+
+* **Kursverwaltung:** Ein `Benutzer` mit der Rolle DOZENT kann "0..*" **`Kurse`** (`/LD05/`) leiten (`/LF70/`). Studierende (`Benutzer`) können "0..*" Kursen beitreten, was als N:M-Beziehung ("ist Mitglied") modelliert ist (`/LF71/`).
+
+* **Kataloge:** Ein **`Kriterienkatalog`** (`/LD02/`) wird von einem `Benutzer` erstellt ("erstelltVon") und kann über einen `Kurs` mit Studierenden geteilt werden (`/LF22/`).
+
+* **Projekte und Analysen (Entkopplung):** Ein `Benutzer` kann "0..*" **`Projekte`** (`/LD01/`) besitzen. Ein `Projekt` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. `/LC09/`).
+
+* **Nachvollziehbarkeit (/LQ07/):** Um Flexibilität (`/LF50/`) und Nachvollziehbarkeit (`/LQ07/`) zu gewährleisten, ist ein `Projekt` nicht direkt mit einem Katalog verknüpft. Stattdessen kann ein `Projekt` "0..*" **`Analyseergebnisse`** (`/LD03/`) haben. Jedes `Analyseergebnis` speichert:
+    1.  Einen Verweis auf den *exakten* `Kriterienkatalog`, der zur Analysezeit verwendet wurde ("basiert auf").
+    2.  Den Namen und die Version des verwendeten KI-Modells (`kiModellName`, `kiModellVersion`) als `String`.
+    3.  Den manuellen Status durch den Dozenten (`BewertungsStatus`) als `Enum` (vgl. `/LF90/`).
