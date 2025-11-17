@@ -9,7 +9,9 @@ endif::[]
 
 [[sec:ui]]
 == [[sec:ui]] User Interface `CodeScope_Desktop` und `CodeScope_Android`
-In diesem Abschnitt werden die Schnittstellen der Desktop-Anwendung und der Android-App beschrieben.
+In diesem Abschnitt werden die Schnittstellen der Desktop-Anwendung und der Android-App beschrieben.  
+
+=== Überblick
 .Desktop-Login
 image::01-Desktop-Login.png[01-Desktop-Login, width=100%]
 
