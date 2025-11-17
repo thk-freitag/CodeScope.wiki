@@ -263,8 +263,3 @@ CodeScope_WebAPI stellt eine REST-artige, JSON-basierte Backend-Schnittstelle be
 Analysen starten, Metadaten zu Projekten und Kriterienkatalogen verwalten und Analyseergebnisse abrufen können. Die eigentlichen
 Kriterienkataloge werden in der aktuellen Ausbaustufe als `.txt`-Dateien im Storage gespeichert und über JSON-Metadaten referenziert. Durch
 diese Trennung lässt sich das System später leicht erweitern, um zusätzliche Katalog-Formate (z. B. JSON, YAML, PDF) zu unterstützen.
-
-
-NOTE: Beschreiben Sie Schnittstellen, über die Ihr System mit anderen Daten austauscht, also Schnittstellen, die Ihr System für andere Systeme anbietet und Schnittstellen, die Ihr System voraussetzt. Sollten Sie bestimmte Tools (z.B. https://swagger.io[Swagger]) für die Erstellung einer Schnittstellendokumentation verwenden, können Sie gerne auch darauf verweisen. Bei genutzten Schnittstellen anderer Systeme können Sie deren Schnittstellenspezifikation an dieser Stelle verlinken.
-
-NOTE: Häufig bieten Systeme Schnittstellen so an, dass sie über Protokolle wie HTTP synchron aufgerufen werden können. Mitunter spielen noch andere Formen von Schnittstellen eine Rolle, die auch hier in einem Abschnitt beschrieben werden sollten. Beispielsweise haben manche Systeme sogenannte Datei- oder Datenbank-Schnittstellen mit anderen, d.h. der Datenaustausch geschieht indirekt über Dateien oder Datenbank-Objekte (Tabellen). In dem Fall ist es wichtig, dass der vereinbarte Aufbau dieser Dateien oder Tabellen hier beschrieben wird. Beim Datenaustausch über Message-Queues sollte der Aufbau der Messages beschrieben werden. 
