@@ -19,8 +19,12 @@ skinparam class {
   BorderColor #444
 }
 
+skinparam linetype ortho 
+' Versucht, orthogonale (rechtwinklige) Linien zu zeichnen
+skinparam nodesep 10 
 ' Vergrößert den horizontalen Abstand zwischen Elementen
-skinparam ranksep 20
+skinparam ranksep 20 
+' Vergrößert den vertikalen Abstand zwischen "Rängen" (Ebenen)
 
 '==========================
 ' Klassen
