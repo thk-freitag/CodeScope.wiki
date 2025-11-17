@@ -54,6 +54,14 @@ image::07-Android-Dashboard.png[07-Android-Dashboard, width=40%]
 .Android-Results
 image::08-Android-Results.png[08-Android-Results, width=40%]
 
+.Android-Courses
+image::14-Android-Courses.png[14-Android-Courses, width=40%]
+
+.Android-Criteria
+image::15-Android-Criteria.png[15-Android-Criteria, width=40%]
+
+.Android-Profile
+image::16-Android-Profile.png[16-Android-Profile, width=40%]
 
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
