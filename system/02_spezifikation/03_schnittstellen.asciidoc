@@ -8,11 +8,8 @@ endif::[]
 = [[sec:schnittstellen]] Schnittstellen
 
 [[sec:ui]]
-== [[sec:ui]] User Interface `Parcer_WebUI`
-NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems, also die Schnittstelle zwischen System und menschlichem Benutzer. Je nach System und Art der Schnittstelle sind unterschiedliche Darstellungformen geeignet. 
-Bei kommandozeilenorientierten Benutzungsschnittstellen sollte hier die Aufrufsyntax mit allen möglichen Parametern und Optionen dargestellt werden, also das, was einem typischerweise später durch einen Aufruf wie `mysystem --help` angezeigt würde.
-Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts. Falls Sie andere (lizenzpflichtige) Tools als PlantUML einsetzen, z.B. https://draw.io[draw.io] (mit aktivierten Mockup-Shapes), https://balsamiq.com/wireframes/[Balsamiq Wireframes] oder sogar Adobe XD (Adobe Creative Cloud sollte für Studierende der TH über https://th-koeln.onthehub.com/ kostenlos zu beziehen sein), binden Sie bitte hier die jeweiligen Exporte ein per `image:` oder verlinken Sie sie geeignet.
-
+== [[sec:ui]] User Interface `CodeScope_Desktop` und `CodeScope_Android`
+In diesem Abschnitt werden die Schnittstellen der Desktop-Anwendung und der Android-App beschrieben.
 .Desktop-Login
 image::01-Desktop-Login.png[01-Desktop-Login, width=100%]
 
@@ -28,6 +25,24 @@ image::04-Desktop-Analysis-Configuration.png[04-Desktop-Analysis-Configuration, 
 .Desktop-Analysis-Results
 image::05-Desktop-Analysis-Results.png[05-Desktop-Analysis-Results, width=100%]
 
+.Desktop-Criteria-Management
+image::09-Desktop-Criteria-Management.png[09-Desktop-Criteria-Management, width=100%]
+
+.Desktop-Course-Teacher
+image::10-Desktop-Course-Teacher.png[10-Desktop-Course-Teacher, width=100%]
+
+.Desktop-Course-Student
+image::11-Desktop-Course-Student.png[11-Desktop-Course-Student, width=100%]
+
+.Desktop-Assessment-Management
+image::12-Desktop-Assessment-Management.png[12-Desktop-Assessment-Management, width=100%]
+
+.Desktop-Admin-Panel
+image::13-Desktop-Admin-Panel.png[13-Desktop-Admin-Panel, width=100%]
+
+.Desktop-Flow
+image::17-Desktop-Flow.png[17-Desktop-Flow, width=100%]
+
 .Android-Login
 image::06-Android-Login.png[06-Android-Login, width=40%]
 
@@ -36,6 +51,7 @@ image::07-Android-Dashboard.png[07-Android-Dashboard, width=40%]
 
 .Android-Results
 image::08-Android-Results.png[08-Android-Results, width=40%]
+
 
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
