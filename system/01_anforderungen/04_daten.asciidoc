@@ -18,7 +18,7 @@ Attribute (Beispiele):
 [[sec:LD02]]
 == [[sec:LD02]] /LD02/ Kriterienkatalog
 Ein *Kriterienkatalog* ist eine Sammlung von Fragen und Bewertungskriterien, anhand derer die KI den Quellcode bewertet. 
-Dozenten können mehrere unterschiedliche Kataloge definieren, z. B. für verschiedene Bewertungsebenen (Aufgabenstellung, Codequalität, Dokumentation).
+Benutzer können mehrere unterschiedliche Kataloge definieren, z. B. für verschiedene Bewertungsebenen (Aufgabenstellung, Codequalität, Dokumentation).
 Ein Projekt kann auf Basis mehrerer Kriterienkataloge analysiert werden. 
 
 Attribute (Beispiele):

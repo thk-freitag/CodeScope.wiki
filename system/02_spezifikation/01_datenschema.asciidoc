@@ -19,6 +19,9 @@ skinparam class {
   BorderColor #444
 }
 
+' Vergrößert den horizontalen Abstand zwischen Elementen
+skinparam ranksep 20
+
 '==========================
 ' Klassen
 '==========================
@@ -66,6 +69,7 @@ enum BewertungsStatus {
 
 enum ProjektStatus {
   HOCHGELADEN
+  IN_BEARBEITUNG
   ANALYSIERT
   BEWERTET
 }
@@ -88,6 +92,7 @@ class Analyseergebnis {
   - feedback : String
   - kiModellName : String
   - kiModellVersion : String
+  - bewertungsStatus : BewertungsStatus
   + speichern()
   + löschen()
 }
@@ -115,13 +120,13 @@ Die Zusammenhänge der Daten stellen sich wie folgt dar:
 
 * **Benutzer und Rolle:** Die zentrale Entität ist der **`Benutzer`** (<<sec:LD04, /LD04/>>), der über Firebase Authentication verwaltet wird. Jeder Benutzer besitzt genau eine **`Rolle`** (STUDENT, DOZENT, ADMIN), die seine Berechtigungen im System steuert (siehe <<sec:LF100, /LF100/>>).
 
-* **Kursverwaltung:** Ein `Benutzer` mit der Rolle DOZENT kann "0..\*" **`Kurse`** (<<sec:LD05, /LD05/>>) leiten (<<sec:LF70, /LF70/>>). Studierende (`Benutzer`) können "0..\*" Kursen beitreten, was als N:M-Beziehung ("ist Mitglied") modelliert ist (<<sec:LF71, /LF71/>>).
+* **Kursverwaltung:** Ein `Benutzer` mit der Rolle DOZENT kann beliebig viele **`Kurse`** (<<sec:LD05, /LD05/>>) leiten (<<sec:LF70, /LF70/>>). Studierende (`Benutzer`) können "0..\*" Kursen beitreten, was als N:M-Beziehung ("ist Mitglied") modelliert ist (<<sec:LF71, /LF71/>>). Wir nutzen dieses Enum-Rolle-Modell (statt einer Vererbungshierarchie), da es perfekt zu unserem serverlosen Stack (Firebase) und den Anwendungsfällen (insb. <<sec:LF100, /LF100/>>) passt. Die in <<sec:akteure, Kapitel 1.2 Akteure>> beschriebene Vererbung von Rechten (z.B. "Dozent kann alles, was Student kann") wird auf der Anwendungslogik-Ebene umgesetzt, nicht im Datenschema.
 
-* **Kataloge:** Ein **`Kriterienkatalog`** (<<sec:LD02, /LD02/>>) wird von einem `Benutzer` erstellt ("erstelltVon") und kann über einen `Kurs` mit Studierenden geteilt werden (<<sec:LF22, /LF22/>>).
+* **Kataloge:** Ein **`Kriterienkatalog`** (<<sec:LF20, /LF20/>>) wird von einem `Benutzer` hochgeladen ("erstelltVon") und kann über einen `Kurs` mit Studierenden geteilt werden (<<sec:LF22, /LF22/>>).
 
-* **Projekte und Analysen (Entkopplung):** Ein `Benutzer` kann "0..\*" **`Projekte`** (<<sec:LD01, /LD01/>>>) besitzen. Ein `Projekt` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. <<sec:LC09, /LC09/>>).
+* **Projekte und Analysen (Entkopplung):** Ein `Benutzer` kann beliebig viele **`Projekte`** (<<sec:LD01, /LD01/>>) besitzen. Ein `Projekt` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. <<sec:LC09, /LC09/>>).
 
-* **Nachvollziehbarkeit:** Um Flexibilität (<<sec:LF50, /LF50/>>) und Nachvollziehbarkeit (<<sec:LQ07, /LQ07/>>) zu gewährleisten, ist ein `Projekt` nicht direkt mit einem Katalog verknüpft. Stattdessen kann ein `Projekt` "0..\*" **`Analyseergebnisse`** (<<sec:LD03, /LD03/>>) haben. Jedes `Analyseergebnis` speichert:
+* **Nachvollziehbarkeit:** Um Flexibilität und Nachvollziehbarkeit (<<sec:LQ07, /LQ07/>>) zu gewährleisten, ist ein `Projekt` nicht direkt mit einem Katalog verknüpft. Stattdessen kann ein `Projekt` beliebig viele **`Analyseergebnisse`** (<<sec:LD03, /LD03/>>) haben. Jedes `Analyseergebnis` speichert:
     1.  Einen Verweis auf den *exakten* `Kriterienkatalog`, der zur Analysezeit verwendet wurde ("basiert auf").
     2.  Den Namen und die Version des verwendeten KI-Modells (`kiModellName`, `kiModellVersion`) als `String`.
     3.  Den manuellen Status durch den Dozenten (`BewertungsStatus`) als `Enum` (vgl. <<sec:LF90, /LF90/>>).
