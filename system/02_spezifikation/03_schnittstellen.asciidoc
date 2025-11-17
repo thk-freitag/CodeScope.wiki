@@ -13,6 +13,30 @@ NOTE: Beschreiben Sie hier die Benutzungsschnittstelle Ihres Systems, also die S
 Bei kommandozeilenorientierten Benutzungsschnittstellen sollte hier die Aufrufsyntax mit allen möglichen Parametern und Optionen dargestellt werden, also das, was einem typischerweise später durch einen Aufruf wie `mysystem --help` angezeigt würde.
 Bei maskenorientierten Web-Applikationen eignen sich Wireframes und zugehörige Flowcharts. Falls Sie andere (lizenzpflichtige) Tools als PlantUML einsetzen, z.B. https://draw.io[draw.io] (mit aktivierten Mockup-Shapes), https://balsamiq.com/wireframes/[Balsamiq Wireframes] oder sogar Adobe XD (Adobe Creative Cloud sollte für Studierende der TH über https://th-koeln.onthehub.com/ kostenlos zu beziehen sein), binden Sie bitte hier die jeweiligen Exporte ein per `image:` oder verlinken Sie sie geeignet.
 
+.Desktop-Login
+image::01-Desktop-Login.png[01-Desktop-Login, width=80%]
+
+.Desktop-Dashboard-Student
+image::02-Desktop-Dashboard-Student.png[02-Desktop-Dashboard-Student, width=80%]
+
+.Desktop-Project-Upload
+image::03-Desktop-Project-Upload.png[03-Desktop-Project-Upload, width=80%]
+
+.Desktop-Analysis-Configuration
+image::04-Desktop-Analysis-Configuration.png[04-Desktop-Analysis-Configuration, width=80%]
+
+.Desktop-Analysis-Results
+image::05-Desktop-Analysis-Results.png[05-Desktop-Analysis-Results, width=80%]
+
+.Android-Login
+image::06-Android-Login.png[06-Android-Login, width=80%]
+
+.Android-Dashboard
+image::07-Android-Dashboard.png[07-Android-Dashboard, width=80%]
+
+.Android-Results
+image::08-Android-Results.png[08-Android-Results, width=80%]
+
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
 
