@@ -11,7 +11,7 @@ endif::[]
 == [[sec:ui]] User Interface `CodeScope_Desktop` und `CodeScope_Android`
 In diesem Abschnitt werden die Schnittstellen der Desktop-Anwendung und der Android-App beschrieben.  
 
-=== Überblick
+=== Überblick -- Desktop-Anwendung
 .Desktop-Login
 image::01-Desktop-Login.png[01-Desktop-Login, width=100%]
 
@@ -45,6 +45,8 @@ image::13-Desktop-Admin-Panel.png[13-Desktop-Admin-Panel, width=100%]
 .Desktop-Flow
 image::17-Desktop-Flow.png[17-Desktop-Flow, width=100%]
 
+=== Überblick -- Android-App  
+
 .Android-Login
 image::06-Android-Login.png[06-Android-Login, width=40%]
 
@@ -62,6 +64,9 @@ image::15-Android-Criteria.png[15-Android-Criteria, width=40%]
 
 .Android-Profile
 image::16-Android-Profile.png[16-Android-Profile, width=40%]
+
+.Android-Flow
+image::18-Android-Flow.png[18-Android-Flow, width=40%]
 
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
