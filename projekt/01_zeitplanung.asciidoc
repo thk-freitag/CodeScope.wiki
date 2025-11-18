@@ -19,12 +19,30 @@ project starts the 2025/10/04
 [MS4.0] happens at 2026/01/21
 [MS4.0 Sitzung] happens at 2026/01/23
 
+
+' --- Phase MS1 → MS2 (Spezifikation) ---
 [Datenschema erstellen] on {ffreita1} starts at [MS1.0]'s end and ends at [MS2.0]'s start
-[System Verhalten definieren] on {aschwart} starts at [MS1.0]'s end and ends at [MS2.0]'s start
-[System Schnittstellen dokumentieren] on {lkanthak} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[Systemverhalten definieren] on {aschwart} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[UI Schnittstellen dokumentieren] on {lkanthak} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+[API Schnittstellen dokumentieren] on {mehling} starts at [MS1.0]'s end and ends at [MS2.0]'s start
 
-[System APIs dokumentieren] on {mehling} starts at [MS1.0]'s end and ends at [MS2.0]'s start
+' --- Phase MS2 → MS3 (Architektur & Prototyp) ---
+[Architektur entwerfen] on {aschwart} starts at [MS2.0]'s end and ends at 2025/12/10
+[Komponentenverteilung finalisieren] on {ffreita1} starts at [MS2.0]'s end and ends at 2025/12/12
+[Shared Logic entwickeln] on {mehling} starts at [MS2.0]'s end and ends at 2025/12/15
+[Desktop Prototyp implementieren] on {lkanthak} starts at [MS2.0]'s end and ends at 2025/12/15
+[Präsentation MS3 vorbereiten] on {ffreita1} starts at 2025/12/10 and ends at [MS3.0]'s start
 
+' --- Phase MS3 → MS4 (Implementierung & Tests) ---
+[Implementierung finalisieren] on {mehling} starts at [MS3.0]'s end and ends at 2026/01/15
+[UI Finalisierung Desktop] on {lkanthak} starts at [MS3.0]'s end and ends at 2026/01/13
+[Android App Finalisierung] on {aschwart} starts at [MS3.0]'s end and ends at 2026/01/13
+[Testdurchführung & Testprotokoll] on {ffreita1} starts at 2026/01/05 and ends at 2026/01/18
+[Präsentation MS4 vorbereiten] on {mehling} starts at 2026/01/10 and ends at [MS4.0]'s start
+
+' --- Phase MS4 → MS5 (Benutzerdokumentation & Abnahme) ---
+[Benutzerdokumentation erstellen] on {aschwart} starts at [MS4.0]'s end and ends at 2026/02/05
+[Übergabe vorbereiten] on {lkanthak} starts at [MS4.0]'s end and ends at 2026/02/08
 
 @end
 ----
