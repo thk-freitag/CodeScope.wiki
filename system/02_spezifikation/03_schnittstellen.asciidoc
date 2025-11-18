@@ -36,6 +36,12 @@ image::10-Desktop-Course-Teacher.png[10-Desktop-Course-Teacher, width=100%]
 .Desktop-Course-Student
 image::11-Desktop-Course-Student.png[11-Desktop-Course-Student, width=100%]
 
+.Desktop-Kurs-bsp-Student
+image::20-Desktop-Kurs-bsp-Student.png[20-Desktop-Kurs-bsp-Student, width=100%]
+
+.Desktop-Kurs-Management
+image::19-Desktop-Kurs-Management.png[19-Desktop-Kurs-Management, width=100%]
+
 .Desktop-Assessment-Management
 image::12-Desktop-Assessment-Management.png[12-Desktop-Assessment-Management, width=100%]
 
