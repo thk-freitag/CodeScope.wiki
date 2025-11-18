@@ -14,65 +14,84 @@ In diesem Abschnitt werden die Schnittstellen der Desktop-Anwendung und der Andr
 === Überblick -- Desktop-Anwendung
 .Desktop-Login
 image::01-Desktop-Login.png[01-Desktop-Login, width=100%]
+Login/Registrierung (<<sec:LF60>>, <<sec:LF61>>) via Google; Voraussetzung für Zugriff auf Projekte (<<sec:LF10>>), Kataloge (<<sec:LF20>>), Analysen (<<sec:LF30>>), Historie (<<sec:LF40>>).
 
 .Desktop-Dashboard-Student
 image::02-Desktop-Dashboard-Student.png[02-Desktop-Dashboard-Student, width=100%]
+Zentrale Navigation: Startpunkte für Quellcode hochladen (<<sec:LF10>>), Kriterienkatalog wählen/anzeigen (<<sec:LF20>>, <<sec:LF21>>), Analyse starten (<<sec:LF30>>), Historie ansehen (<<sec:LF40>>), Kursfunktionen (<<sec:LF71>>, <<sec:LF75>>).
 
 .Desktop-Project-Upload
 image::03-Desktop-Project-Upload.png[03-Desktop-Project-Upload, width=100%]
+Upload von Einzelprojekt oder Archiv (Mehrfachprojekte für Batch, <<sec:LF10>>, <<sec:LF80>>); Validierung von ZIP-Struktur vor Analyse (Basis für <<sec:LF30>>).
 
 .Desktop-Analysis-Configuration
 image::04-Desktop-Analysis-Configuration.png[04-Desktop-Analysis-Configuration, width=100%]
+Auswahl Projekt (<<sec:LF10>>), Kriterienkatalog (<<sec:LF20>>, ggf. verwaltet über <<sec:LF23>>), optional geteilte Kurskataloge (<<sec:LF22>>), KI-Modell (<<sec:LF50>>); Start der Analyse (<<sec:LF30>>).
 
 .Desktop-Analysis-Results
 image::05-Desktop-Analysis-Results.png[05-Desktop-Analysis-Results, width=100%]
+Anzeige Status, Score, Feedback nach Abschluss (<<sec:LF40>>); Grundlage für manuelle Nachbearbeitung / Freigabe durch Dozent (<<sec:LF90>>, <<sec:LF31>>).
 
 .Desktop-Criteria-Management
 image::09-Desktop-Criteria-Management.png[09-Desktop-Criteria-Management, width=100%]
+Erstellen/Bearbeiten/Löschen von Kriterienkatalogen (<<sec:LF23>>), Teilen mit Kursen (<<sec:LF22>>); Auswahl für spätere Analysen (<<sec:LF20>>).
 
 .Desktop-Course-Teacher
 image::10-Desktop-Course-Teacher.png[10-Desktop-Course-Teacher, width=100%]
+Dozentensicht: Kursverwaltung (Anlegen <<sec:LF70>>), Mitgliederübersicht (<<sec:LF72>>), Entfernen von Mitgliedern (<<sec:LF73>>), Batch-Analysen starten (<<sec:LF80>>).
 
 .Desktop-Course-Student
 image::11-Desktop-Course-Student.png[11-Desktop-Course-Student, width=100%]
+Studentensicht des Kurses: Mitglieder/Dozent ansehen (<<sec:LF75>>), Zugriff auf geteilte Kataloge (<<sec:LF22>>), Kurs verlassen (<<sec:LF74>>).
 
 .Desktop-Kurs-bsp-Student
 image::20-Desktop-Kurs-bsp-Student.png[20-Desktop-Kurs-bsp-Student, width=100%]
+Detailansicht eines Kurses: Kontext für Analysen (<<sec:LF30>>), Kataloge (<<sec:LF22>>), Austritt (<<sec:LF74>>); Referenz zu Historie einzelner Kursanalysen (<<sec:LF40>>).
 
 .Desktop-Kurs-Management
 image::19-Desktop-Kurs-Management.png[19-Desktop-Kurs-Management, width=100%]
+Administratives Kurs-CRUD für Dozenten (<<sec:LF70>>, <<sec:LF72>>); Rollenabhängige Aktionen (Dozent vs. Student, siehe <<sec:LF100>> indirekt).
 
 .Desktop-Assessment-Management
 image::12-Desktop-Assessment-Management.png[12-Desktop-Assessment-Management, width=100%]
+Manuelle Nachbearbeitung von Analyseergebnissen (<<sec:LF90>>), Finalisierung und Versand der Bewertung (<<sec:LF31>>), Löschfunktionen (<<sec:LF41>>).
 
 .Desktop-Admin-Panel
 image::13-Desktop-Admin-Panel.png[13-Desktop-Admin-Panel, width=100%]
+Rollenvergabe & erhöhte Berechtigungen (<<sec:LF100>>); Übersicht über Systementitäten (Nutzer/Kurse) zur Administration.
 
 .Desktop-Flow
 image::17-Desktop-Flow.png[17-Desktop-Flow, width=100%]
+Ablaufkette: Upload (<<sec:LF10>>), Katalog wählen/verwalten (<<sec:LF20>>, <<sec:LF23>>), Modell wählen (<<sec:LF50>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>), Bewertung verwalten/senden (<<sec:LF90>>, <<sec:LF31>>).
 
 === Überblick -- Android-App  
-
 .Android-Login
 image::06-Android-Login.png[06-Android-Login, width=40%]
+Mobiler Login/Logout (<<sec:LF60>>, <<sec:LF61>>) für Zugriff auf persönliche Analysen (<<sec:LF40>>).
 
 .Android-Dashboard
 image::07-Android-Dashboard.png[07-Android-Dashboard, width=40%]
+Kompakte Übersicht: Einstieg zu Upload (<<sec:LF10>>), Katalogen (<<sec:LF21>>), Analyse starten (<<sec:LF30>>), Kursfunktionen (<<sec:LF71>>, <<sec:LF75>>).
 
 .Android-Results
 image::08-Android-Results.png[08-Android-Results, width=40%]
+Mobiles Resultat-Detail: Status, Score, Feedback (<<sec:LF40>>); ggf. Anzeige finaler Bewertung nach Versand (<<sec:LF31>>).
 
 .Android-Courses
 image::14-Android-Courses.png[14-Android-Courses, width=40%]
+Liste eigener Kurse: Beitritt (<<sec:LF71>>), Auswahl für geteilte Kataloge (<<sec:LF22>>), Zugriff auf Kursansicht (<<sec:LF75>>).
 
 .Android-Criteria
 image::15-Android-Criteria.png[15-Android-Criteria, width=40%]
+Anzeige verfügbarer Kriterienkataloge (<<sec:LF21>>), Auswahl für Analyse (<<sec:LF20>>); geteilt durch Dozent (<<sec:LF22>>).
 
 .Android-Profile
 image::16-Android-Profile.png[16-Android-Profile, width=40%]
+Benutzerprofil: Kontoinformationen, indirekt Rolle (<<sec:LF100>>); Ausgangspunkt für Logout (<<sec:LF61>>).
 
 .Android-Flow
 image::18-Android-Flow.png[18-Android-Flow, width=100%]
+Mobiler Prozess: Login (<<sec:LF61>>), Kurs beitreten (<<sec:LF71>>), Katalog wählen (<<sec:LF20>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>).
 
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
