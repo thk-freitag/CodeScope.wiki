@@ -30,7 +30,7 @@ Auswahl Projekt (<<sec:LF10>>), Kriterienkatalog (<<sec:LF20>>, ggf. verwaltet �
 
 .Desktop-Analysis-Results
 image::05-Desktop-Analysis-Results.png[05-Desktop-Analysis-Results, width=100%]
-Anzeige Status, Score, Feedback nach Abschluss (<<sec:LF40>>); Grundlage für manuelle Nachbearbeitung / Freigabe durch Dozent (<<sec:LF90>>, <<sec:LF31>>).
+Anzeige Status, Score, Feedback nach Abschluss (<<sec:LF40>>); Möglichkeit zum Löschen von Ergebnissen (<<sec:LF41>>); Grundlage für manuelle Nachbearbeitung / Freigabe durch Dozent (<<sec:LF90>>, <<sec:LF31>>).
 
 .Desktop-Criteria-Management
 image::09-Desktop-Criteria-Management.png[09-Desktop-Criteria-Management, width=100%]
@@ -42,7 +42,7 @@ Dozentensicht: Kursverwaltung (Anlegen <<sec:LF70>>), Mitgliederübersicht (<<se
 
 .Desktop-Course-Student
 image::11-Desktop-Course-Student.png[11-Desktop-Course-Student, width=100%]
-Studentensicht des Kurses: Mitglieder/Dozent ansehen (<<sec:LF75>>), Zugriff auf geteilte Kataloge (<<sec:LF22>>), Kurs verlassen (<<sec:LF74>>).
+Studentensicht des Kurses: Beitritt zu Kursen über Code/Link (<<sec:LF71>>), Mitglieder/Dozent ansehen (<<sec:LF75>>), Zugriff auf geteilte Kataloge (<<sec:LF22>>), Kurs verlassen (<<sec:LF74>>).
 
 .Desktop-Kurs-bsp-Student
 image::20-Desktop-Kurs-bsp-Student.png[20-Desktop-Kurs-bsp-Student, width=100%]
