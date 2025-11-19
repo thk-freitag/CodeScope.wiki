@@ -25,7 +25,7 @@ loop Für jedes Project (Batch-Analyse LF80)
 end
 return Quellcodeanalyse ergebnis
 --------
-in der <<fig:Quellcodeanalyse_Sequencediagramm,vorherigen Abbildung>> ist das standard System verhalten bei einer Quellcodeanalyse `LF30`/`LF80`/`LF110` Vorgestelt. Um eine Quellcodeanalyse zu starten muss hochgeladener quelcode und einen Kriterienkatalog vorhanden sein die vom benutzer ausgewahlt werden um die Quellcodeanalyse zu starten. Das Quellcode und Kriterienkatalog werden dann vom System und der KI bearbeitet und am ende stehen die resultate den benutzer zu verfugung in seiner Feedback-/Bewertunghistorie `LF40`.
+In der <<fig:Quellcodeanalyse_Sequencediagramm, vorherigen Abbildung>> ist das Standard-Systemverhalten bei einer Quellcodeanalyse für `LF80`/`LF110`/`LF130` dargestellt. Um eine Analyse zu starten, müssen zuvor sowohl Quellcode als auch ein Kriterienkatalog vom Benutzer hochgeladen und ausgewählt worden sein. Das System übergibt anschließend Quellcode und Kriterienkatalog an die KI, welche die Analyse durchführt. Die Ergebnisse werden danach vom System aufbereitet und dem Benutzer in seiner Feedback-/Bewertungshistorie `LF40` zur Verfügung gestellt.
 
 == LF10/LF20 Kriterienkatalog/Quellcode hochladen
 [plantuml]
@@ -41,7 +41,7 @@ Sys -> Sys: Kriterienkatalog/Quellcode speichern
 Sys -> Student: Bestatigung anzeigen
 deactivate Sys
 -----------
-in der <<fig:Kriterienkatalog_Oder_Quellcode_Hochladen_Sequencediagramm,vorherigen Abbildung>> ist das standard System verhalten bei dem hochladen von einem Kriterienkatalog oder Quellcode Vorgestelt. Bei Kriterienkatalog hochladen kann nur eine einzelne datei hochgeladen werden, beim hochladen von quellcode kann ein ordner oder eine zip datei ausgewahlt werden.
+In der <<fig:Kriterienkatalog_Oder_Quellcode_Hochladen_Sequencediagramm, vorherigen Abbildung>> ist das Standardverhalten des Systems beim Hochladen eines Kriterienkatalogs oder von Quellcode dargestellt. Beim Hochladen eines Kriterienkatalogs kann ausschließlich eine einzelne Datei ausgewählt werden. Beim Hochladen von Quellcode kann der Benutzer dagegen einen Ordner oder eine ZIP-Datei auswählen. Nach der Validierung speichert das System die Daten und zeigt dem Benutzer eine Bestätigung an.
 
 == LF70 Kurs Anlegen
 [cols="1,1", frame=none, grid="none"]
@@ -63,7 +63,7 @@ repeat while (Eingaben Valide?) is (nein) not (ja)
 stop
 @enduml
 ----
-|Im links <<fig:Kurs_Anlegen_Aktivitatsdiagramm, stehenden diagramm>> wird das System verhalten bei dem anlegen einen Kurses beschrieben. Dieser vorgang kann nur vom Dozent vorgenommen werden. Der einzige wert in der maske ist der name vom Kurs, und eine Kurs ID wird vom System dem Kurs zugeteilt. Diese Kurs ID wird im Kursansicht angezeigt und wird von benutzer benutzt um den Kurs beizutreten.
+|Im links stehenden <<fig:Kurs_Anlegen_Aktivitatsdiagramm, Diagramm>> ist das Systemverhalten beim Anlegen eines Kurses dargestellt. Dieser Vorgang kann ausschließlich von einem Dozenten ausgeführt werden. In der Eingabemaske muss lediglich der Kursname angegeben werden. Das System erzeugt anschließend automatisch eine Kurs-ID, die in der Kursansicht angezeigt wird. Diese ID benötigen Benutzer, um dem Kurs beizutreten.
 
 |===
 
@@ -87,6 +87,6 @@ repeat while (Student im kurs?) is (ja) not (nein)
 :System zeigt erfolgsmeldung;
 stop
 --------
-|Im links <<fig:Kurs_Beitreten_Aktivitatsdiagramm, stehenden diagramm>> wird das System verhalten beim Beitreten eines Kurses Beschrieben. Die eingabe maske fragt nach der Kurs ID und wenn ein kurs mit der ID existiert wird der Student, wenn er nicht schon im Kurs ist in dem Kurs aufgenommen und kriegt eine erfolgsmeldung. Wenn der student schon im kurs ist oder ein Kurs mit der ID existiert nicht, wird eine fehler meldung ausgegeben und der Student wird nochmal eine Kurs ID in der Eingabemaske hinzufugen konnen.
+|Im links stehenden <<fig:Kurs_Beitreten_Aktivitatsdiagramm, Diagramm>> wird das Systemverhalten beim Beitreten eines Kurses beschrieben. Der Student gibt in der Eingabemaske eine Kurs-ID ein. Existiert ein Kurs mit dieser ID und ist der Student noch nicht Mitglied, wird er erfolgreich hinzugefügt und erhält eine Bestätigungsmeldung. Falls der Kurs nicht existiert oder der Student bereits im kurs ist, gibt das System eine Fehlermeldung aus und der Student kann erneut eine Kurs-ID eingeben.
 
 |===
