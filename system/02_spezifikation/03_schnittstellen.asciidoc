@@ -267,7 +267,7 @@ Die Cloud Functions validieren bei Lese- und Schreibzugriffen, ob der aufrufende
 
 === Authentifizierung und Berechtigungen
 
-Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. (vgl. Randbedingung /LC02/ in Abschnitt <<sec:randbedingungen>>) Auf Basis von Custom Claims (z. B. `role = student`, `role = lecturer`, `role = admin`) werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt. Unberechtigte Zugriffe führen zu einer HTTP-Antwort mit Statuscode `403 Forbidden`.
+Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. Auf Basis von Custom Claims (z. B. `role = student`, `role = lecturer`, `role = admin`) werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt. Unberechtigte Zugriffe führen zu einer HTTP-Antwort mit Statuscode `403 Forbidden`.
 
 === Datenformate
 
