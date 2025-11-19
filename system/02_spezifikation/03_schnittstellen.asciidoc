@@ -95,7 +95,7 @@ Benutzerprofil: Kontoinformationen, indirekt Rolle (<<sec:LF100>>); Ausgangspunk
 
 .Android-Flow
 image::18-Android-Flow.png[18-Android-Flow, width=100%]
-Mobiler Prozess: Login (<<sec:LF61>>), Kurs beitreten (<<sec:LF71>>), Katalog wählen (<<sec:LF20>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>).
+Mobiler Prozess: Login (<<sec:LF61>>), Kurs beitreten (<<sec:LF71>>), Katalog wählen (<<sec:LF20>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>). Die mobile App konzentriert sich auf Kernfunktionen für Studierende. Nicht dargestellte Screens sind identisch zur Desktop-Version und werden hier nicht wiederholt um Redundanz zu vermeiden und die Übersichtlichkeit zu wahren.
 
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
