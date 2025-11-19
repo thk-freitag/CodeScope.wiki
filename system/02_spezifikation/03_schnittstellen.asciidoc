@@ -64,6 +64,10 @@ Rollenvergabe & erhöhte Berechtigungen (<<sec:LF100>>); Übersicht über System
 image::17-Desktop-Flow.png[17-Desktop-Flow, width=100%]
 Ablaufkette: Upload (<<sec:LF10>>), Katalog wählen/verwalten (<<sec:LF20>>, <<sec:LF23>>), Modell wählen (<<sec:LF50>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>), Bewertung verwalten/senden (<<sec:LF90>>, <<sec:LF31>>).
 
+.Desktop-Flow
+image::21-Desktop-Flow.png[21-Desktop-Flow, width=100%]
+Ablaufkette Screenshots
+
 === Überblick -- Android-App  
 .Android-Login
 image::06-Android-Login.png[06-Android-Login, width=40%]
