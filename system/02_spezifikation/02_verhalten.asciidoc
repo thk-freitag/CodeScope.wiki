@@ -1,13 +1,10 @@
 [[sec:verhalten]]
 = [[sec:verhalten]] Verhalten
 
-NOTE: In Meilenstein 2 sollten Sie die Beschreibungen verfeinern und Bezug auf die Beschreibungen im link:../03_architektur/01_kontext[Kontext] und link:../03_architektur/02_komponenten[Komponenten] nehmen. Verwenden Sie dazu insbesondere Diagramm-Notationen, die Sie aus Software-Engineering kennen.
-
-
 == LF30/LF80/LF110 Quellcodeanalyse
 [plantuml]
+[[fig:Quellcodeanalyse_Sequencediagramm]]
 --------
-title LF30/LF80/LF110 Quellcodeanalyse Sequenzdiagramm
 actor Student as Student
 participant System as Sys
 actor KI as KI
@@ -28,9 +25,11 @@ loop Für jedes Project (Batch-Analyse LF80)
 end
 return Quellcodeanalyse ergebnis
 --------
+in der <<fig:Quellcodeanalyse_Sequencediagramm,vorherigen Abbildung>> ist das standard System verhalten bei einer Quellcodeanalyse `LF30`/`LF80`/`LF110` Vorgestelt. Um eine Quellcodeanalyse zu starten muss hochgeladener quelcode und einen Kriterienkatalog vorhanden sein die vom benutzer ausgewahlt werden um die Quellcodeanalyse zu starten. Das Quellcode und Kriterienkatalog werden dann vom System und der KI bearbeitet und am ende stehen die resultate den benutzer zu verfugung in seiner Feedback-/Bewertunghistorie `LF40`.
 
 == LF10/LF20 Kriterienkatalog/Quellcode hochladen
 [plantuml]
+[[fig:Kriterienkatalog_Oder_Quellcode_Hochladen_Sequencediagramm]]
 -----------
 actor Student as Student
 Participant System as Sys
@@ -42,6 +41,7 @@ Sys -> Sys: Kriterienkatalog/Quellcode speichern
 Sys -> Student: Bestatigung anzeigen
 deactivate Sys
 -----------
+in der <<fig:Kriterienkatalog_Oder_Quellcode_Hochladen_Sequencediagramm,vorherigen Abbildung>> ist das standard System verhalten bei dem hochladen von einem Kriterienkatalog oder Quellcode Vorgestelt. Bei Kriterienkatalog hochladen kann nur eine einzelne datei hochgeladen werden, beim hochladen von quellcode kann ein ordner oder eine zip datei ausgewahlt werden.
 
 == LF70 Kurs Anlegen
 [cols="1,1", frame=none, grid="none"]
@@ -49,6 +49,7 @@ deactivate Sys
 
 a|
 [plantuml]
+[[fig:Kurs_Anlegen_Aktivitatsdiagramm]]
 ----
 @startuml
 Start
@@ -57,12 +58,12 @@ Start
 repeat
     :Dozent gibt kursdaten ein;
 repeat while (Eingaben Valide?) is (nein) not (ja)
-:System Erstellt Kurs mit eine KursID;
+:System Erstellt Kurs mit eine Kurs ID;
 :System zeigt erfolgsmeldung;
 stop
 @enduml
 ----
-|hello
+|Im links <<fig:Kurs_Anlegen_Aktivitatsdiagramm, stehenden diagramm>> wird das System verhalten bei dem anlegen einen Kurses beschrieben. Dieser vorgang kann nur vom Dozent vorgenommen werden. Der einzige wert in der maske ist der name vom Kurs, und eine Kurs ID wird vom System dem Kurs zugeteilt. Diese Kurs ID wird im Kursansicht angezeigt und wird von benutzer benutzt um den Kurs beizutreten.
 
 |===
 
@@ -72,20 +73,20 @@ stop
 
 a|
 [plantuml]
+[[fig:Kurs_Beitreten_Aktivitatsdiagramm]]
 --------
 Start
     :Student druckt auf "Kurs beitreten";
-    :Eingabe maske wird angezeigt;
+    :Eingabemaske wird angezeigt;
 repeat
     repeat
-        :Student gibt kurscode ein;
-    repeat while (Kurscode Existiert?) is (nein) not (ja)
-    :System sucht kurs;
+        :Student gibt Kurs ID ein;
+    repeat while (KursExistiert?) is (nein) not (ja)
 repeat while (Student im kurs?) is (ja) not (nein)
 :Student wird zum kurs hinzugefugt;
 :System zeigt erfolgsmeldung;
 stop
 --------
-|hello
+|Im links <<fig:Kurs_Beitreten_Aktivitatsdiagramm, stehenden diagramm>> wird das System verhalten beim Beitreten eines Kurses Beschrieben. Die eingabe maske fragt nach der Kurs ID und wenn ein kurs mit der ID existiert wird der Student, wenn er nicht schon im Kurs ist in dem Kurs aufgenommen und kriegt eine erfolgsmeldung. Wenn der student schon im kurs ist oder ein Kurs mit der ID existiert nicht, wird eine fehler meldung ausgegeben und der Student wird nochmal eine Kurs ID in der Eingabemaske hinzufugen konnen.
 
 |===

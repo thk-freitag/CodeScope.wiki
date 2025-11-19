@@ -177,7 +177,7 @@ Beschreibung:: Dozenten können einen neuen Kurs erstellen (z.B. "SYP WS25/26").
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, durch Eingabe des Kurscode. Nach dem Beitritt erhalten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierendenkursansicht(/LF75/).
+Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, durch Eingabe des Kurs ID. Nach dem Beitritt erhalten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierendenkursansicht(/LF75/).
 
 [[sec:LF72]]
 == [[sec:LF72]] /LF72/ Dozenten Kursansicht anzeigen
