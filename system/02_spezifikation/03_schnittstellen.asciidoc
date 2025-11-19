@@ -101,7 +101,7 @@ Mobiler Prozess: Login (<<sec:LF61>>), Kurs beitreten (<<sec:LF71>>), Katalog w�
 == [[sec:api]] API `CodeScope_WebAPI`
 
 Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System selbst implementiert und den beiden Client-Anwendungen
-(Android-App und Desktop-Anwendung) zur Verfügung stellt. Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese
+(Android-App und Desktop-Anwendung) zur Verfügung stellt. (siehe Anwendungsfälle /LF30/, /LF80/ und /LF110/ in Abschnitt <<sec:anwendungsfaelle>>) Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese
 APIs zu. Die Kommunikation erfolgt über das Firebase-SDK, technisch werden die Aufrufe dabei über HTTPS übertragen.
 
 === Überblick
