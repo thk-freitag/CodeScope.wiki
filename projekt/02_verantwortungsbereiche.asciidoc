@@ -6,10 +6,33 @@ Verteilen Sie hierbei insbesondere auch sämtliche, selbst zu implementierende K
 
 .Verantwortungsbereiche
 |===
-|Verantwortlicher | Verantwortungsbereich
+| Verantwortlicher | Verantwortungsbereich
 
-|Abraham Schwarthoff|System Verhalten Dokumentation
-|Fabian Freitag|Datenschema Erstellen und Dokumentieren
-|Lukas Kantak|System Schnitstellen Dokumentieren
-|Maximilian Ehling|System APIs dokumentieren
+| Abraham Schwarthoff
+| • Verantwortlich für Systemverhalten (Spezifikation)  
+  • Architektur: Analyse-Flow-Komponente  
+  • Implementierung: Analyzer Invocation & KI-Triggers  
+  • Test: End-to-End Analyse-Tests  
+  • Mitwirkung: Präsentationen MS3 & MS4
+
+| Fabian Freitag
+| • Verantwortlich für Datenschema  
+  • Architektur: Firestore-Datenmodell & Repositories  
+  • Implementierung: Firestore-Datenzugriff  
+  • Test: Datenkonsistenz- und Rollenrechte-Tests  
+  • Mitwirkung: Präsentationen MS3 & MS4
+
+| Lukas Kantak
+| • Verantwortlich für UI-Schnittstellen (Desktop/Android)  
+  • Architektur: Desktop-UI-Komponente  
+  • Implementierung: Desktop Compose UI  
+  • Test: Desktop-UI-Flow  
+  • Mitwirkung: Präsentationen MS3 & MS4
+
+| Maximilian Ehling
+| • Verantwortlich für API-Schnittstellen (REST/Firebase)  
+  • Architektur: Android-UI-Komponente & Shared KMP Logic  
+  • Implementierung: Android Compose UI & Shared Logic  
+  • Test: Android App UX-Flow  
+  • Mitwirkung: Präsentationen MS3 & MS4
 |===
