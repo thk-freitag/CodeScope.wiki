@@ -1,36 +1,33 @@
 [[sec:verantwortungsbereiche]]
 = [[sec:verantwortungsbereiche]] Verantwortungsbereiche
 
-NOTE: Zum Teil ergeben sich Verantwortungsbereiche aus der link:01_zeitplanung#fig:zeitplanung[Zeitplanung] oben. Manche Verantwortungsbereiche münden aber in wiederkehrenden Aufgaben und lassen sich daher schlecht in eine einer Darstellung wie in der obigen link:01_zeitplanung#fig:zeitplanung[Zeitplanung] unterbringen. Listen Sie die Verantwortungsbereiche und zugehörige Verantwortliche daher zusätzlich auf.
-Verteilen Sie hierbei insbesondere auch sämtliche, selbst zu implementierende Komponenten, die Sie in der link:../03_architektur/02_komponenten[Komponenten-Beschreibung] identifiziert haben. Achten Sie bitte wiederum darauf, dass Sie hier die Komponenten exakt so nennen, wie in der link:../03_architektur/02_komponenten[Komponenten-Beschreibung].
-
 .Verantwortungsbereiche
 |===
 | Verantwortlicher | Verantwortungsbereich
 
 | Abraham Schwarthoff
-| • Verantwortlich für Systemverhalten (Spezifikation)  
+a| • Verantwortlich für Systemverhalten (Spezifikation)  
   • Architektur: Analyse-Flow-Komponente  
   • Implementierung: Analyzer Invocation & KI-Triggers  
   • Test: End-to-End Analyse-Tests  
   • Mitwirkung: Präsentationen MS3 & MS4
 
 | Fabian Freitag
-| • Verantwortlich für Datenschema  
+a| • Verantwortlich für Datenschema  
   • Architektur: Firestore-Datenmodell & Repositories  
   • Implementierung: Firestore-Datenzugriff  
   • Test: Datenkonsistenz- und Rollenrechte-Tests  
   • Mitwirkung: Präsentationen MS3 & MS4
 
 | Lukas Kantak
-| • Verantwortlich für UI-Schnittstellen (Desktop/Android)  
+a| • Verantwortlich für UI-Schnittstellen (Desktop/Android)  
   • Architektur: Desktop-UI-Komponente  
   • Implementierung: Desktop Compose UI  
   • Test: Desktop-UI-Flow  
   • Mitwirkung: Präsentationen MS3 & MS4
 
 | Maximilian Ehling
-| • Verantwortlich für API-Schnittstellen (REST/Firebase)  
+a| • Verantwortlich für API-Schnittstellen (REST/Firebase)  
   • Architektur: Android-UI-Komponente & Shared KMP Logic  
   • Implementierung: Android Compose UI & Shared Logic  
   • Test: Android App UX-Flow  
