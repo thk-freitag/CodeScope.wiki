@@ -100,9 +100,7 @@ Mobiler Prozess: Login (<<sec:LF61>>), Kurs beitreten (<<sec:LF71>>), Katalog w�
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
 
-Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System selbst implementiert und den beiden Client-Anwendungen
-(Android-App und Desktop-Anwendung) zur Verfügung stellt. (siehe Anwendungsfälle /LF30/, /LF80/ und /LF110/ in Abschnitt <<sec:anwendungsfaelle>>) Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese
-APIs zu. Die Kommunikation erfolgt über das Firebase-SDK, technisch werden die Aufrufe dabei über HTTPS übertragen.
+Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System selbst implementiert und den beiden Client-Anwendungen (Android-App und Desktop-Anwendung) zur Verfügung stellt. Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese APIs zu. Die Kommunikation erfolgt über das Firebase-SDK, technisch werden die Aufrufe dabei über HTTPS übertragen.
 
 === Überblick
 
@@ -124,7 +122,7 @@ Das Kommunikationsmodell zwischen Clients und Backend sieht wie folgt aus:
 
 1. Der Benutzer authentifiziert sich über Firebase Authentication (z. B. Google-Login).
 2. Der Client lädt ein ZIP mit dem Quellcode-Projekt in Firebase Storage hoch.
-3. Der Client ruft eine HTTPS Cloud Function (z. B. `/analyze`) über das Firebase-SDK auf und übergibt Referenzen auf Projekt und Kriterienkatalog.
+3. Der Client ruft eine HTTPS Cloud Function (z. B. `/analyze`) über das Firebase-SDK auf und übergibt Referenzen auf Projekt und Kriterienkatalog. (siehe Anforderungen <<sec:LF30>> und <<sec:LF80>>)
 4. Die Cloud Function liest Quellcode und Kriterienkatalog aus Storage, führt die Analyse (inkl. KI-Aufruf) aus und schreibt die Ergebnisse nach Firestore.
 5. Die Clients beobachten relevante Firestore-Dokumente (oder rufen sie explizit ab) und stellen die Analyseergebnisse in der UI dar.
 
@@ -132,8 +130,7 @@ Damit stellt CodeScope_WebAPI die zentrale Integrationsschicht zwischen UI, Pers
 
 === Bereitgestellte API-Endpunkte (Cloud Functions)
 
-Im Folgenden werden die wichtigsten von CodeScope_WebAPI bereitgestellten Cloud-Function-Endpunkte beschrieben. Alle Anfragen sind
-authentifizierungspflichtig und erwarten ein gültiges Firebase-ID-Token.
+Im Folgenden werden die wichtigsten von CodeScope_WebAPI bereitgestellten Cloud-Function-Endpunkte beschrieben. Alle Anfragen sind authentifizierungspflichtig und erwarten ein gültiges Firebase-ID-Token.
 
 ==== Übersicht der bereitgestellten Endpunkte
 
@@ -257,7 +254,7 @@ auf die Dateien zu.
 
 === Firestore Datenmodell (Kurzüberblick)
 
-Für die API-relevanten Daten werden insbesondere folgende Kollektionen verwendet:
+Für die API-relevanten Daten werden insbesondere folgende Kollektionen verwendet (vgl. fachliche Datenobjekte /LD01/–/LD05/ in Abschnitt <<sec:daten>>):
 
 * `users` – Benutzerprofile und Rolleninformationen
 * `courses` – Kurse und Kurszuordnungen
@@ -270,9 +267,7 @@ Die Cloud Functions validieren bei Lese- und Schreibzugriffen, ob der aufrufende
 
 === Authentifizierung und Berechtigungen
 
-Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. Auf Basis von Custom Claims (z. B. `role = student`, `role = lecturer`,
-`role = admin`) werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt. Unberechtigte Zugriffe führen zu einer HTTP-Antwort
-mit Statuscode `403 Forbidden`.
+Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. (vgl. Randbedingung /LC02/ in Abschnitt <<sec:randbedingungen>>) Auf Basis von Custom Claims (z. B. `role = student`, `role = lecturer`, `role = admin`) werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt. Unberechtigte Zugriffe führen zu einer HTTP-Antwort mit Statuscode `403 Forbidden`.
 
 === Datenformate
 
@@ -290,5 +285,5 @@ mit Statuscode `403 Forbidden`.
 
 CodeScope_WebAPI stellt eine REST-artige, JSON-basierte Backend-Schnittstelle bereit, über die die beiden Clients des Systems (Android und Desktop)
 Analysen starten, Metadaten zu Projekten und Kriterienkatalogen verwalten und Analyseergebnisse abrufen können. Die eigentlichen
-Kriterienkataloge werden in der aktuellen Ausbaustufe als `.txt`-Dateien im Storage gespeichert und über JSON-Metadaten referenziert. Durch
+Kriterienkataloge werden in der aktuellen Ausbaustufe als `.txt`-Dateien im Storage gespeichert und über JSON-Metadaten referenziert. (siehe Anforderungen <<sec:LF20>> und <<sec:LF23>>) Durch
 diese Trennung lässt sich das System später leicht erweitern, um zusätzliche Katalog-Formate (z. B. JSON, YAML, PDF) zu unterstützen.
