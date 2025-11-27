@@ -3,7 +3,80 @@
 
 NOTE: Modellieren Sie hier Ihr System als eine einzige, nicht weiter aufgebrochene Komponente im technischen Zusammenhang mit umgebenen Systemen. Sie müssen insbesondere hier *nicht* separat darstellen, "worauf" ihr System läuft, d.h. Betriebssysteme (z.B. Linux oder Android), Laufzeitumgebungen (z.B. Java Runtime Environment) oder gar (virtualisierte) Hardware sollen nicht hier als eigene separate Komponenten dargestellt werden. Ebenso können Middleware-Tiers (HTTP-Proxies, Message-Brokers etc.) und Datenbankmanagement-Systeme (PostgeSQL, MariaDB etc.) noch weggelassen werden.
 
+In diesem Abschnitt wird das System *CodeScope* als eine einzige, unzerlegte Komponente dargestellt. Die interne Struktur des Systems wird hier bewusst nicht betrachtet. Stattdessen wird ausschließlich gezeigt, welche externen Systeme, Dienste und Akteure mit CodeScope interagieren. Betriebssysteme, Hardware, Docker-Container, Datenbankmanagementsysteme oder andere technischen Laufzeitumgebungen werden – gemäß Vorgaben – nicht als eigene Komponenten dargestellt.
 
+Das System CodeScope umfasst sowohl die Desktop-Anwendung als auch die Android-App sowie das serverseitige Backend (Cloud Functions). Diese Teile bilden zusammen das Gesamtsystem, das aus Sicht des Kontextdiagramms als *eine einzelne Systemkomponente* betrachtet wird.
+
+=== Externe Systeme und Akteure
+
+CodeScope interagiert mit folgenden externen Systemen:
+
+* *Firebase Authentication*  
+  Authentifizierung der Benutzer und Bereitstellung von Rolleninformationen (Student, Dozent, Admin).
+
+* *Firebase Firestore*  
+  Speicherung strukturierter Daten wie Kriterienkataloge, Analyseergebnisse, Benutzerprofile und Kursinformationen.
+
+* *Firebase Storage*  
+  Temporäre Ablage hochgeladener Quellcode-Daten zur Weiterverarbeitung.
+
+* *Firebase Cloud Functions (CodeScope WebAPI)*  
+  Serverseitige Logik für Codeanalyse, Kommunikation mit der KI, Verwaltung sicherer API-Schlüssel und Batch-Verarbeitung.
+
+* *Externe KI-API (Google Gemini)*  
+  Durch Cloud Functions aufgerufener externer Dienst, der Quellcodeanalysen basierend auf Kriterienkatalogen durchführt.
+
+* *Optionale Git-Repository-Anbieter*  
+  Werden genutzt, wenn Studierende oder Dozenten ein Git-Repository als Analysequelle angeben (z.B. GitLab, GitHub).
+
+* *Benutzer (Akteure)*  
+  - *Student*  
+  - *Dozent*  
+  - *Administrator*  
+  Interagieren über Android- oder Desktop-Client mit dem System.
+
+=== Kontextdiagramm
+
+Das folgende UML-Kontextdiagramm zeigt CodeScope als zentrale Systemkomponente im Zusammenspiel mit allen relevanten externen Systemen.
+
+[plantuml, context, png]
+----
+@startuml
+skinparam rectangleStyle rounded
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam ArrowColor #555555
+skinparam ActorStyle awesome
+
+actor Student
+actor Dozent
+actor Admin
+
+rectangle "CodeScope System" as CodeScope #LightBlue {
+
+}
+
+rectangle "Firebase Authentication" as Auth #LightGray
+rectangle "Firebase Firestore" as Firestore #LightGray
+rectangle "Firebase Storage" as Storage #LightGray
+rectangle "Firebase Cloud Functions\n(CodeScope WebAPI)" as Functions #LightGray
+rectangle "Google Gemini KI-API" as Gemini #LightGray
+rectangle "Git-Repository Anbieter\n(optional)" as Git #LightGray
+
+Student --> CodeScope
+Dozent --> CodeScope
+Admin --> CodeScope
+
+CodeScope --> Auth : Authentifizierung
+CodeScope --> Firestore : Datenzugriff
+CodeScope --> Storage : Datei-Uploads
+CodeScope --> Functions : API-Aufrufe
+Functions --> Gemini : Analyseanfragen
+
+CodeScope --> Git : Repository-Auslesen
+
+@enduml
+----
 
 
 
