@@ -6,27 +6,19 @@
 | Verantwortlicher | Verantwortungsbereich
 
 | Abraham Schwarthoff | Verantwortlich für Systemverhalten (Spezifikation)
-| Abraham Schwarthoff | Architektur: Analyse-Flow-Komponente
-| Abraham Schwarthoff | Implementierung: Analyzer Invocation & KI-Triggers
-| Abraham Schwarthoff | Test: End-to-End Analyse-Tests
+| Abraham Schwarthoff | Verantwortlich für Komponenten Dokumentation
 | Abraham Schwarthoff | Mitwirkung: Präsentationen MS3 & MS4
 
 | Fabian Freitag | Verantwortlich für Datenschema
-| Fabian Freitag | Architektur: Firestore-Datenmodell & Repositories
-| Fabian Freitag | Implementierung: Firestore-Datenzugriff
-| Fabian Freitag | Test: Datenkonsistenz- und Rollenrechte-Tests
+| Fabian Freitag | Verantwortlich für Laufzeitsicht Dokumentation
 | Fabian Freitag | Mitwirkung: Präsentationen MS3 & MS4
 
 | Lukas Kantak | Verantwortlich für UI-Schnittstellen (Desktop/Android)
-| Lukas Kantak | Architektur: Desktop-UI-Komponente
-| Lukas Kantak | Implementierung: Desktop Compose UI
-| Lukas Kantak | Test: Desktop-UI-Flow
+| Lukas Kantak | Verantwortlich für Verteilung Dokumentation
 | Lukas Kantak | Mitwirkung: Präsentationen MS3 & MS4
 
 | Maximilian Ehling | Verantwortlich für API-Schnittstellen (REST/Firebase)
-| Maximilian Ehling | Architektur: Android-UI-Komponente & Shared KMP Logic
-| Maximilian Ehling | Implementierung: Android Compose UI & Shared Logic
-| Maximilian Ehling | Test: Android App UX-Flow
+| Maximilian Ehling | Verantwortlich für Kontext Dokumentation
 | Maximilian Ehling | Mitwirkung: Präsentationen MS3 & MS4
 
 |===
