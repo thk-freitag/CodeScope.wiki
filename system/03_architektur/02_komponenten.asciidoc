@@ -14,7 +14,6 @@ AnalyseSteuerung
 ProjektSteuerung
 AdminSteuerung
 KriterienkatalogSteuerung
-DownloadSteuerung
 LoginSteuerung
 KISteuerung(Optional)
 StudentKursSteuerung(Optional)
@@ -61,10 +60,6 @@ package logic {
     component KriterienkatalogSteuerung<<service>>
     interface IKriterienkatalogSteuerung
     KriterienkatalogSteuerung -right- IKriterienkatalogSteuerung
-
-    component DownloadSteuerung<<service>>
-    interface IDownloadSteuerung
-    DownloadSteuerung -right- IDownloadSteuerung
 
     component LoginSteuerung<<service>>
     interface ILoginSteuerung
@@ -125,9 +120,8 @@ AnalyseSteuerung .> IAnalyseVerwaltung :uses
 ProjektSteuerung .> IProjektVerwaltung :uses
 AdminSteuerung .> IBenutzerVerwaltung :uses
 KriterienkatalogSteuerung .> IKriterienKatalogVerwaltung :uses
-DownloadSteuerung .> IProjektVerwaltung :uses
-DownloadSteuerung .> IKriterienKatalogVerwaltung :uses
 LoginSteuerung .> IAuthProvider :uses
+'LoginSteuerung .> IBenutzerVerwaltung :uses muss hinzugefut werden aber immoment crashed das diagramm
 KISteuerung .> IRestClient :uses
 StudentKursSteuerung .> IKursVerwaltung
 DozentKursSteuerung .> IKursVerwaltung
@@ -149,7 +143,6 @@ AnalyseSteuerung -[hidden]d-> ProjektSteuerung
 ProjektSteuerung -[hidden]d-> AdminSteuerung
 AdminSteuerung -[hidden]d-> KriterienkatalogSteuerung
 
-DownloadSteuerung -[hidden]d-> LoginSteuerung
 LoginSteuerung -[hidden]d-> KISteuerung
 KISteuerung -[hidden]d-> StudentKursSteuerung
 StudentKursSteuerung -[hidden]d-> DozentKursSteuerung
@@ -169,165 +162,174 @@ IAdminSteuerung -[hidden]-> StudentKursSteuerung
 [[sec:serviceKomponenten]]
 == «service»-Komponenten
 Verantwortlichkeit::
-«service»-Komponente sind für die interne steuerung und datenverarbeitung in der app zustandig. In diese komponenten wird das steuerungverhalten von alle Anwendungsfaelle realisiert.
+«service»-Komponenten sind für die interne Steuerung und Datenverarbeitung in der App zuständig. In diesen Komponenten wird das Steuerungsverhalten aller Anwendungsfälle (z. B. Analyse starten, Projekt hochladen) realisiert. Sie bilden den Kern der Geschäftslogik.
 Realisierung::
-«service»-Komponente werden manuell in kotlin multiplatform implementiert. Alle «service»-Komponente werden im shared bereich von der app vorhanden sein damit sie von alle platforms genutzt werden konnen.
+«service»-Komponenten werden manuell in Kotlin Multiplatform implementiert. Alle «service»-Komponenten befinden sich im `shared`-Bereich der App, damit sie plattformunabhängig von Android und Desktop genutzt werden können. Sie greifen auf «crud»- und «client»-Komponenten zu.
 
 [[sec:crudKomponenten]]
 == «crud»-Komponenten
 Verantwortlichkeit::
-«crud»-Komponente sind für die CRUD Methoden zustandig. Sie definieren die methoden die benutzt werden konnen um objecte in der Firestore Datenbank zu erstellen, löschen, lesen, und ändern.
+«crud»-Komponenten kapseln den Zugriff auf die persistierten Daten. Sie definieren die Methoden, um Objekte (wie Projekte, Kurse, Benutzer) in der Firestore-Datenbank zu verwalten.
 Realisierung::
-«crud»-Komponente werden manuell in Kotlin multiplatform mit hilfe von der Google Firebase SDK implementiert. Alle «crud»-Komponente werden im shared bereich von der app vorhanden sein damit sie von alle platforms genutzt werden konnen.
+«crud»-Komponenten werden manuell in Kotlin Multiplatform mithilfe des Google Firebase SDKs implementiert. Alle «crud»-Komponenten befinden sich im `shared`-Bereich der App, damit sie plattformunabhängig von Android und Desktop genutzt werden können.
 
 [[sec:clientKomponenten]]
 == «client»-Komponenten
 Verantwortlichkeit::
-«client»-Komponente ermoglichen die communication mit externe schnitstellen wie google firestore, oder google firebase authentication
+«client»-Komponenten ermöglichen die Kommunikation mit externen Schnittstellen und Infrastruktur-Diensten wie Google Firestore, Firebase Authentication oder den Cloud Functions.
 Realisierung::
-«client»-Komponente werden manuell in Kotlin multiplatform mit hilfe von der Google Firebase SDK implementiert. Alle «crud»-Komponente werden im shared bereich von der app vorhanden sein damit sie von alle platforms genutzt werden konnen.
+Implementierung im `shared`-Modul mittels Firebase SDK und Kotlin Multiplatform. Sie abstrahieren die Netzwerkkommunikation und API-Details von der Geschäftslogik.
 
 [[sec:uiKomponenten]]
 == «UI»-Komponenten
 Verantwortlichkeit::
-«UI»-Komponente sind verantwortlich für die visuele darstellung der app und ermöglichen das ein nutzer, im rahmen seiner berechtigung, uber die graphishe oberflache die app steuern kann.
+«UI»-Komponenten sind verantwortlich für die visuelle Darstellung der App und ermöglichen dem Nutzer, im Rahmen seiner Berechtigung, die Anwendung über die grafische Oberfläche zu steuern.
 
 == Komponente `DesktopAppUI`
 Archetyp:: «UI»
 Verantwortlichkeit::
-Darstellung und Interaktion für die Desktop-Benutzeroberfläche.
-Schnittstelle `ISharedUI`::
+Darstellung und Interaktion für die Desktop-Benutzeroberfläche. Sie ermöglicht spezifische Desktop-Funktionen wie ZIP-Archiven für den Upload.
 Realisierung::
+Implementiert als JVM-Anwendung. Sie instanziiert die `SharedUI` und stellt den Einstiegspunkt für die Desktop-Anwendung dar.
+Benutzt:: `ISharedUI`
 
 == Komponente `AndroidAppUI`
 Archetyp:: «UI»
 Verantwortlichkeit::
-Darstellung und Interaktion für die Android-Benutzeroberfläche.
-Schnittstelle `ISharedUI`::
+Darstellung und Interaktion für die Android-Benutzeroberfläche. Sie behandelt mobile Interaktionsmuster, Lifecycle-Events der App und Permissions.
 Realisierung::
+Implementierung als Android-App. Sie instanziiert die `SharedUI` und stellt den Einstiegspunkt für die Android-Anwendung dar.
+Benutzt:: `ISharedUI`
 
 == Komponente `SharedUI`
 Archetyp:: «UI»
 Verantwortlichkeit::
-Bereitstellung gemeinsamer UI-Logik und UI-Elemente.
-Schnittstelle `ISharedUI`::
+Bereitstellung der gemeinsamen UI-Logik, Screens (Dashboard, Login, Editor, Listen) und UI-Elemente (Buttons, Cards).
 Realisierung::
+Realisierung im `shared`-Modul mit Compose Multiplatform.
+Benutzt:: gesamte package `logic`
 
 == Komponente `AnalyseSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Koordination und Verwaltung von Analyseprozessen.
+Koordination des gesamten Analyseprozesses. Sie steuert den Ablauf von der Auftragserteilung bis zum Empfang der Ergebnisse, inklusive Batch-Verarbeitung für mehrere Projekte.
 Schnittstelle `IAnalyseSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IAnalyseVerwaltung` (Speichern & Ausführen).
 
 == Komponente `ProjektSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Steuerung der Projektlogik, Verwaltung projektbezogener Abläufe.
+Geschäftslogik für Projektmanagement. Validiert hochgeladene Dateien, extrahiert Metadaten (z. B. aus Git-Repositories) und bereitet Daten für die Analyse vor.
 Schnittstelle `IProjektSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IProjektVerwaltung`
 
 == Komponente `AdminSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Verwaltung administrativer Operationen und Benutzeraktionen.
+Logik für administrative Aufgaben. Verwaltet Systemzustände und sensitive Benutzeroperationen wie Rollenzuweisungen.
 Schnittstelle `IAdminSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IBenutzerVerwaltung`
 
 == Komponente `KriterienkatalogSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Steuerung des Kriterienkatalogs, Pflege und Verarbeitung der Kriterien.
+Verwaltung der Fragenkataloge. Logik zum Erstellen, Editieren (Versionierung) und Validieren von Kriterien sowie Import/Export-Funktionen.
 Schnittstelle `IKriterienkatalogSteuerung`::
-Realisierung::
-
-== Komponente `DownloadSteuerung`
-Archetyp:: «service»
-Verantwortlichkeit::
-Bereitstellung und Verwaltung von Downloadprozessen.
-Schnittstelle `IDownloadSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt `IKriterienkatalogVerwaltung`
 
 == Komponente `LoginSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Authentifizierung, Login-Abläufe und Session-Management.
+Steuerung der Authentifizierungsflüsse. Login, Logout, Registrierung und das Abrufen des aktuellen Benutzerprofils beim Start.
 Schnittstelle `ILoginSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IAuthProvider` und `IBenutzerVerwaltung`
 
 == Komponente `KISteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Anbindung und Steuerung der KI-Analyse über externe Schnittstellen.
+Ändert das konfigurierte KI Modell (Gemini Version X, GPT).
 Schnittstelle `IKISteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IRestClient`
 
 == Komponente `StudentKursSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Bereitstellung der Kursverwaltung aus Sicht der Studierenden.
+Kurslogik für Studierende. Validiert Beitrittscodes und filtert Kursinhalte.
 Schnittstelle `IStudentKursSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IKursVerwaltung`
 
 == Komponente `DozentKursSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit::
-Verwaltung und Einsicht kursbezogener Abläufe aus Dozentenperspektive.
+Kurslogik für Dozenten. Erstellung von Kursen, Generierung von Einladungs-Codes, Entfernen von Mitgliedern und Einsicht in alle Studentenergebnisse.
 Schnittstelle `IDozentKursSteuerung`::
-Realisierung::
+Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
+Benutzt:: `IKursVerwaltung`
 
 == Komponente `KursVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit::
-CRUD-Operationen für Kursdaten.
+Datenzugriff auf die Ressource "Kurs". Mappt Datenbank-Dokumente auf Kurs-Objekte.
 Schnittstelle `IKursVerwaltung`::
-Realisierung::
+Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
+Benutzt:: `IFirestoreClient`
 
 == Komponente `ProjektVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit::
-CRUD-Operationen für Projektdaten.
+Datenzugriff auf die Ressource "Projekt". Verwaltet Metadaten und Verknüpfungen zum User.
 Schnittstelle `IProjektVerwaltung`::
-Realisierung::
+Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
+Benutzt:: `IFirestoreClient`
 
 == Komponente `BenutzerVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit::
-CRUD-Operationen für Benutzer und deren Stammdaten.
+Datenzugriff auf Benutzerprofile. Speichert Einstellungen und Rollen.
 Schnittstelle `IBenutzerVerwaltung`::
-Realisierung::
+Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
+Benutzt:: `IFirestoreClient`
 
 == Komponente `KriterienKatalogVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit::
-CRUD-Operationen für Kriterienkatalogeinträge.
+Datenzugriff auf Kriterienkataloge.
 Schnittstelle `IKriterienKatalogVerwaltung`::
-Realisierung::
+Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
+Benutzt:: `IFirestoreClient`
 
 == Komponente `AnalyseVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit::
-CRUD-Verwaltung von Analyseobjekten und Analyseergebnissen.
-Schnittstelle `IAnalyseVerwaltung`::
-Realisierung::
+Datenzugriff auf Analyseergebnisse. Speichert das generierte Feedback und Scores.
+Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
+Benutzt:: `IFirestoreClient`
 
 == Komponente `FirestoreClient`
 Archetyp:: «client»
 Verantwortlichkeit::
-Kommunikation mit Google Firestore.
+Technischer Wrapper für die Google Firestore Datenbank. Initialisiert die Verbindung und ermoglicht die kommunication mit der Datenbank.
 Schnittstelle `IFirestoreClient`::
-Realisierung::
+Realisierung:: s. <<sec:clientKomponenten, «cliet»-Komponenten>>
 
 == Komponente `RestClient`
 Archetyp:: «client»
 Verantwortlichkeit::
-Kommunikation mit externen REST-Schnittstellen.
+Generischer HTTP-Client für REST-Anfragen an das Backend (Cloud Functions). Behandelt Timeouts und Serialisierung.
 Schnittstelle `IRestClient`::
-Realisierung::
+Realisierung:: s. <<sec:clientKomponenten, «cliet»-Komponenten>>
 
 == Komponente `AuthProvider`
 Archetyp:: «client»
 Verantwortlichkeit::
-Bereitstellung von Authentifizierungsmechanismen.
+Wrapper für Authentifizierungsdienste. Verwaltet den OAuth2-Flow mit Google.
 Schnittstelle `IAuthProvider`::
-Realisierung::
+Realisierung:: s. <<sec:clientKomponenten, «cliet»-Komponenten>>
+Nutzt `dev.gitlive:firebase-auth` zur Anbindung der nativen Google Sign-In SDKs. +
