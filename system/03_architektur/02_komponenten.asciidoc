@@ -162,4 +162,6 @@ BenutzerVerwaltung -[hidden]-> KriterienKatalogVerwaltung
 KriterienKatalogVerwaltung -[hidden]-> AnalyseVerwaltung
 FirestoreClient -[hidden]-> RestClient
 RestClient -[hidden]-> AuthProvider
+
+IAdminSteuerung -[hidden]-> StudentKursSteuerung
 -----
