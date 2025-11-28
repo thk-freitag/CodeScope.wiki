@@ -165,3 +165,169 @@ RestClient -[hidden]-> AuthProvider
 
 IAdminSteuerung -[hidden]-> StudentKursSteuerung
 -----
+
+[[sec:serviceKomponenten]]
+== «service»-Komponenten
+Verantwortlichkeit::
+«service»-Komponente sind für die interne steuerung und datenverarbeitung in der app zustandig. In diese komponenten wird das steuerungverhalten von alle Anwendungsfaelle realisiert.
+Realisierung::
+«service»-Komponente werden manuell in kotlin multiplatform implementiert. Alle «service»-Komponente werden im shared bereich von der app vorhanden sein damit sie von alle platforms genutzt werden konnen.
+
+[[sec:crudKomponenten]]
+== «crud»-Komponenten
+Verantwortlichkeit::
+«crud»-Komponente sind für die CRUD Methoden zustandig. Sie definieren die methoden die benutzt werden konnen um objecte in der Firestore Datenbank zu erstellen, löschen, lesen, und ändern.
+Realisierung::
+«crud»-Komponente werden manuell in Kotlin multiplatform mit hilfe von der Google Firebase SDK implementiert. Alle «crud»-Komponente werden im shared bereich von der app vorhanden sein damit sie von alle platforms genutzt werden konnen.
+
+[[sec:clientKomponenten]]
+== «client»-Komponenten
+Verantwortlichkeit::
+«client»-Komponente ermoglichen die communication mit externe schnitstellen wie google firestore, oder google firebase authentication
+Realisierung::
+«client»-Komponente werden manuell in Kotlin multiplatform mit hilfe von der Google Firebase SDK implementiert. Alle «crud»-Komponente werden im shared bereich von der app vorhanden sein damit sie von alle platforms genutzt werden konnen.
+
+[[sec:uiKomponenten]]
+== «UI»-Komponenten
+Verantwortlichkeit::
+«UI»-Komponente sind verantwortlich für die visuele darstellung der app und ermöglichen das ein nutzer, im rahmen seiner berechtigung, uber die graphishe oberflache die app steuern kann.
+
+== Komponente `DesktopAppUI`
+Archetyp:: «UI»
+Verantwortlichkeit::
+Darstellung und Interaktion für die Desktop-Benutzeroberfläche.
+Schnittstelle `ISharedUI`::
+Realisierung::
+
+== Komponente `AndroidAppUI`
+Archetyp:: «UI»
+Verantwortlichkeit::
+Darstellung und Interaktion für die Android-Benutzeroberfläche.
+Schnittstelle `ISharedUI`::
+Realisierung::
+
+== Komponente `SharedUI`
+Archetyp:: «UI»
+Verantwortlichkeit::
+Bereitstellung gemeinsamer UI-Logik und UI-Elemente.
+Schnittstelle `ISharedUI`::
+Realisierung::
+
+== Komponente `AnalyseSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Koordination und Verwaltung von Analyseprozessen.
+Schnittstelle `IAnalyseSteuerung`::
+Realisierung::
+
+== Komponente `ProjektSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Steuerung der Projektlogik, Verwaltung projektbezogener Abläufe.
+Schnittstelle `IProjektSteuerung`::
+Realisierung::
+
+== Komponente `AdminSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Verwaltung administrativer Operationen und Benutzeraktionen.
+Schnittstelle `IAdminSteuerung`::
+Realisierung::
+
+== Komponente `KriterienkatalogSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Steuerung des Kriterienkatalogs, Pflege und Verarbeitung der Kriterien.
+Schnittstelle `IKriterienkatalogSteuerung`::
+Realisierung::
+
+== Komponente `DownloadSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Bereitstellung und Verwaltung von Downloadprozessen.
+Schnittstelle `IDownloadSteuerung`::
+Realisierung::
+
+== Komponente `LoginSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Authentifizierung, Login-Abläufe und Session-Management.
+Schnittstelle `ILoginSteuerung`::
+Realisierung::
+
+== Komponente `KISteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Anbindung und Steuerung der KI-Analyse über externe Schnittstellen.
+Schnittstelle `IKISteuerung`::
+Realisierung::
+
+== Komponente `StudentKursSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Bereitstellung der Kursverwaltung aus Sicht der Studierenden.
+Schnittstelle `IStudentKursSteuerung`::
+Realisierung::
+
+== Komponente `DozentKursSteuerung`
+Archetyp:: «service»
+Verantwortlichkeit::
+Verwaltung und Einsicht kursbezogener Abläufe aus Dozentenperspektive.
+Schnittstelle `IDozentKursSteuerung`::
+Realisierung::
+
+== Komponente `KursVerwaltung`
+Archetyp:: «crud»
+Verantwortlichkeit::
+CRUD-Operationen für Kursdaten.
+Schnittstelle `IKursVerwaltung`::
+Realisierung::
+
+== Komponente `ProjektVerwaltung`
+Archetyp:: «crud»
+Verantwortlichkeit::
+CRUD-Operationen für Projektdaten.
+Schnittstelle `IProjektVerwaltung`::
+Realisierung::
+
+== Komponente `BenutzerVerwaltung`
+Archetyp:: «crud»
+Verantwortlichkeit::
+CRUD-Operationen für Benutzer und deren Stammdaten.
+Schnittstelle `IBenutzerVerwaltung`::
+Realisierung::
+
+== Komponente `KriterienKatalogVerwaltung`
+Archetyp:: «crud»
+Verantwortlichkeit::
+CRUD-Operationen für Kriterienkatalogeinträge.
+Schnittstelle `IKriterienKatalogVerwaltung`::
+Realisierung::
+
+== Komponente `AnalyseVerwaltung`
+Archetyp:: «crud»
+Verantwortlichkeit::
+CRUD-Verwaltung von Analyseobjekten und Analyseergebnissen.
+Schnittstelle `IAnalyseVerwaltung`::
+Realisierung::
+
+== Komponente `FirestoreClient`
+Archetyp:: «client»
+Verantwortlichkeit::
+Kommunikation mit Google Firestore.
+Schnittstelle `IFirestoreClient`::
+Realisierung::
+
+== Komponente `RestClient`
+Archetyp:: «client»
+Verantwortlichkeit::
+Kommunikation mit externen REST-Schnittstellen.
+Schnittstelle `IRestClient`::
+Realisierung::
+
+== Komponente `AuthProvider`
+Archetyp:: «client»
+Verantwortlichkeit::
+Bereitstellung von Authentifizierungsmechanismen.
+Schnittstelle `IAuthProvider`::
+Realisierung::
