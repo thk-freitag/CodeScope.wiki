@@ -40,6 +40,7 @@ CodeScope interagiert mit folgenden externen Systemen:
 Das folgende UML-Kontextdiagramm zeigt CodeScope als zentrale Systemkomponente im Zusammenspiel mit allen relevanten externen Systemen.
 
 [plantuml, context, png]
+[[fig:kontextdiagramm]]
 ----
 @startuml
 skinparam rectangleStyle rounded

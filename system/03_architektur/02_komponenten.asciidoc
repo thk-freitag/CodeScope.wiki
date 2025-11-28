@@ -1,5 +1,165 @@
 [[sec:komponenten]]
 = [[sec:komponenten]] Komponenten
 
-NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das im link:01_kontext#fig:kontext[Kontextdiagramm] noch durch eine einzelne Komponente repräsentiert wurde. 
+NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das im link:01_kontext#fig:kontextdiagramm[Kontextdiagramm] noch durch eine einzelne Komponente repräsentiert wurde.
+////
+Komponente:
+Presentation Layer:
+Desktop Gui
+Android Gui
+Shared Gui
 
+Logic Layer:
+AnalyseSteuerung
+ProjektSteuerung
+AdminSteuerung
+KriterienkatalogSteuerung
+DownloadSteuerung
+LoginSteuerung
+KISteuerung(Optional)
+StudentKursSteuerung(Optional)
+DozentKursSteuerung(Optional)
+
+Data Access Layer:
+KursVerwaltung
+ProjektVerwaltung
+BenutzerVerwaltung
+KriterienKatalogVerwaltung
+AnalyseVerwaltung
+FirestoreClient
+RestClient
+AuthProvider
+////
+
+[plantuml]
+[[fig:komponentendiagramm]]
+-----
+left to right direction
+package presentation {
+    component DesktopAppUI <<UI>>
+
+    component AndroidAppUI <<UI>>
+
+    component SharedUI <<UI>>
+    interface ISharedUI
+    SharedUI -right- ISharedUI
+}
+
+package logic {
+    component AnalyseSteuerung<<service>>
+    interface IAnalyseSteuerung
+    AnalyseSteuerung -right- IAnalyseSteuerung
+
+    component ProjektSteuerung<<service>>
+    interface IProjektSteuerung
+    ProjektSteuerung -right- IProjektSteuerung
+
+    component AdminSteuerung<<service>>
+    interface IAdminSteuerung
+    AdminSteuerung -right- IAdminSteuerung
+
+    component KriterienkatalogSteuerung<<service>>
+    interface IKriterienkatalogSteuerung
+    KriterienkatalogSteuerung -right- IKriterienkatalogSteuerung
+
+    component DownloadSteuerung<<service>>
+    interface IDownloadSteuerung
+    DownloadSteuerung -right- IDownloadSteuerung
+
+    component LoginSteuerung<<service>>
+    interface ILoginSteuerung
+    LoginSteuerung -right- ILoginSteuerung
+
+    component KISteuerung<<service>>
+    interface IKISteuerung
+    KISteuerung -right- IKISteuerung
+
+    component StudentKursSteuerung<<service>>
+    interface IStudentKursSteuerung
+    StudentKursSteuerung -right- IStudentKursSteuerung
+
+    component DozentKursSteuerung<<service>>
+    interface IDozentKursSteuerung
+    DozentKursSteuerung -right- IDozentKursSteuerung
+}
+
+package dataaccess {
+    component KursVerwaltung<<crud>>
+    interface IKursVerwaltung
+    KursVerwaltung -right- IKursVerwaltung
+
+    component ProjektVerwaltung<<crud>>
+    interface IProjektVerwaltung
+    ProjektVerwaltung -right- IProjektVerwaltung
+
+    component BenutzerVerwaltung<<crud>>
+    interface IBenutzerVerwaltung
+    BenutzerVerwaltung -right- IBenutzerVerwaltung
+
+    component KriterienKatalogVerwaltung<<crud>>
+    interface IKriterienKatalogVerwaltung
+    KriterienKatalogVerwaltung -right- IKriterienKatalogVerwaltung
+
+    component AnalyseVerwaltung<<crud>>
+    interface IAnalyseVerwaltung
+    AnalyseVerwaltung -right- IAnalyseVerwaltung
+
+    component FirestoreClient<<client>>
+    interface IFirestoreClient
+    FirestoreClient -right- IFirestoreClient
+
+    component RestClient<<client>>
+    interface IRestClient
+    RestClient -right- IRestClient
+
+    component AuthProvider<<client>>
+    interface IAuthProvider
+    AuthProvider -right- IAuthProvider
+
+}
+
+DesktopAppUI .left.> ISharedUI :uses
+AndroidAppUI .left.> ISharedUI :uses
+
+AnalyseSteuerung .> IAnalyseVerwaltung :uses
+ProjektSteuerung .> IProjektSteuerung :uses
+AdminSteuerung .> IBenutzerVerwaltung :uses
+KriterienkatalogSteuerung .> IKriterienKatalogVerwaltung :uses
+DownloadSteuerung .> IProjektVerwaltung :uses
+DownloadSteuerung .> IKriterienKatalogVerwaltung :uses
+LoginSteuerung .> IAuthProvider :uses
+KISteuerung .> IRestClient :uses
+StudentKursSteuerung .> IKursVerwaltung
+DozentKursSteuerung .> IKursVerwaltung
+
+
+
+KursVerwaltung .> IFirestoreClient
+ProjektVerwaltung .> IFirestoreClient
+BenutzerVerwaltung .> IFirestoreClient
+KriterienKatalogVerwaltung .> IFirestoreClient
+AnalyseVerwaltung .> IFirestoreClient
+AnalyseVerwaltung .> IRestClient
+SharedUI .r.> logic
+
+DesktopAppUI -[hidden]-> SharedUI
+SharedUI -[hidden]-> AndroidAppUI
+
+AnalyseSteuerung -[hidden]d-> ProjektSteuerung
+ProjektSteuerung -[hidden]d-> AdminSteuerung
+AdminSteuerung -[hidden]d-> KriterienkatalogSteuerung
+
+DownloadSteuerung -[hidden]d-> LoginSteuerung
+LoginSteuerung -[hidden]d-> KISteuerung
+KISteuerung -[hidden]d-> StudentKursSteuerung
+StudentKursSteuerung -[hidden]d-> DozentKursSteuerung
+
+IKISteuerung -[hidden]-> AdminSteuerung
+
+KursVerwaltung -[hidden]-> ProjektVerwaltung
+ProjektVerwaltung -[hidden]-> BenutzerVerwaltung
+BenutzerVerwaltung -[hidden]-> KriterienKatalogVerwaltung
+KriterienKatalogVerwaltung -[hidden]-> AnalyseVerwaltung
+FirestoreClient -[hidden]-> RestClient
+RestClient -[hidden]-> AuthProvider
+-----
