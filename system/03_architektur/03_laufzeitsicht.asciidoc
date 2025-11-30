@@ -7,7 +7,7 @@ NOTE: Schildern Sie in diesem Abschnitt typische Abläufe zur Laufzeit Ihres Sys
 In diesem Abschnitt werden typische Abläufe zur Laufzeit des CodeScope-Systems dargestellt. Die Sequenzdiagramme zeigen die Interaktionen zwischen den Komponenten aus dem Komponentendiagramm (Kapitel 3.2) und dem Kontextdiagramm (Kapitel 3.1). Die Lifelines der Diagramme entsprechen den definierten Komponenten und externen Systemen.
 
 [[sec:LS_benutzer-login]]
-== Ablauf: Benutzer-Login (LF60/LF61)
+== [[sec:LS_benutzer-login]] Ablauf: Benutzer-Login (LF60/LF61)
 
 Dieser Ablauf zeigt, wie sich ein Benutzer mit seinem Google-Konto im System anmeldet.
 
@@ -101,7 +101,7 @@ deactivate UI
 ---
 
 [[sec:LS_projekt-hochladen]]
-== 3.3.2 Ablauf: Projekt hochladen (LF10)
+== [[sec:LS_projekt-hochladen]] Ablauf: Projekt hochladen (LF10)
 
 Dieser Ablauf zeigt, wie ein Benutzer ein Quellcode-Projekt hochlädt.
 
