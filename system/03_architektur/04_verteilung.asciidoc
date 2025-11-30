@@ -10,12 +10,12 @@ Die CodeScope-Anwendung besteht aus mehreren Deployment-Artefakten, die auf unte
 @startuml
 artifact "CodeScope_Android.apk" <<Android Package>> {
   component "AndroidAppUI"
-  component "SharedModule"
+  component "SharedModule" as SM_Android
 }
 
 artifact "CodeScope_Desktop.jar" <<Executable JAR>> {
   component "DesktopAppUI"
-  component "SharedModule"
+  component "SharedModule" as SM_Desktop
 }
 
 artifact "CloudFunctions.zip" <<Cloud Functions>> {
@@ -300,14 +300,14 @@ service cloud.firestore {
 
 ==== Storage-Deployment
 
-- *Initialisierung:*
+* *Initialisierung:*
 
-- Storage Bucket automatisch bei Firebase-Projekt-Erstellung
-- Sicherheitsregeln deployen: `firebase deploy --only storage`
+** Storage Bucket automatisch bei Firebase-Projekt-Erstellung
+** Sicherheitsregeln deployen: `firebase deploy --only storage`
 
 
 
-- *Sicherheitsregeln-Datei:* `storage.rules`
+* *Sicherheitsregeln-Datei:* `storage.rules`
 
 [source,plaintext]
 ----
