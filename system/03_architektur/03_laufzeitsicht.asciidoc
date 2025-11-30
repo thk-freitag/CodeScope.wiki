@@ -6,7 +6,7 @@ NOTE: Schildern Sie in diesem Abschnitt typische Abläufe zur Laufzeit Ihres Sys
 
 In diesem Abschnitt werden typische Abläufe zur Laufzeit des CodeScope-Systems dargestellt. Die Sequenzdiagramme zeigen die Interaktionen zwischen den Komponenten aus dem Komponentendiagramm (Kapitel 3.2) und dem Kontextdiagramm (Kapitel 3.1). Die Lifelines der Diagramme entsprechen den definierten Komponenten und externen Systemen.
 
-== 3.3.1. Ablauf: Benutzer-Login (LF60/LF61)
+== 3.3.1 Ablauf: Benutzer-Login (LF60/LF61)
 
 Dieser Ablauf zeigt, wie sich ein Benutzer mit seinem Google-Konto im System anmeldet.
 
@@ -99,7 +99,7 @@ deactivate UI
 
 ---
 
-== 3.3.2. Ablauf: Projekt hochladen (LF10)
+== 3.3.2 Ablauf: Projekt hochladen (LF10)
 
 Dieser Ablauf zeigt, wie ein Benutzer ein Quellcode-Projekt hochlädt.
 
@@ -173,7 +173,7 @@ deactivate UI
 
 ---
 
-== 3.3.3. Ablauf: Quellcodeanalyse starten (LF30/LF110)
+== 3.3.3 Ablauf: Quellcodeanalyse starten (LF30/LF110)
 
 Dieser Ablauf zeigt den gesamten Analyseprozess von der Initiierung bis zum Ergebnis.
 
@@ -290,7 +290,7 @@ deactivate UI
 
 ---
 
-== 3.3.4. Ablauf: Kurs anlegen (LF70)
+== 3.3.4 Ablauf: Kurs anlegen (LF70)
 
 Dieser Ablauf zeigt, wie ein Dozent einen neuen Kurs erstellt.
 
@@ -347,7 +347,7 @@ deactivate UI
 
 ---
 
-== 3.3.5. Ablauf: Kurs beitreten (LF71)
+== 3.3.5 Ablauf: Kurs beitreten (LF71)
 
 Dieser Ablauf zeigt, wie ein Student einem Kurs beitritt.
 
@@ -432,7 +432,7 @@ deactivate UI
 
 ---
 
-== 3.3.6. Ablauf: Batch-Analyse (LF80)
+== 3.3.6 Ablauf: Batch-Analyse (LF80)
 
 Dieser Ablauf zeigt, wie ein Dozent mehrere Projekte gleichzeitig analysiert.
 
@@ -507,7 +507,7 @@ deactivate UI
 
 ---
 
-== 3.3.7. Ablauf: Bewertung an Studierende senden (LF31/LF90)
+== 3.3.7 Ablauf: Bewertung an Studierende senden (LF31/LF90)
 
 Dieser Ablauf zeigt, wie ein Dozent eine finale Bewertung freigibt.
 
@@ -580,7 +580,7 @@ end note
 
 ---
 
-== 3.3.8. Ablauf: Kriterienkatalog erstellen (LF23)
+== 3.3.8 Ablauf: Kriterienkatalog erstellen (LF23)
 
 Dieser Ablauf zeigt die Erstellung eines neuen Kriterienkatalogs.
 
@@ -660,7 +660,7 @@ deactivate UI
 
 ---
 
-== 3.3.9. Zusammenfassung der Laufzeitsicht
+== 3.3.9 Zusammenfassung der Laufzeitsicht
 
 Die dargestellten Sequenzdiagramme zeigen die wichtigsten Interaktionsabläufe im CodeScope-System:
 
