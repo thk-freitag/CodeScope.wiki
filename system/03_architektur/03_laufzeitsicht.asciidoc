@@ -175,7 +175,8 @@ deactivate UI
 
 ---
 
-== 3.3.3 Ablauf: Quellcodeanalyse starten (LF30/LF110)
+[[sec:LS_quellcodeanalyse-starten]]
+== [[sec:LS_quellcodeanalyse-starten]] Ablauf: Quellcodeanalyse starten (LF30/LF110)
 
 Dieser Ablauf zeigt den gesamten Analyseprozess von der Initiierung bis zum Ergebnis.
 
@@ -292,7 +293,8 @@ deactivate UI
 
 ---
 
-== 3.3.4 Ablauf: Kurs anlegen (LF70)
+[[sec:LS_kurs-anlegen]]
+== [[sec:LS_kurs-anlegen]] Ablauf: Kurs anlegen (LF70)
 
 Dieser Ablauf zeigt, wie ein Dozent einen neuen Kurs erstellt.
 
@@ -349,7 +351,8 @@ deactivate UI
 
 ---
 
-== 3.3.5 Ablauf: Kurs beitreten (LF71)
+[[sec:LS_kurs-beitreten]]
+== [[sec:LS_kurs-beitreten]] Ablauf: Kurs beitreten (LF71)
 
 Dieser Ablauf zeigt, wie ein Student einem Kurs beitritt.
 
@@ -434,7 +437,8 @@ deactivate UI
 
 ---
 
-== 3.3.6 Ablauf: Batch-Analyse (LF80)
+[[sec:LS_batch-analyse]]
+== [[sec:LS_batch-analyse]] Ablauf: Batch-Analyse (LF80)
 
 Dieser Ablauf zeigt, wie ein Dozent mehrere Projekte gleichzeitig analysiert.
 
@@ -509,7 +513,8 @@ deactivate UI
 
 ---
 
-== 3.3.7 Ablauf: Bewertung an Studierende senden (LF31/LF90)
+[[sec:LS_bewertung-student-senden]]
+== [[sec:LS_bewertung-student-senden]] Ablauf: Bewertung an Studierende senden (LF31/LF90)
 
 Dieser Ablauf zeigt, wie ein Dozent eine finale Bewertung freigibt.
 
@@ -582,7 +587,8 @@ end note
 
 ---
 
-== 3.3.8 Ablauf: Kriterienkatalog erstellen (LF23)
+[[sec:LS_kriterienkatalog-erstellen]]
+== [[sec:LS_kriterienkatalog-erstellen]] Ablauf: Kriterienkatalog erstellen (LF23)
 
 Dieser Ablauf zeigt die Erstellung eines neuen Kriterienkatalogs.
 
@@ -662,7 +668,8 @@ deactivate UI
 
 ---
 
-== 3.3.9 Zusammenfassung der Laufzeitsicht
+[[sec:LS_zusammenhang-ls]]
+== [[sec:LS_zusammenhang-ls]] Zusammenfassung der Laufzeitsicht
 
 Die dargestellten Sequenzdiagramme zeigen die wichtigsten Interaktionsabläufe im CodeScope-System:
 
