@@ -389,20 +389,18 @@ service firebase.storage {
 . ☐ Firestore Security Rules deployed und getestet
 . ☐ Storage Security Rules deployed und getestet
 . ☐ Cloud Functions deployed (`firebase deploy --only functions`)
-. ☐ Android APK signiert und zu Play Store hochgeladen
+. ☐ Android APK signiert (und zu Play Store hochgeladen -> optional)
 . ☐ Desktop JAR/EXE gebaut und auf Download-Server hochgeladen
 . ☐ Dokumentation aktualisiert (Installation, Benutzung)
 . ☐ Monitoring und Alerting konfiguriert (Firebase Performance Monitoring)
 . ☐ Backup-Strategie für Firestore aktiviert
-. ☐ SSL/TLS-Zertifikate gültig (automatisch via Firebase Hosting falls Custom Domain)
-. ☐ Rollback-Plan dokumentiert
 
 === Skalierung und Performance
 
 - *Cloud Functions:* Automatische Skalierung durch Firebase (0 bis 1000+ gleichzeitige Instanzen)
 - *Firestore:* Automatische Skalierung (bis 1 Million gleichzeitige Verbindungen)
 - *Storage:* Unbegrenzte Skalierung (Pay-as-you-go)
-- *Kostenoptimierung:* Firebase Spark Plan (Free Tier) für Entwicklung, Blaze Plan (Pay-as-you-go) für Produktion
+- *Kostenoptimierung:* Firebase Spark Plan (Free Tier) für Entwicklung
 
 
 === Monitoring und Wartung
