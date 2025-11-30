@@ -41,122 +41,119 @@ package presentation {
 
     component SharedUI <<UI>>
     interface ISharedUI
-    SharedUI -right- ISharedUI
+    SharedUI - ISharedUI
 }
 
 package logic {
     component AnalyseSteuerung<<service>>
     interface IAnalyseSteuerung
-    AnalyseSteuerung -right- IAnalyseSteuerung
+    AnalyseSteuerung - IAnalyseSteuerung
 
     component ProjektSteuerung<<service>>
     interface IProjektSteuerung
-    ProjektSteuerung -right- IProjektSteuerung
+    ProjektSteuerung - IProjektSteuerung
 
     component AdminSteuerung<<service>>
     interface IAdminSteuerung
-    AdminSteuerung -right- IAdminSteuerung
+    AdminSteuerung - IAdminSteuerung
 
     component KriterienkatalogSteuerung<<service>>
     interface IKriterienkatalogSteuerung
-    KriterienkatalogSteuerung -right- IKriterienkatalogSteuerung
+    KriterienkatalogSteuerung - IKriterienkatalogSteuerung
 
     component LoginSteuerung<<service>>
     interface ILoginSteuerung
-    LoginSteuerung -right- ILoginSteuerung
+    LoginSteuerung - ILoginSteuerung
 
     component KISteuerung<<service>>
     interface IKISteuerung
-    KISteuerung -right- IKISteuerung
+    KISteuerung - IKISteuerung
 
     component StudentKursSteuerung<<service>>
     interface IStudentKursSteuerung
-    StudentKursSteuerung -right- IStudentKursSteuerung
+    StudentKursSteuerung - IStudentKursSteuerung
 
     component DozentKursSteuerung<<service>>
     interface IDozentKursSteuerung
-    DozentKursSteuerung -right- IDozentKursSteuerung
+    DozentKursSteuerung - IDozentKursSteuerung
 }
 
 package dataaccess {
     component KursVerwaltung<<crud>>
     interface IKursVerwaltung
-    KursVerwaltung -right- IKursVerwaltung
+    KursVerwaltung - IKursVerwaltung
 
     component ProjektVerwaltung<<crud>>
     interface IProjektVerwaltung
-    ProjektVerwaltung -right- IProjektVerwaltung
+    ProjektVerwaltung - IProjektVerwaltung
 
     component BenutzerVerwaltung<<crud>>
     interface IBenutzerVerwaltung
-    BenutzerVerwaltung -right- IBenutzerVerwaltung
+    BenutzerVerwaltung -l- IBenutzerVerwaltung
 
     component KriterienKatalogVerwaltung<<crud>>
     interface IKriterienKatalogVerwaltung
-    KriterienKatalogVerwaltung -right- IKriterienKatalogVerwaltung
+    KriterienKatalogVerwaltung -- IKriterienKatalogVerwaltung
 
     component AnalyseVerwaltung<<crud>>
     interface IAnalyseVerwaltung
-    AnalyseVerwaltung -right- IAnalyseVerwaltung
+    AnalyseVerwaltung -l- IAnalyseVerwaltung
 
     component FirestoreClient<<client>>
     interface IFirestoreClient
-    FirestoreClient -right- IFirestoreClient
+    FirestoreClient - IFirestoreClient
 
     component RestClient<<client>>
     interface IRestClient
-    RestClient -right- IRestClient
+    RestClient - IRestClient
 
     component AuthProvider<<client>>
     interface IAuthProvider
-    AuthProvider -right- IAuthProvider
+    AuthProvider - IAuthProvider
 
 }
 
-DesktopAppUI .left.> ISharedUI :uses
-AndroidAppUI .left.> ISharedUI :uses
+DesktopAppUI .> ISharedUI :uses
+AndroidAppUI .> ISharedUI :uses
 
 AnalyseSteuerung .> IAnalyseVerwaltung :uses
 ProjektSteuerung .> IProjektVerwaltung :uses
 AdminSteuerung .> IBenutzerVerwaltung :uses
 KriterienkatalogSteuerung .> IKriterienKatalogVerwaltung :uses
 LoginSteuerung .> IAuthProvider :uses
-'LoginSteuerung .> IBenutzerVerwaltung :uses muss hinzugefut werden aber immoment crashed das diagramm
+LoginSteuerung .> IBenutzerVerwaltung :uses
 KISteuerung .> IRestClient :uses
-StudentKursSteuerung .> IKursVerwaltung
-DozentKursSteuerung .> IKursVerwaltung
+StudentKursSteuerung .> IKursVerwaltung :uses
+DozentKursSteuerung .> IKursVerwaltung :uses
 
 
 
-KursVerwaltung .> IFirestoreClient
-ProjektVerwaltung .> IFirestoreClient
-BenutzerVerwaltung .> IFirestoreClient
-KriterienKatalogVerwaltung .> IFirestoreClient
-AnalyseVerwaltung .> IFirestoreClient
-AnalyseVerwaltung .> IRestClient
-SharedUI .r.> logic
+KursVerwaltung .> IFirestoreClient :uses
+ProjektVerwaltung .> IFirestoreClient :uses
+BenutzerVerwaltung .> IFirestoreClient :uses
+KriterienKatalogVerwaltung .> IFirestoreClient :uses
+AnalyseVerwaltung .> IFirestoreClient :uses
+AnalyseVerwaltung .> IRestClient :uses
+SharedUI .> logic :uses
 
 DesktopAppUI -[hidden]-> SharedUI
 SharedUI -[hidden]-> AndroidAppUI
 
-AnalyseSteuerung -[hidden]d-> ProjektSteuerung
-ProjektSteuerung -[hidden]d-> AdminSteuerung
-AdminSteuerung -[hidden]d-> KriterienkatalogSteuerung
+AnalyseSteuerung -[hidden]-> ProjektSteuerung
+ProjektSteuerung -[hidden]-> AdminSteuerung
+AdminSteuerung -[hidden]-> KriterienkatalogSteuerung
 
-LoginSteuerung -[hidden]d-> KISteuerung
-KISteuerung -[hidden]d-> StudentKursSteuerung
-StudentKursSteuerung -[hidden]d-> DozentKursSteuerung
+LoginSteuerung -[hidden]-> KISteuerung
+KISteuerung -[hidden]-> StudentKursSteuerung
+StudentKursSteuerung -[hidden]-> DozentKursSteuerung
 
-IKISteuerung -[hidden]-> AdminSteuerung
 
 KursVerwaltung -[hidden]-> ProjektVerwaltung
 ProjektVerwaltung -[hidden]-> BenutzerVerwaltung
 BenutzerVerwaltung -[hidden]-> KriterienKatalogVerwaltung
-KriterienKatalogVerwaltung -[hidden]-> AnalyseVerwaltung
+AnalyseVerwaltung -[hidden]-> FirestoreClient
 FirestoreClient -[hidden]-> RestClient
 RestClient -[hidden]-> AuthProvider
-
-IAdminSteuerung -[hidden]-> StudentKursSteuerung
 -----
 
 [[sec:serviceKomponenten]]
@@ -249,7 +246,7 @@ Schnittstelle `ILoginSteuerung`::
 Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IAuthProvider` und `IBenutzerVerwaltung`
 
-== Komponente `KISteuerung`
+== Komponente `KISteuerung`(optional)
 Archetyp:: «service»
 Verantwortlichkeit::
 Ändert das konfigurierte KI Modell (Gemini Version X, GPT).
@@ -308,7 +305,7 @@ Benutzt:: `IFirestoreClient`
 == Komponente `AnalyseVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit::
-Datenzugriff auf Analyseergebnisse. Speichert das generierte Feedback und Scores.
+Datenzugriff und erstellung von Analyseergebnisse. Speichert das generierte Feedback und Scores. Dient als abstractions layer zwischen AnalyseStereurug und RestClient
 Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
 Benutzt:: `IFirestoreClient`
 
@@ -332,4 +329,4 @@ Verantwortlichkeit::
 Wrapper für Authentifizierungsdienste. Verwaltet den OAuth2-Flow mit Google.
 Schnittstelle `IAuthProvider`::
 Realisierung:: s. <<sec:clientKomponenten, «cliet»-Komponenten>>
-Nutzt `dev.gitlive:firebase-auth` zur Anbindung der nativen Google Sign-In SDKs. +
+Nutzt `dev.gitlive:firebase-auth` zur Anbindung der nativen Google Sign-In SDKs.
