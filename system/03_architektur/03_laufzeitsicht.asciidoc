@@ -4,23 +4,33 @@
 NOTE: Schildern Sie in diesem Abschnitt typische Abläufe zur Laufzeit Ihres Systems. Verwenden Sie hierzu beispielsweise UML-Sequenzdiagramme oder UML-Aktivitätsdiagramme. Achten Sie darauf, dass der Zusammenhang zum link:02_komponenten#fig:komponenten[Komponentendiagramm] klar ist. Bei Sequenzdiagrammen sollten z.B. die Lifelines nach den Komponenten aus dem link:01_kontext#fig:kontext[Kontextdiagramm] und dem link:02_komponenten#fig:komponenten[Komponentendiagramm] benannt sein. 
 
 
-In diesem Abschnitt werden typische Abläufe zur Laufzeit des CodeScope-Systems dargestellt. Die Sequenzdiagramme zeigen die Interaktionen zwischen den Komponenten aus dem Komponentendiagramm (Kapitel 3.2) und dem Kontextdiagramm (Kapitel 3.1). Die Lifelines der Diagramme entsprechen den definierten Komponenten und externen Systemen.
+In diesem Abschnitt werden typische Abläufe zur Laufzeit des CodeScope-Systems dargestellt. Die Sequenzdiagramme zeigen die Interaktionen zwischen den Komponenten aus dem Komponentendiagramm (<<sec:komponenten, Kapitel 3.2>>) und dem Kontextdiagramm (<<sec:kontext, Kapitel 3.1>>). Die Lifelines der Diagramme entsprechen den definierten Komponenten und externen Systemen.
 
-== 3.3.1. Ablauf: Benutzer-Login (LF60/LF61)
+[[sec:LS_benutzer-login]]
+== [[sec:LS_benutzer-login]] Ablauf: Benutzer-Login (LF60/LF61)
 
 Dieser Ablauf zeigt, wie sich ein Benutzer mit seinem Google-Konto im System anmeldet.
 
 [plantuml, login-sequence, svg]
 ----
 @startuml
+skinparam sequenceMessageAlign center
+skinparam boxPadding 10
+
 actor Benutzer
-participant "AndroidAppUI/\nDesktopAppUI" as UI
-participant "LoginSteuerung" as LoginCtrl
-participant "AuthProvider" as Auth
-participant "BenutzerVerwaltung" as BenutzerMgmt
-participant "FirestoreClient" as Firestore
-database "Firebase\nAuthentication" as FirebaseAuth
-database "Firebase\nFirestore" as FirestoreDB
+
+box "CodeScope Client (Intern)" #LightBlue
+    participant "SharedUI" as UI
+    participant "LoginSteuerung" as LoginCtrl
+    participant "AuthProvider" as Auth
+    participant "BenutzerVerwaltung" as BenutzerMgmt
+    participant "FirestoreClient" as Firestore
+end box
+
+box "Google Cloud / Firebase (Extern)" #LightGray
+    database "Firebase Authentication" as FirebaseAuth
+    database "Firebase Firestore" as FirestoreDB
+end box
 
 Benutzer -> UI: Klick "Mit Google anmelden"
 activate UI
@@ -31,16 +41,15 @@ activate LoginCtrl
 LoginCtrl -> Auth: signInWithGoogle()
 activate Auth
 
-Auth -> FirebaseAuth: OAuth2 Flow\n(Google Sign-In)
+Auth -> FirebaseAuth: OAuth2 Flow (Google Sign-In)
 activate FirebaseAuth
-
-FirebaseAuth -> FirebaseAuth: Benutzer authentifizieren
-
-FirebaseAuth --> Auth: AuthResult\n(userId, email, idToken, role)
+FirebaseAuth --> Auth: AuthResult (userId, token)
 deactivate FirebaseAuth
 
-Auth --> LoginCtrl: AuthUser(userId, role)
+Auth --> LoginCtrl: AuthUser(userId)
 deactivate Auth
+
+note right of LoginCtrl: Nach technischem Login:\nLaden der fachlichen Rolle
 
 LoginCtrl -> BenutzerMgmt: getUserProfile(userId)
 activate BenutzerMgmt
@@ -53,515 +62,537 @@ activate FirestoreDB
 
 alt Benutzerprofil existiert
     FirestoreDB --> Firestore: Benutzer-Dokument
-    deactivate FirestoreDB
-    Firestore --> BenutzerMgmt: Benutzer(id, name, email, rolle)
-    
-else Erstmaliger Login
+    Firestore --> BenutzerMgmt: Benutzer(id, rolle)
+else Erstmaliger Login (Registrierung)
     FirestoreDB --> Firestore: null
     Firestore --> BenutzerMgmt: null
     BenutzerMgmt -> Firestore: createDocument("users", neuBenutzer)
     Firestore -> FirestoreDB: Speichere neues Profil
-    FirestoreDB --> Firestore: userId
+    FirestoreDB --> Firestore: success
     Firestore --> BenutzerMgmt: Benutzer(id, rolle=STUDENT)
 end
 
+deactivate FirestoreDB
 deactivate Firestore
+deactivate BenutzerMgmt
 
 BenutzerMgmt --> LoginCtrl: Benutzerprofil
-deactivate BenutzerMgmt
+deactivate LoginCtrl
 
 LoginCtrl --> UI: LoginErfolgreich(benutzer)
 deactivate LoginCtrl
 
-UI -> UI: Lade rollenspezifisches\nDashboard
+note right of UI: UI-Routing basierend auf Rolle
 
-alt Rolle = STUDENT
-    UI -> Benutzer: Zeige Studenten-Dashboard
-else Rolle = DOZENT
-    UI -> Benutzer: Zeige Dozenten-Dashboard
-else Rolle = ADMIN
+alt Rolle == ADMIN
     UI -> Benutzer: Zeige Admin-Dashboard
+else Rolle == DOZENT
+    UI -> Benutzer: Zeige Dozenten-Dashboard
+else Rolle == STUDENT
+    UI -> Benutzer: Zeige Studenten-Dashboard (Standard)
 end
 
 deactivate UI
-
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Anmeldevorgang wird durch den Benutzer in der `SharedUI` initiiert. Zunächst führt der AuthProvider die rein technische Authentifizierung über Firebase Authentication (Google OAuth2) durch. Sobald die Identität bestätigt ist, fragt die `BenutzerVerwaltung` das fachliche Benutzerprofil (inklusive der Rolle) aus der Firestore-Datenbank ab. Handelt es sich um einen neuen Benutzer ohne Profil, wird automatisch ein neuer Datensatz mit der Rolle STUDENT angelegt.
 
-. Der Benutzer initiiert den Login über die UI
-. LoginSteuerung delegiert an AuthProvider
-. AuthProvider führt OAuth2-Flow mit Firebase Authentication durch
-. Nach erfolgreicher Authentifizierung wird das Benutzerprofil aus Firestore geladen
-. BenutzerVerwaltung ruft die Benutzerdaten ab und gibt sie zurück
-. UI zeigt das rollenspezifische Dashboard (Student/Dozent/Admin)
+Abschließend wertet die UI das zurückgegebene Benutzerobjekt aus. Anhand der darin enthaltenen Rolle entscheidet die Anwendung, ob das Dashboard für Studenten, die erweiterte Ansicht für Dozenten oder die Administrationsoberfläche geladen wird.
 
 ---
 
-== 3.3.2. Ablauf: Projekt hochladen (LF10)
+[[sec:LS_projekt-hochladen]]
+== [[sec:LS_projekt-hochladen]] Ablauf: Projekt hochladen (LF10)
 
 Dieser Ablauf zeigt, wie ein Benutzer ein Quellcode-Projekt hochlädt.
 
 [plantuml, upload-project-sequence, svg]
 ----
 @startuml
-actor Benutzer
-participant "AndroidAppUI/\nDesktopAppUI" as UI
-participant "ProjektSteuerung" as ProjektCtrl
-participant "ProjektVerwaltung" as ProjektMgmt
-participant "FirestoreClient" as Firestore
-participant "RestClient" as Rest
-database "Firebase\nStorage" as Storage
-database "Firebase\nFirestore" as FirestoreDB
+skinparam sequenceMessageAlign center
+skinparam boxPadding 10
 
-Benutzer -> UI: Wähle ZIP-Datei/Ordner
+actor Student
+
+box "CodeScope Client (Intern)" #LightBlue
+    participant "SharedUI" as UI
+    participant "ProjektSteuerung" as ProjektCtrl
+    participant "ProjektVerwaltung" as ProjektMgmt
+    participant "FirestoreClient" as Firestore
+end box
+
+box "Google Cloud / Firebase (Extern)" #LightGray
+    database "Firebase Storage" as Storage
+    database "Firebase Firestore" as FirestoreDB
+end box
+
+Student -> UI: Wählt Ordner oder ZIP-Datei
 activate UI
 
-UI -> UI: Validiere Dateiformat
-
-UI -> ProjektCtrl: uploadProjekt(datei, metadata)
+UI -> ProjektCtrl: uploadProjekt(dateien, kursId)
 activate ProjektCtrl
 
-ProjektCtrl -> ProjektCtrl: Extrahiere Metadaten\n(Name, Größe, Struktur)
+note right of ProjektCtrl: Validierung (z.B. Größe < 50MB)\n& Erstellung ZIP-Archiv
 
-ProjektCtrl -> Rest: uploadToStorage(datei, pfad)
-activate Rest
+alt Validierung erfolgreich
+    ProjektCtrl -> ProjektMgmt: saveProjekt(metadata, zipStream)
+    activate ProjektMgmt
 
-Rest -> Storage: PUT /uploads/{userId}/{projektId}/source.zip
-activate Storage
-Storage --> Rest: Upload-URL & Status
-deactivate Storage
+    group Upload Prozess
+        ProjektMgmt -> Firestore: generateId("projects")
+        activate Firestore
+        Firestore --> ProjektMgmt: neueProjektId
+        deactivate Firestore
 
-Rest --> ProjektCtrl: StorageRef(pfad, url)
-deactivate Rest
+        note right of ProjektMgmt: 1. Binärdaten hochladen
+        ProjektMgmt -> Storage: PUT /uploads/{uid}/{projektId}.zip
+        activate Storage
+        Storage --> ProjektMgmt: Upload Success (StorageRef)
+        deactivate Storage
 
-ProjektCtrl -> ProjektMgmt: createProjekt(projekt)
-activate ProjektMgmt
+        note right of ProjektMgmt: 2. Metadaten speichern
+        ProjektMgmt -> Firestore: createDocument("projects", metadata)
+        activate Firestore
+        Firestore -> FirestoreDB: Speichere Projekt-Metadaten
+        activate FirestoreDB
+        FirestoreDB --> Firestore: Success
+        deactivate FirestoreDB
+        Firestore --> ProjektMgmt: Success
+        deactivate Firestore
+    end
 
-ProjektMgmt -> Firestore: addDocument("projects", projekt)
-activate Firestore
+    ProjektMgmt --> ProjektCtrl: Projekt(id, status="UPLOADED")
+    deactivate ProjektMgmt
 
-Firestore -> FirestoreDB: Speichere Projekt-Dokument
-activate FirestoreDB
-FirestoreDB --> Firestore: projektId
-deactivate FirestoreDB
+    ProjektCtrl --> UI: UploadErfolgreich
+    deactivate ProjektCtrl
 
-Firestore --> ProjektMgmt: projektId
-deactivate Firestore
+    UI -> Student: Zeige Erfolgsmeldung & \naktualisiere Projektliste
 
-ProjektMgmt --> ProjektCtrl: Projekt(id, name, status="hochgeladen")
-deactivate ProjektMgmt
+else Validierung fehlgeschlagen
+    ProjektCtrl --> UI: Fehler (z.B. "Datei zu groß")
+    UI -> Student: Zeige Fehlermeldung
+end
 
-ProjektCtrl --> UI: UploadErfolgreich(projekt)
-deactivate ProjektCtrl
-
-UI -> Benutzer: Zeige Bestätigung\n"Projekt erfolgreich hochgeladen"
 deactivate UI
-
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Prozess beginnt, wenn der Student in der `SharedUI` einen lokalen Projektordner oder eine ZIP-Datei auswählt. Die `ProjektSteuerung` übernimmt die Validierung und Komprimierung der Daten.
 
-. Benutzer wählt ZIP-Datei oder Ordner aus
-. UI validiert das Dateiformat (ZIP, unterstützte Struktur)
-. ProjektSteuerung extrahiert Metadaten (Projektname, Dateigröße, Ordnerstruktur)
-. RestClient lädt die Datei in Firebase Storage hoch
-. ProjektVerwaltung speichert Metadaten in Firestore
-. UI zeigt Erfolgsbestätigung mit Projektstatus "hochgeladen"
+Anschließend übergibt die Steuerung die Daten an die `ProjektVerwaltung`. Aus Performance-Gründen und um Limits der Server-Laufzeitumgebung zu umgehen, wird der RestClient hier nicht verwendet. Stattdessen lädt die ProjektVerwaltung die Binärdaten mithilfe des Firebase SDKs direkt in den Firebase Storage. Erst nach erfolgreichem Upload werden die Referenzdaten (Pfad, Ersteller, Datum) in Firebase Firestore festgeschrieben. Dies stellt sicher, dass keine Datenbankeinträge für fehlgeschlagene Uploads entstehen.
 
 ---
 
-== 3.3.3. Ablauf: Quellcodeanalyse starten (LF30/LF110)
+[[sec:LS_quellcodeanalyse-starten]]
+== [[sec:LS_quellcodeanalyse-starten]] Ablauf: Quellcodeanalyse starten (LF30/LF110)
 
-Dieser Ablauf zeigt den gesamten Analyseprozess von der Initiierung bis zum Ergebnis.
+Dieser Ablauf beschreibt den Kernprozess der Anwendung. Da KI-Analysen zeitintensiv sein können (10-60 Sekunden), ist der Ablauf asynchron und entkoppelt konzipiert. Der Client wartet nicht blockierend auf eine HTTP-Antwort, sondern reagiert reaktiv auf Änderungen in der Datenbank.
 
 [plantuml, analysis-sequence, svg]
 ----
 @startuml
-actor Benutzer
-participant "AndroidAppUI/\nDesktopAppUI" as UI
-participant "AnalyseSteuerung" as AnalyseCtrl
-participant "AnalyseVerwaltung" as AnalyseMgmt
-participant "RestClient" as Rest
-participant "FirestoreClient" as Firestore
-participant "Cloud Functions" as CF
-participant "Google Gemini\nKI-API" as KI
-database "Firebase\nStorage" as Storage
-database "Firebase\nFirestore" as FirestoreDB
+skinparam sequenceMessageAlign center
+skinparam boxPadding 10
 
-Benutzer -> UI: Klick "Analyse starten"
+actor "Student / Dozent" as User
+
+box "CodeScope Client (Intern)" #LightBlue
+    participant "SharedUI" as UI
+    participant "AnalyseSteuerung" as AnalyseCtrl
+    participant "AnalyseVerwaltung" as AnalyseMgmt
+    participant "RestClient" as Rest
+end box
+
+box "Google Cloud / Firebase (Extern)" #LightGray
+    database "Firebase Firestore" as FirestoreDB
+    participant "Cloud Functions\n(Backend)" as CF
+    database "Firebase Storage" as Storage
+    participant "Google Gemini API" as KI
+end box
+
+User -> UI: Klick "Analyse starten"
 activate UI
 
-UI -> AnalyseCtrl: startAnalyse(projektId, katalogId, kiModell)
+UI -> AnalyseCtrl: startAnalyse(projektId, katalogId)
 activate AnalyseCtrl
 
-AnalyseCtrl -> AnalyseMgmt: createAnalyseJob(analyseRequest)
-activate AnalyseMgmt
+note right of AnalyseCtrl: Parallelisierung: Listener starten\n& Job an den Server senden
 
-AnalyseMgmt -> Firestore: addDocument("analysis", analyseJob)
-activate Firestore
-Firestore -> FirestoreDB: Speichere Analyse-Job\nStatus: "queued"
-activate FirestoreDB
-FirestoreDB --> Firestore: analyseId
-deactivate FirestoreDB
-Firestore --> AnalyseMgmt: analyseId
-deactivate Firestore
+par Listener registrieren (Observer Pattern)
+    AnalyseCtrl -> AnalyseMgmt: observeAnalyseErgebnis(analyseId)
+    activate AnalyseMgmt
+    AnalyseMgmt -> FirestoreDB: LISTEN /analysis/{id}
 
-AnalyseMgmt --> AnalyseCtrl: Analyse(id, status="queued")
-deactivate AnalyseMgmt
+    note right of AnalyseMgmt: Client wartet passiv auf\nDatenbank-Updates
 
-AnalyseCtrl -> Rest: POST /analyze\n{projektId, katalogId, kiModell}
-activate Rest
+else Trigger senden (Fire-and-Forget)
+    AnalyseCtrl -> Rest: POST /analyze {ids...}
+    activate Rest
+    Rest -> CF: Trigger Analyse
+    activate CF
 
-Rest -> CF: HTTPS Request
-activate CF
+    CF --> Rest: 202 Accepted (Job accepted)
+    deactivate CF
+    Rest --> AnalyseCtrl: Request gesendet
+    deactivate Rest
+end
 
-CF -> Storage: Lade Quellcode-ZIP
+note right of CF: Asynchrone Server-Verarbeitung
+
+CF -> Storage: Lade ZIP & Kriterienkatalog
 activate Storage
-Storage --> CF: ZIP-Daten
+Storage --> CF: Binärdaten & Text
 deactivate Storage
 
-CF -> Storage: Lade Kriterienkatalog.txt
-activate Storage
-Storage --> CF: Katalog-Inhalt
-deactivate Storage
+CF -> CF: Prompt Engineering\n(Kontext + Code + Regeln zusammenbauen)
 
-CF -> CF: Extrahiere & Validiere\nQuellcode
-
-CF -> KI: POST /generateContent\n{quellcode, kriterien, modell}
+CF -> KI: POST /generateContent
 activate KI
-
-KI -> KI: Analysiere Code\nanhand Kriterien
-
-KI --> CF: AnalyseErgebnis\n{score, feedback[]}
+KI --> CF: JSON (Score, Feedback, Feedback-Items)
 deactivate KI
 
-CF -> FirestoreDB: Update analysis/{analyseId}\nStatus: "finished"\nErgebnis: {...}
+CF -> FirestoreDB: WRITE /analysis/{id}\n(Status="FINISHED", Result=JSON)
 activate FirestoreDB
-FirestoreDB --> CF: Success
+FirestoreDB --[#blue]> AnalyseMgmt: <<Push Update via Socket>>
 deactivate FirestoreDB
 
-CF --> Rest: 200 OK\n{analyseId, status="finished"}
 deactivate CF
 
-Rest --> AnalyseCtrl: AnalyseResponse(analyseId)
-deactivate Rest
-
-AnalyseCtrl -> AnalyseCtrl: Starte Polling/\nListener für Ergebnis
-
-AnalyseCtrl -> AnalyseMgmt: getAnalyseErgebnis(analyseId)
-activate AnalyseMgmt
-
-AnalyseMgmt -> Firestore: getDocument("analysis", analyseId)
-activate Firestore
-Firestore -> FirestoreDB: Query
-activate FirestoreDB
-FirestoreDB --> Firestore: Analyse-Dokument\n(status="finished")
-deactivate FirestoreDB
-Firestore --> AnalyseMgmt: Analyse mit Ergebnis
-deactivate Firestore
-
-AnalyseMgmt --> AnalyseCtrl: Analyseergebnis\n{score, feedback, status}
+AnalyseMgmt --> AnalyseCtrl: onResult(AnalyseErgebnis)
 deactivate AnalyseMgmt
 
-AnalyseCtrl --> UI: AnalyseAbgeschlossen(ergebnis)
+AnalyseCtrl --> UI: Ergebnis anzeigen
 deactivate AnalyseCtrl
-
-UI -> Benutzer: Zeige Ergebnisse\n(Score, Feedback, Kommentare)
 deactivate UI
-
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Benutzer stößt die Analyse über die UI an. Die `AnalyseSteuerung` führt daraufhin zwei Aktionen parallel aus:
 
-. Benutzer startet Analyse mit ausgewähltem Projekt, Katalog und KI-Modell
-. AnalyseSteuerung erstellt einen Analyse-Job in Firestore (Status: "queued")
-. RestClient sendet HTTPS-Request an Cloud Function `/analyze`
-. Cloud Function lädt Quellcode und Kriterienkatalog aus Storage
-. Cloud Function validiert und extrahiert Quellcode aus ZIP
-. Cloud Function ruft Google Gemini API mit Quellcode und Kriterien auf
-. KI analysiert den Code und gibt Score + Feedback zurück
-. Cloud Function speichert Ergebnis in Firestore (Status: "finished")
-. Client wird über Firestore-Listener benachrichtigt oder pollt das Ergebnis
-. UI zeigt Analyseergebnisse in der Historie an
+    . Beobachtung: Über die `AnalyseVerwaltung` wird ein Realtime-Listener auf das (noch zu erstellende oder aktualisierende) Ergebnisdokument in Firestore registriert. Dies stellt sicher, dass der Client sofort informiert wird, sobald Ergebnisse vorliegen, ohne aktiv nachfragen zu müssen ("Polling" entfällt).
+
+    . Trigger: Über den `RestClient` wird ein HTTP-Request an die Cloud Functions gesendet. Dieser Request dient nur als "Startschuss" und kehrt sofort zurück (HTTP 202 Accepted), um die UI nicht zu blockieren.
+
+Die eigentliche Logik läuft server-seitig: Die Cloud Function lädt den Quellcode aus dem Storage, baut den Prompt für das Sprachmodell (Prompt Engineering) zusammen und sendet diesen an die Google Gemini API. Sobald die KI antwortet, schreibt die Cloud Function das Ergebnis in die Datenbank. Durch den aktiven Listener aktualisiert sich die UI des Clients automatisch.
 
 ---
 
-== 3.3.4. Ablauf: Kurs anlegen (LF70)
+[[sec:LS_kurs-anlegen]]
+== [[sec:LS_kurs-anlegen]] Ablauf: Kurs anlegen (LF70)
 
-Dieser Ablauf zeigt, wie ein Dozent einen neuen Kurs erstellt.
+Dieser Ablauf zeigt, wie ein Dozent einen neuen Kurs erstellt. Dabei wird clientseitig ein eindeutiger Beitrittscode generiert, der später von Studierenden zum Auffinden des Kurses genutzt wird.
 
 [plantuml, create-course-sequence, svg]
 ----
-@startuml
-actor Dozent
-participant "DesktopAppUI" as UI
-participant "DozentKursSteuerung" as DozentCtrl
-participant "KursVerwaltung" as KursMgmt
-participant "FirestoreClient" as Firestore
-database "Firebase\nFirestore" as FirestoreDB
+@startuml 
+skinparam sequenceMessageAlign center 
+skinparam boxPadding 10
 
-Dozent -> UI: Gibt Kursnamen ein\nKlick "Kurs erstellen"
+actor Dozent
+
+box "CodeScope Client (Intern)" #LightBlue 
+    participant "DesktopAppUI" as UI 
+    participant "DozentKursSteuerung" as DozentCtrl 
+    participant "KursVerwaltung" as KursMgmt 
+    participant "FirestoreClient" as Firestore 
+end box
+
+box "Google Cloud / Firebase (Extern)" #LightGray 
+    database "Firebase Firestore" as FirestoreDB 
+end box
+
+Dozent -> UI: Gibt Kursnamen ein & Klick "Erstellen" 
 activate UI
 
-UI -> DozentCtrl: createKurs(kursName)
+UI -> DozentCtrl: createKurs(kursName) 
 activate DozentCtrl
 
-DozentCtrl -> DozentCtrl: Generiere eindeutige\nKurs-ID (8-stellig)
+note right of DozentCtrl: Generierung eines lesbaren\nBeitrittscodes (z.B. "A1B2-C3D4") 
+DozentCtrl -> DozentCtrl: generateJoinCode()
 
-DozentCtrl -> KursMgmt: createKurs(kurs)
+DozentCtrl -> KursMgmt: saveKurs(kursDaten) 
 activate KursMgmt
 
-KursMgmt -> Firestore: addDocument("courses", kurs)
+KursMgmt -> Firestore: addDocument("courses", kursDaten) 
 activate Firestore
 
-Firestore -> FirestoreDB: Speichere Kurs-Dokument\n{kursId, name, dozentId,\nmitglieder: [], erstellt: timestamp}
-activate FirestoreDB
-FirestoreDB --> Firestore: kursId
+Firestore -> FirestoreDB: Create Document 
+activate FirestoreDB 
+FirestoreDB --> Firestore: Success (generatedDocId) 
 deactivate FirestoreDB
 
-Firestore --> KursMgmt: kursId
+Firestore --> KursMgmt: kursId 
 deactivate Firestore
 
-KursMgmt --> DozentCtrl: Kurs(id, name, kursId)
+KursMgmt --> DozentCtrl: KursObjekt(id, code) 
 deactivate KursMgmt
 
-DozentCtrl --> UI: KursErfolgreichErstellt(kurs)
+DozentCtrl --> UI: KursErstellt 
 deactivate DozentCtrl
 
-UI -> Dozent: Zeige Kurs-ID\n"Kurs-ID: XXXX-XXXX\nTeilen Sie diese mit Studierenden"
-deactivate UI
-
+UI -> Dozent: Zeige Beitrittscode 
+deactivate UI 
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Dozent initiiert die Kurserstellung über die `DesktopAppUI`. Die `DozentKursSteuerung` übernimmt die Geschäftslogik und generiert zunächst einen zufälligen, menschenlesbaren Beitrittscode (z. B. 8-stellig), der für die spätere Einladung der Studierenden notwendig ist.
 
-. Dozent gibt Kursnamen ein und klickt "Kurs erstellen"
-. DozentKursSteuerung generiert eindeutige 8-stellige Kurs-ID
-. KursVerwaltung speichert Kurs in Firestore mit Dozent als Ersteller
-. UI zeigt Kurs-ID an, die Studierende zum Beitritt benötigen
+Die eigentliche Speicherung erfolgt über die `KursVerwaltung` und den `FirestoreClient`. Dabei wird ein neues Dokument in der Collection courses angelegt. Firebase Firestore generiert hierbei automatisch eine technische Dokumenten-ID, die für interne Referenzen genutzt wird, während der Beitrittscode als Feld im Dokument gespeichert wird. Nach erfolgreicher Transaktion zeigt die UI den Code an, damit der Dozent ihn verteilen kann.
 
 ---
 
-== 3.3.5. Ablauf: Kurs beitreten (LF71)
+[[sec:LS_kurs-beitreten]]
+== [[sec:LS_kurs-beitreten]] Ablauf: Kurs beitreten (LF71)
 
 Dieser Ablauf zeigt, wie ein Student einem Kurs beitritt.
 
 [plantuml, join-course-sequence, svg]
 ----
-@startuml
-actor Student
-participant "AndroidAppUI/\nDesktopAppUI" as UI
-participant "StudentKursSteuerung" as StudentCtrl
-participant "KursVerwaltung" as KursMgmt
-participant "FirestoreClient" as Firestore
-database "Firebase\nFirestore" as FirestoreDB
+@startuml 
+skinparam sequenceMessageAlign center 
+skinparam boxPadding 10
 
-Student -> UI: Gibt Kurs-ID ein\nKlick "Beitreten"
+actor Student
+
+box "CodeScope Client (Intern)" #LightBlue 
+    participant "SharedUI" as UI 
+    participant "StudentKursSteuerung" as StudentCtrl 
+    participant "KursVerwaltung" as KursMgmt 
+    participant "FirestoreClient" as Firestore 
+end box
+
+box "Google Cloud / Firebase (Extern)" #LightGray 
+    database "Firebase Firestore" as FirestoreDB 
+end box
+
+Student -> UI: Gibt Beitrittscode ein & Klick "Beitreten" 
 activate UI
 
-UI -> StudentCtrl: joinKurs(kursId, userId)
+UI -> StudentCtrl: joinKurs(joinCode) 
 activate StudentCtrl
 
-StudentCtrl -> KursMgmt: getKursByKursId(kursId)
-activate KursMgmt
+note right of StudentCtrl: 1. Kurs anhand Code finden 
 
-KursMgmt -> Firestore: query("courses")\n.where("kursId", "==", kursId)
-activate Firestore
+StudentCtrl -> KursMgmt: findKursByCode(joinCode) 
+activate KursMgmt 
 
-Firestore -> FirestoreDB: Query Kurs
-activate FirestoreDB
+KursMgmt -> Firestore: query("courses").where("code", joinCode) 
+activate Firestore 
 
-alt Kurs existiert
-    FirestoreDB --> Firestore: Kurs-Dokument
+Firestore -> FirestoreDB: Suche Dokument 
+activate FirestoreDB 
+FirestoreDB --> Firestore: KursDokument / null 
+deactivate FirestoreDB 
+
+Firestore --> KursMgmt: KursObjekt 
+deactivate Firestore
+
+alt Kurs gefunden 
+    note right of StudentCtrl: 2. Atomares Update der Mitgliederliste 
+    
+    StudentCtrl -> KursMgmt: addMember(kursId, userId) 
+    activate KursMgmt
+
+    KursMgmt -> Firestore: updateDocument("courses", kursId) 
+    activate Firestore
+
+    note right of Firestore: Nutzung von ArrayUnion:\nFügt ID nur hinzu, wenn noch nicht vorhanden 
+    Firestore -> FirestoreDB: UPDATE members: FieldValue.arrayUnion(userId) 
+    activate FirestoreDB 
+    FirestoreDB --> Firestore: Success 
     deactivate FirestoreDB
-    Firestore --> KursMgmt: Kurs
-    deactivate Firestore
-    
-    KursMgmt -> KursMgmt: Prüfe: Ist Student\nbereits Mitglied?
-    
-    alt Student nicht im Kurs
-        KursMgmt -> Firestore: updateDocument("courses", kursId)\nfüge userId zu mitglieder[] hinzu
-        activate Firestore
-        Firestore -> FirestoreDB: Array-Update
-        activate FirestoreDB
-        FirestoreDB --> Firestore: Success
-        deactivate FirestoreDB
-        Firestore --> KursMgmt: Updated
-        deactivate Firestore
-        
-        KursMgmt --> StudentCtrl: BeitritErfolgreich(kurs)
-        deactivate KursMgmt
-        
-        StudentCtrl --> UI: Success(kurs)
-        deactivate StudentCtrl
-        
-        UI -> Student: "Erfolgreich beigetreten\nzu Kurs: {kursName}"
-        
-    else Student bereits im Kurs
-        KursMgmt --> StudentCtrl: Error("Bereits Mitglied")
-        StudentCtrl --> UI: Error
-        UI -> Student: "Sie sind bereits\nMitglied dieses Kurses"
-    end
-    
-else Kurs existiert nicht
-    FirestoreDB --> Firestore: null
-    Firestore --> KursMgmt: null
-    KursMgmt --> StudentCtrl: Error("Kurs nicht gefunden")
-    StudentCtrl --> UI: Error
-    UI -> Student: "Kurs-ID ungültig.\nBitte überprüfen Sie die ID."
+
+    Firestore --> KursMgmt: Success 
+    deactivate Firestore 
+    KursMgmt --> StudentCtrl: Success 
+    deactivate KursMgmt
+
+    StudentCtrl --> UI: Beitritt erfolgreich 
+    UI -> Student: Zeige Kurs-Dashboard 
+else 
+    StudentCtrl --> UI: Fehler ("Code ungültig") 
+    UI -> Student: Zeige Fehlermeldung 
 end
 
-deactivate UI
-
+deactivate StudentCtrl 
+deactivate UI 
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Student gibt den vom Dozenten erhaltenen Beitrittscode in der `SharedUI` ein. Die `StudentKursSteuerung` beauftragt die `KursVerwaltung`, den zugehörigen Kurs zu finden. Da der Beitrittscode nicht der technischen Dokumenten-ID entspricht, ist hierfür eine Datenbankabfrage (Query) notwendig.
 
-. Student gibt 8-stellige Kurs-ID ein
-. StudentKursSteuerung validiert die Kurs-ID
-. KursVerwaltung sucht Kurs in Firestore
-. System prüft, ob Student bereits Mitglied ist
-. Bei Erfolg wird Student zur Mitgliederliste hinzugefügt
-. UI zeigt Bestätigung oder Fehlermeldung
+Wird ein Kurs gefunden, erfolgt der Beitritt durch ein Update des Kurs-Dokuments. Hierbei wird die technische Funktion ArrayUnion des Firestore-Systems genutzt. Diese stellt sicher, dass die User-ID des Studenten atomar zur Liste members hinzugefügt wird. Dies verhindert Duplikate (falls der Student schon im Kurs ist) und Race Condition
 
 ---
 
-== 3.3.6. Ablauf: Batch-Analyse (LF80)
+[[sec:LS_batch-analyse]]
+== [[sec:LS_batch-analyse]] Ablauf: Batch-Analyse (LF80)
 
-Dieser Ablauf zeigt, wie ein Dozent mehrere Projekte gleichzeitig analysiert.
+Dieser Ablauf zeigt, wie Dozenten (primär über die Desktop-Anwendung) mehrere Projekte gleichzeitig analysieren können. Um Server-Ressourcen zu schonen und Upload-Limits zu umgehen, wird das Batch-Archiv lokal auf dem Client entpackt. Anschließend werden Einzelanalysen asynchron angestoßen.
 
 [plantuml, batch-analysis-sequence, svg]
 ----
-@startuml
-actor Dozent
-participant "DesktopAppUI" as UI
-participant "AnalyseSteuerung" as AnalyseCtrl
-participant "ProjektSteuerung" as ProjektCtrl
-participant "RestClient" as Rest
-participant "Cloud Functions" as CF
+@startuml 
+skinparam sequenceMessageAlign center 
+skinparam boxPadding 10
 
-Dozent -> UI: Wählt ZIP mit\nMehrfachprojekten\nKlick "Batch-Analyse"
+actor Dozent
+
+box "CodeScope Client (Intern)" #LightBlue 
+    participant "DesktopAppUI" as UI 
+    participant "AnalyseSteuerung" as AnalyseCtrl 
+    participant "ProjektSteuerung" as ProjektCtrl 
+    participant "RestClient" as Rest 
+end box
+
+box "Backend (Extern)" #LightGray 
+    participant "Cloud Functions" as CF 
+end box
+
+Dozent -> UI: Wählt ZIP mit mehreren Projekten 
 activate UI
 
-UI -> UI: Validiere Batch-Struktur\n(ZIP enthält Unterordner)
-
-UI -> AnalyseCtrl: startBatchAnalyse(batchZip, katalogId, kiModell)
+UI -> AnalyseCtrl: startBatchAnalyse(batchZip, katalogId) 
 activate AnalyseCtrl
 
-AnalyseCtrl -> ProjektCtrl: extractProjects(batchZip)
-activate ProjektCtrl
+note right of AnalyseCtrl: Client-seitiges Entpacken\nentlastet den Server
 
-ProjektCtrl -> ProjektCtrl: Entpacke ZIP\nIdentifiziere Einzelprojekte
-
-ProjektCtrl --> AnalyseCtrl: List<Projekt>[projekt1...n]
+AnalyseCtrl -> ProjektCtrl: extractProjectsFromZip(batchZip) 
+activate ProjektCtrl 
+ProjektCtrl -> ProjektCtrl: Unzip & Validierung 
+ProjektCtrl --> AnalyseCtrl: List<ProjektDaten> 
 deactivate ProjektCtrl
 
-loop Für jedes Projekt
-    AnalyseCtrl -> Rest: POST /analyze\n{projektId, katalogId}
-    activate Rest
-    Rest -> CF: Start Analyse
-    activate CF
-    CF --> Rest: 202 Accepted\n{analyseId, status="queued"}
-    deactivate CF
-    Rest --> AnalyseCtrl: AnalyseJob(id)
-    deactivate Rest
-    
-    AnalyseCtrl -> AnalyseCtrl: Füge zu\nBatch-Tracking hinzu
-end
-
-AnalyseCtrl --> UI: BatchGestartet(anzahlProjekte, analyseIds[])
+AnalyseCtrl -> UI: Zeige "Starte {n} Analysen..."
 deactivate AnalyseCtrl
 
-UI -> Dozent: "Batch-Analyse gestartet\n{n} Projekte in Warteschlange"
+loop Für jedes Projekt in der Liste 
+    AnalyseCtrl -> Rest: POST /analyze 
+    activate Rest 
 
-UI -> UI: Starte Progress-Monitoring
+    Rest -> CF: Trigger Async Job 
+    activate CF 
+    CF --> Rest: 202 Accepted (Job ID) 
+    deactivate CF 
 
-loop Polling bis alle fertig
-    UI -> AnalyseCtrl: getBatchStatus(analyseIds)
-    activate AnalyseCtrl
-    AnalyseCtrl --> UI: Status[]\n(queued/running/finished)
-    deactivate AnalyseCtrl
-    
-    UI -> UI: Update Progress Bar\n"{x} von {n} abgeschlossen"
+    Rest --> AnalyseCtrl: Job gestartet 
+    deactivate Rest 
 end
 
-UI -> Dozent: "Batch-Analyse abgeschlossen\nAlle Ergebnisse verfügbar"
-deactivate UI
+AnalyseCtrl --> UI: Batch Initiierung abgeschlossen 
+activate UI
 
+note right of UI: UI überwacht nun reaktiv\nden Status der Job-IDs\n(via Firestore Listener)
+
+UI -> UI: Update Progress Bar\n(x von n fertig) 
+UI -> Dozent: Zeige Live-Fortschritt 
+deactivate UI 
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Dozent lädt ein Sammelarchiv (Batch-ZIP) in der `DesktopAppUI` hoch. Im Gegensatz zum Einzel-Upload wird dieses Archiv nicht als Ganzes an den Server gesendet. Stattdessen übernimmt die `ProjektSteuerung` das lokale Entpacken und Validieren der enthaltenen Projekte. Dies nutzt die Rechenleistung des Desktop-PCs und vermeidet Timeouts bei der Verarbeitung riesiger Dateien in der Cloud.
 
-. Dozent wählt ZIP-Archiv mit mehreren Projektordnern
-. AnalyseSteuerung extrahiert Einzelprojekte aus dem Batch
-. Für jedes Projekt wird asynchron eine separate Analyse gestartet
-. UI zeigt Fortschritt in Progress Bar
-. Nach Abschluss aller Analysen zeigt UI Gesamtergebnis
+Anschließend iteriert die `AnalyseSteuerung` über alle extrahierten Projekte und sendet für jedes Projekt einen separaten, asynchronen Analyse-Auftrag an die Cloud Functions (Fire-and-Forget). Der Server bestätigt den Erhalt des Auftrags sofort (HTTP 202). Die UI überwacht daraufhin den Status der zurückgegebenen Job-IDs über Firestore-Listener und visualisiert den Fortschritt (z. B. "Analysiere 3 von 25"). Fehler in einem einzelnen Projekt stoppen hierbei nicht den gesamten Batch-Prozess.
+
 
 ---
 
-== 3.3.7. Ablauf: Bewertung an Studierende senden (LF31/LF90)
+[[sec:LS_bewertung-student-senden]]
+== [[sec:LS_bewertung-student-senden]] Ablauf: Bewertung an Studierende senden (LF31/LF90)
 
-Dieser Ablauf zeigt, wie ein Dozent eine finale Bewertung freigibt.
+Dieser Ablauf zeigt, wie ein Dozent eine finale Bewertung freigibt. Das System nutzt hierbei einen Datenbank-Trigger: Die Benachrichtigung an den Studierenden wird nicht vom Client direkt versendet, sondern serverseitig als Reaktion auf die Statusänderung in der Datenbank ausgelöst.
 
 [plantuml, send-assessment-sequence, svg]
 ----
-@startuml
-actor Dozent
-participant "DesktopAppUI" as UI
-participant "AnalyseVerwaltung" as AnalyseMgmt
-participant "FirestoreClient" as Firestore
-participant "Cloud Functions" as CF
-database "Firebase\nFirestore" as FirestoreDB
+@startuml 
+skinparam sequenceMessageAlign center 
+skinparam boxPadding 10
 
-Dozent -> UI: Öffnet Analyseergebnis\neines Studenten
+actor Dozent 
+actor Student
+
+box "CodeScope Client (Dozent)" #LightBlue 
+    participant "SharedUI" as UI 
+    participant "AnalyseSteuerung" as AnalyseCtrl 
+    participant "AnalyseVerwaltung" as AnalyseMgmt 
+    participant "FirestoreClient" as Firestore 
+end box
+
+box "Backend (Event-Driven)" #LightGray 
+    database "Firebase Firestore" as FirestoreDB 
+    participant "Cloud Function\n(Trigger)" as CF 
+    participant "Firebase Cloud\nMessaging (FCM)" as FCM 
+end box
+
+Dozent -> UI: Fügt Feedback hinzu & Klick "Freigeben" 
 activate UI
 
-UI -> UI: Zeige KI-Feedback
+UI -> AnalyseCtrl: freigeben(analyseId, feedback) 
+activate AnalyseCtrl
 
-Dozent -> UI: Fügt manuelles Feedback hinzu\nSetzt Status: "in Ordnung"/"nicht in Ordnung"\nKlick "Bewertung senden"
-
-UI -> AnalyseMgmt: finalizeBewertung(analyseId,\nstatus, dozentFeedback)
+AnalyseCtrl -> AnalyseMgmt: updateErgebnis(analyseId, "PUBLISHED", feedback) 
 activate AnalyseMgmt
 
-AnalyseMgmt -> Firestore: updateDocument("analysis", analyseId)
+AnalyseMgmt -> Firestore: updateDocument("analysis", analyseId) 
 activate Firestore
 
-Firestore -> FirestoreDB: Update Dokument:\n- bewertungsStatus\n- dozentFeedback\n- bewertungsDatum\n- freigegebenFuerStudent: true
-activate FirestoreDB
-FirestoreDB --> Firestore: Success
+note right of Firestore: Client schreibt nur Daten,\nversendet keine Mails/Push. 
+Firestore -> FirestoreDB: UPDATE status="PUBLISHED" 
+activate FirestoreDB 
+FirestoreDB --> Firestore: Success 
 deactivate FirestoreDB
 
-Firestore --> AnalyseMgmt: Updated
+Firestore --> AnalyseMgmt: Success 
 deactivate Firestore
 
-AnalyseMgmt -> CF: POST /sendNotification\n{studentId, analyseId, kursId}
-activate CF
+AnalyseMgmt --> AnalyseCtrl: Status aktualisiert 
+deactivate AnalyseMgmt 
 
-CF -> CF: Generiere Push-Notification
+AnalyseCtrl --> UI: Freigabe erfolgreich 
+deactivate AnalyseCtrl 
 
-CF -> "Firebase Cloud\nMessaging" as FCM: sendToDevice(studentToken,\n"Neue Bewertung verfügbar")
-activate FCM
-FCM --> CF: Notification sent
-deactivate FCM
-
-CF --> AnalyseMgmt: NotificationGesendet
-deactivate CF
-
-AnalyseMgmt --> UI: BewertungFreigegeben
-deactivate AnalyseMgmt
-
-UI -> Dozent: "Bewertung erfolgreich\nan Student gesendet"
+UI -> Dozent: Zeige Bestätigung 
 deactivate UI
 
+group Asynchroner Server-Prozess (Hintergrund) 
+    FirestoreDB -> CF: onUpdate(change) 
+    activate CF
+
+    note right of CF: Trigger feuert automatisch\nbei Datenbank-Änderung
+
+    CF -> CF: Check: Status changed to PUBLISHED?
+
+    alt Status ist PUBLISHED
+        CF -> FirestoreDB: Get Student Device Token 
+        activate FirestoreDB 
+        FirestoreDB --> CF: Token 
+        deactivate FirestoreDB
+        
+        CF -> FCM: sendToDevice(token, "Bewertung verfügbar") 
+        activate FCM 
+        FCM --> CF: Sent 
+        deactivate FCM
+        
+        FCM -> Student: Push Notification anzeigen 
+    end
+    deactivate CF
+end 
 @enduml
+
 ----
 
 note over "AndroidAppUI" as AndroidUI, FCM
@@ -571,105 +602,107 @@ end note
 
 
 *Beschreibung:*
+Der Prozess beginnt, wenn der Dozent das Analyseergebnis in der `SharedUI` prüft, ggf. manuelles Feedback ergänzt und den Status auf "Freigegeben" setzt. Der Client (`AnalyseVerwaltung`) führt daraufhin lediglich ein Update des Dokuments in Firebase Firestore durch.
 
-. Dozent öffnet Analyseergebnis in Kursansicht
-. Dozent fügt manuelles Feedback hinzu und setzt finalen Status
-. AnalyseVerwaltung aktualisiert Dokument mit `freigegebenFuerStudent: true`
-. Cloud Function sendet Push-Notification an Student
-. Student sieht neue Bewertung in seiner Historie (LF40)
+Die Benachrichtigungslogik ist vollständig vom Client entkoppelt. Eine spezielle Cloud Function (Database Trigger) überwacht die Collection analysis. Sobald eine Änderung erkannt wird, bei der der Status auf PUBLISHED wechselt, wird die Funktion aktiv. Sie ermittelt das Device-Token des betroffenen Studenten und beauftragt Firebase Cloud Messaging (FCM) mit dem Versand einer Push-Benachrichtigung. Dies stellt sicher, dass Benachrichtigungen auch dann zuverlässig versendet werden, wenn die App des Dozenten direkt nach dem Speichern geschlossen wird.
+
+
 
 ---
 
-== 3.3.8. Ablauf: Kriterienkatalog erstellen (LF23)
+[[sec:LS_kriterienkatalog-erstellen]]
+== [[sec:LS_kriterienkatalog-erstellen]] Ablauf: Kriterienkatalog erstellen (LF23)
 
-Dieser Ablauf zeigt die Erstellung eines neuen Kriterienkatalogs.
+Dieser Ablauf zeigt die Erstellung eines neuen Kriterienkatalogs. Eine Besonderheit ist hier die Datentransformation: Während der Benutzer in der UI strukturierte Formulare ausfüllt, wird das Ergebnis technisch als Textdatei (für die KI) im Storage und als strukturierter Datensatz (für die Verwaltung) in der Datenbank abgelegt.
 
 [plantuml, create-catalog-sequence, svg]
 ----
 @startuml
-actor Benutzer
-participant "DesktopAppUI" as UI
-participant "KriterienkatalogSteuerung" as KatalogCtrl
-participant "KriterienKatalogVerwaltung" as KatalogMgmt
-participant "RestClient" as Rest
-participant "FirestoreClient" as Firestore
-database "Firebase\nStorage" as Storage
-database "Firebase\nFirestore" as FirestoreDB
+skinparam sequenceMessageAlign center 
+skinparam boxPadding 10
 
-Benutzer -> UI: Klick "Neuer Katalog"
+actor "Dozent / Admin" as User
+
+box "CodeScope Client (Intern)" #LightBlue 
+    participant "DesktopAppUI" as UI 
+    participant "KriterienkatalogSteuerung" as KatalogCtrl 
+    participant "KriterienKatalogVerwaltung" as KatalogMgmt 
+    participant "FirestoreClient" as Firestore 
+end box
+
+box "Google Cloud / Firebase (Extern)" #LightGray 
+    database "Firebase Storage" as Storage 
+    database "Firebase Firestore" as FirestoreDB 
+end box
+
+User -> UI: Klick "Neuer Katalog" 
 activate UI
 
-UI -> Benutzer: Zeige Editor
+UI -> User: Zeige Formular (Titel, Fragen, Gewichtung) 
+User -> UI: Füllt Daten aus & Klick "Speichern"
 
-Benutzer -> UI: Gibt Katalog-Details ein:\n- Titel\n- Beschreibung\n- Kriterien (Fragen)\n- Gewichtungen\n- Kategorie
-
-Benutzer -> UI: Klick "Speichern"
-
-UI -> UI: Validiere Eingaben\n(mindestens 1 Kriterium)
-
-UI -> KatalogCtrl: createKatalog(katalog)
+UI -> KatalogCtrl: createKatalog(katalogDaten) 
 activate KatalogCtrl
 
-KatalogCtrl -> KatalogCtrl: Konvertiere zu TXT-Format:\n"Frage 1: ...\nFrage 2: ..."
+note right of KatalogCtrl: Datentransformation:\nKonvertierung der Objekte\nin KI-lesbares Textformat (.txt) 
+KatalogCtrl -> KatalogCtrl: textContent = generatePromptText(katalogDaten)
 
-KatalogCtrl -> Rest: uploadToStorage(katalogTxt, pfad)
-activate Rest
-
-Rest -> Storage: PUT /catalogs/{userId}/{katalogId}.txt
-activate Storage
-Storage --> Rest: StorageRef(pfad)
-deactivate Storage
-
-Rest --> KatalogCtrl: StorageRef
-deactivate Rest
-
-KatalogCtrl -> KatalogMgmt: createKatalog(metadata)
+KatalogCtrl -> KatalogMgmt: saveKatalog(metadata, textContent) 
 activate KatalogMgmt
 
-KatalogMgmt -> Firestore: addDocument("catalogs", katalog)
-activate Firestore
+group Transaktions-ähnlicher Prozess
+    note right of KatalogMgmt: 1. ID Generierung 
+    KatalogMgmt -> Firestore: generateId("catalogs") 
+    activate Firestore 
+    Firestore --> KatalogMgmt: newId 
+    deactivate Firestore
 
-Firestore -> FirestoreDB: Speichere Katalog-Metadaten:\n{katalogId, titel, kategorie,\nerstelltVon, storageRef}
-activate FirestoreDB
-FirestoreDB --> Firestore: katalogId
-deactivate FirestoreDB
+    note right of KatalogMgmt: 2. Upload der Textdatei (SDK)
+    KatalogMgmt -> Storage: PUT /catalogs/{uid}/{newId}.txt 
+    activate Storage 
+    Storage --> KatalogMgmt: Success (StoragePath) 
+    deactivate Storage
 
-Firestore --> KatalogMgmt: katalogId
-deactivate Firestore
+    note right of KatalogMgmt: 3. Speichern der Metadaten
+    KatalogMgmt -> Firestore: createDocument("catalogs", metadata + path) 
+    activate Firestore 
+    Firestore -> FirestoreDB: Create Document 
+    activate FirestoreDB 
+    FirestoreDB --> Firestore: Success 
+    deactivate FirestoreDB 
+    Firestore --> KatalogMgmt: Success 
+    deactivate Firestore
+end
 
-KatalogMgmt --> KatalogCtrl: Katalog(id, titel)
+KatalogMgmt --> KatalogCtrl: Katalog(id, titel) 
 deactivate KatalogMgmt
 
-KatalogCtrl --> UI: KatalogErstellt(katalog)
+KatalogCtrl --> UI: KatalogErstellt 
 deactivate KatalogCtrl
 
-UI -> Benutzer: "Kriterienkatalog erstellt\nVerfügbar für Analysen"
-deactivate UI
-
+UI -> User: Bestätigung ("Katalog verfügbar") 
+deactivate UI 
 @enduml
+
 ----
 
 *Beschreibung:*
+Der Benutzer erstellt einen Katalog über ein Formular in der `DesktopAppUI`. Die `KriterienkatalogSteuerung` übernimmt vor der Speicherung eine entscheidende Aufgabe: Sie konvertiert die strukturierten Eingabedaten (Fragen, Kategorien, Gewichtungen) in eine optimierte Textrepräsentation (Prompt-Format), die später vom KI-Modell verarbeitet werden kann.
 
-. Benutzer öffnet Katalog-Editor in Desktop-App
-. Benutzer gibt Titel, Beschreibung, Kriterien und Gewichtungen ein
-. KriterienkatalogSteuerung konvertiert Eingaben zu TXT-Format
-. Katalog-Datei wird in Firebase Storage hochgeladen
-. Metadaten werden in Firestore gespeichert
-. Katalog ist nun für Analysen verfügbar und kann mit Kursen geteilt werden
+Anschließend übergibt die Steuerung sowohl die Metadaten als auch den generierten Textinhalt an die `KriterienKatalogVerwaltung`. Diese speichert die Textdatei im Firebase Storage (via SDK) und legt nach erfolgreichem Upload einen Verweis inklusive der Metadaten (Titel, Ersteller) im Firestore ab. Dies ermöglicht eine schnelle Suche nach Katalogen in der Datenbank, während der eigentliche Inhalt kostengünstig im Dateispeicher liegt.
 
 ---
 
-== 3.3.9. Zusammenfassung der Laufzeitsicht
+[[sec:LS_zusammenhang-ls]]
+== [[sec:LS_zusammenhang-ls]] Zusammenfassung der Laufzeitsicht
 
-Die dargestellten Sequenzdiagramme zeigen die wichtigsten Interaktionsabläufe im CodeScope-System:
+Die dargestellten Szenarien verdeutlichen die Umsetzung einer **Cloud-Native-Architektur**, die stark auf asynchrone Kommunikation und entkoppelte Dienste setzt. Die wichtigsten architektonischen Muster sind:
 
-* *Authentifizierung:* Login über Firebase Authentication mit Rollenmanagement
-* *Projektverwaltung:* Upload von Quellcode-Projekten in Firebase Storage mit Metadatenspeicherung
-* *Kernprozess Analyse:* Asynchrone Verarbeitung durch Cloud Functions mit KI-Integration (Google Gemini)
-* *Kursverwaltung:* Erstellen von Kursen (Dozent) und Beitreten über Kurs-ID (Student)
-* *Batch-Verarbeitung:* Parallele Analyse mehrerer Projekte für effiziente Korrektur
-* *Bewertungsfreigabe:* Manuelle Nachbearbeitung und Push-Notification an Studierende
-* *Katalogmanagement:* Erstellung und Verwaltung von Kriterienkatalogen als TXT-Dateien
+* *(Zweistufige) Authentifizierung:* Trennung von technischem Login (Firebase Auth) und fachlicher Rollenverwaltung (Firestore), um eine flexible Rechtevergabe zu ermöglichen.
+* *Direct-to-Cloud Upload:* Große Dateien (Projekte, Kataloge) werden unter Umgehung des App-Servers direkt via SDK in den **Object Storage** geladen, um Performance-Flaschenhälse zu vermeiden. Datenbank-Einträge erfolgen transaktionsähnlich im Anschluss.
+* *Reaktive Analyse (Observer Pattern):* Der Kernprozess vermeidet aktives Polling. Clients abonnieren Datenänderungen via **Realtime-Listener**, während die Analyse asynchron im Backend läuft.
+* *Client-Side Processing:* Ressourcenintensive Aufgaben wie das Entpacken von Batch-Archiven werden auf den Desktop-Client verlagert, um die Serverlast zu minimieren.
+* *Event-Driven Architecture:* Benachrichtigungen (z. B. bei Bewertungsfreigabe) werden nicht direkt vom Client versendet, sondern durch **Datenbank-Trigger** serverseitig ausgelöst. Dies garantiert Konsistenz auch bei Verbindungsabbrüchen.
+* *Automatisches Prompt-Engineering:* Die Anwendung transformiert strukturierte Benutzereingaben (Formulare) automatisch in optimierte Text-Prompts für die KI, um die Qualität der Analyseergebnisse sicherzustellen.
 
-Alle Abläufe folgen dem asynchronen, Cloud-basierten Architekturprinzip und nutzen Firebase als zentrale Infrastruktur. Die Komponenten kommunizieren über klar definierte Schnittstellen (siehe Kapitel 3.2).
+Alle Komponenten kommunizieren über die in <<sec:komponenten, Kapitel 3.2>> definierten Schnittstellen und nutzen die Firebase-Infrastruktur als zentralen Integrationspunkt.
