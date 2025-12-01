@@ -7,18 +7,22 @@
 
 | Abraham Schwarthoff | Verantwortlich für Systemverhalten (Spezifikation)
 | Abraham Schwarthoff | Verantwortlich für Komponenten Dokumentation
+| Abraham Schwarthoff | Verantwortlich für data access Schicht
 | Abraham Schwarthoff | Mitwirkung: Präsentationen MS3 & MS4
 
 | Fabian Freitag | Verantwortlich für Datenschema
 | Fabian Freitag | Verantwortlich für Laufzeitsicht Dokumentation
+| Fabian Freitag | Verantwortlich für firebase infastruktur
 | Fabian Freitag | Mitwirkung: Präsentationen MS3 & MS4
 
 | Lukas Kantak | Verantwortlich für UI-Schnittstellen (Desktop/Android)
 | Lukas Kantak | Verantwortlich für Verteilung Dokumentation
+| Lukas Kantak | Verantwortlich für presentation Schicht
 | Lukas Kantak | Mitwirkung: Präsentationen MS3 & MS4
 
 | Maximilian Ehling | Verantwortlich für API-Schnittstellen (REST/Firebase)
 | Maximilian Ehling | Verantwortlich für Kontext Dokumentation
+| Maximilian Ehling | Verantwortlich für logic Schicht
 | Maximilian Ehling | Mitwirkung: Präsentationen MS3 & MS4
 
 |===
