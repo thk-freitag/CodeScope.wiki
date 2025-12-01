@@ -16,6 +16,7 @@ project starts the 2025/10/04
 [MS4.0 Sitzung] happens at 2026/01/23
 [MS3.0 Dokumentation Team meeting] happens at 2025/11/27
 [MS3.0 Implementierung Team meeting] happens at 2025/12/01
+[MS3.0 Implementierung Checkup Team meeting] happens at 2025/12/08
 
 
 ' --- Phase MS1 → MS2 (Spezifikation) ---
