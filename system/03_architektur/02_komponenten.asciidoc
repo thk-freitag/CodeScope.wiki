@@ -18,6 +18,7 @@ LoginSteuerung
 KISteuerung(Optional)
 StudentKursSteuerung(Optional)
 DozentKursSteuerung(Optional)
+ProjektStorage
 
 Data Access Layer:
 KursVerwaltung
@@ -76,6 +77,10 @@ package logic {
     component DozentKursSteuerung<<service>>
     interface IDozentKursSteuerung
     DozentKursSteuerung - IDozentKursSteuerung
+
+    component ProjektStorage<<service>>
+    interface IProjektStorage
+    ProjektStorage - IProjektStorage
 }
 
 package dataaccess {
