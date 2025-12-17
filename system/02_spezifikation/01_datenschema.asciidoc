@@ -46,12 +46,19 @@ class Course {
   - sharedCatalogIds : List<String>
 }
 
-class Projekt {
+class Project {
   - id : String
   - name : String
   - ownerId : String
   - sourceLocation : String
   - status : ProjectStatus
+}
+
+enum AiModel {
+  GEMINI_PRO
+  GEMINI_2_FLASH
+  GEMINI_25_FLASH
+  GEMINI_25_PRO
 }
 
 enum AnalysisStatus {
@@ -125,7 +132,7 @@ Die Zusammenhänge der Daten stellen sich wie folgt dar:
 
 * **Catalog:** Ein **`CriteriaCatalog`** (<<sec:LF20, /LF20/>>) wird von einem `User` hochgeladen ("erstelltVon") und kann über einen `Course` mit Studierenden geteilt werden (<<sec:LF22, /LF22/>>).
 
-* **Projekte und Analysen (Entkopplung):** Ein `User` kann beliebig viele **`Projekte`** (<<sec:LD01, /LD01/>>) besitzen. Ein `Projekt` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. <<sec:LC09, /LC09/>>).
+* **Projekte und Analysen (Entkopplung):** Ein `User` kann beliebig viele **`Projects`** (<<sec:LD01, /LD01/>>) besitzen. Ein `PRoject` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. <<sec:LC09, /LC09/>>).
 * **Nachvollziehbarkeit:** Um Flexibilität und Nachvollziehbarkeit (<<sec:LQ07, /LQ07/>>) zu gewährleisten, ist ein `Project` nicht direkt mit einem Katalog verknüpft. Stattdessen kann ein `Project` beliebig viele **`AnalysisResult`** (<<sec:LD03, /LD03/>>) haben. Jedes `AnalysisResult` speichert:
     1.  Einen Verweis auf den *exakten* `CriteriaCatalog`, der zur Analysezeit verwendet wurde ("basiert auf").
     2.  Den Namen und die Version des verwendeten KI-Modells (`kiModellName`, `kiModellVersion`) als `String`.
