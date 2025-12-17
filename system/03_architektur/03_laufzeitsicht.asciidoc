@@ -712,7 +712,7 @@ deactivate AnalyseCtrl
 deactivate UI
 @enduml
 
-
+----
 
 *Beschreibung:*
 Der Prozess beginnt, wenn der Dozent das Feedback in der UI eingibt. Die AnalyseSteuerung validiert die Eingaben und führt zunächst zwei Leseoperationen durch: Zuerst wird das Analyseergebnis über die AnalyseVerwaltung geladen. Anschließend wird das zugehörige Projekt über die ProjektVerwaltung abgerufen, um sicherzustellen, dass der anfragende Dozent auch der Eigentümer des Projekts ist (Berechtigungsprüfung).
