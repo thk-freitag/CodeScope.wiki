@@ -25,6 +25,8 @@
 | Maximilian Ehling | Verantwortlich für API-Schnittstellen (REST/Firebase)
 | Maximilian Ehling | Verantwortlich für Kontext Dokumentation
 | Maximilian Ehling | Verantwortlich für logic Schicht
-| Maximilian Ehling | Präsentationen MS3 & MS4
+| Maximilian Ehling | Verantwortlich für Präsentationen MS3 & MS4
+| Maximilian Ehling | Verantwortlich für Error Logging
+
 
 |===
