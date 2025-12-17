@@ -41,13 +41,13 @@ Beschreibung:: Änderungen an Projekten, Bewertungen oder Kriterienkatalogen mü
 == [[sec:LQ07]] /LQ07/ Nachvollziehbarkeit von Analysen
 [horizontal]
 Kategorie:: Wartbarkeit / Nachvollziehbarkeit
-Beschreibung:: Jede Analyse muss mit einem eindeutigen Zeitstempel, Nutzer-ID, Modellnamen des verwendeten KI-Modells und der zugehörigen Kriterienversion gespeichert werden, um spätere Prüfungen oder Vergleiche zu ermöglichen.
+Beschreibung:: Jede Analyse muss mit einem eindeutigen Zeitstempel, Nutzer-ID, Modellnamen des verwendeten KI-Modells und der zugehörigen Kriterienkatalog gespeichert werden, um spätere Prüfungen oder Vergleiche zu ermöglichen.
 
 [[sec:LQ08]]
 == [[sec:LQ08]] /LQ08/ Änderbarkeit der Bewertungslogik
 [horizontal]
 Kategorie:: Wartbarkeit / Änderbarkeit
-Beschreibung:: Anpassungen an Kriterienkatalogen oder Bewertungsparametern müssen serverseitig über Firebase oder Cloud Functions möglich sein, ohne dass eine neue App-Version veröffentlicht werden muss.
+Beschreibung:: Anpassungen an Kriterienkatalogen müssen serverseitig über Firebase oder Cloud Functions möglich sein, ohne dass eine neue App-Version veröffentlicht werden muss.
 
 [[sec:LQ09]]
 == [[sec:LQ09]] /LQ09/ Benutzerfreundlichkeit
@@ -76,9 +76,11 @@ Beschreibung:: Nutzer sollen ihre gespeicherten Projekte und Analyseergebnisse j
 [[sec:LQ13]]
 == [[sec:LQ13]] /LQ13/ Plattformkompatibilität
 [horizontal]
-Das System besteht aus einer Android-App und einer Desktop-Version für Windows. Die Desktop-Version dient insbesondere der Verwaltung und Analyse mehrerer Projekte durch Dozenten und wissenschaftliche Mitarbeiter. Eine Unterstützung für macOS ist aktuell nicht vorgesehen.
+Kategorie:: Skalierbarkeit
+Beschreibung:: Das System besteht aus einer Android-App und einer Desktop-Version für Windows. Die Desktop-Version dient insbesondere der Verwaltung und Analyse mehrerer Projekte durch Dozenten und wissenschaftliche Mitarbeiter. Eine Unterstützung für macOS ist aktuell nicht vorgesehen.
 
 [[sec:LQ14]]
 == [[sec:LQ14]] /LQ14/ Erweiterbarkeit
 [horizontal]
-Das System muss so aufgebaut sein, dass zukünftig weitere KI-Modelle oder zusätzliche Kriterienkataloge integriert werden können, ohne dass grundlegende Änderungen an der Architektur nötig sind.
+Kategorie:: Wartbarkeit / Änderbarkeit
+Das System muss so aufgebaut sein, dass zukünftig weitere KI-Modelle oder ändere features integriert werden können, ohne dass grundlegende Änderungen an der Architektur nötig sind.
