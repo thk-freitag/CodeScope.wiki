@@ -88,27 +88,27 @@ Die persistenten Daten des CodeScope-Systems werden auf verschiedene logische Da
 |===
 |Datenentität |Datenspeicher |Technologie |Anmerkungen
 
-|*Benutzer* (/LD04/)
+|*User* (/LD04/)
 |Firebase Authentication + Firestore Collection `users`
 |Firebase Auth, NoSQL
 |Auth: Credentials & Tokens; Firestore: Profile & Rollen (Custom Claims)
 
-|*Kurs* (/LD05/)
+|*Course* (/LD05/)
 |Firestore Collection `courses`
 |NoSQL (Firestore)
 |Dokument-ID = Kurs-ID, Subcollections: `members`, `sharedCatalogs`
 
-|*Projekt* (/LD01/)
+|*Project* (/LD01/)
 |Firestore Collection `projects` + Firebase Storage
 |NoSQL + Blob Storage
 |Metadaten in Firestore, ZIP-Archive in Storage unter `/uploads/{userId}/{projectId}/`
 
-|*Kriterienkatalog* (/LD02/)
+|*CriteriaCatalog* (/LD02/)
 |Firestore Collection `catalogs` + Firebase Storage
 |NoSQL + Blob Storage
 |Metadaten in Firestore, .txt-Dateien in Storage unter `/catalogs/{userId}/` oder `/catalogs/system/`
 
-|*Analyseergebnis* (/LD03/)
+|*AnalysisResult* (/LD03/)
 |Firestore Collection `analysis`
 |NoSQL (Firestore)
 |Vollständige Ergebnisse inkl. Feedback-Array, Score, Status

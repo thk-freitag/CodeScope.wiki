@@ -1,8 +1,6 @@
 [[sec:kontext]]
 = [[sec:kontext]] Kontext
 
-NOTE: Modellieren Sie hier Ihr System als eine einzige, nicht weiter aufgebrochene Komponente im technischen Zusammenhang mit umgebenen Systemen. Sie müssen insbesondere hier *nicht* separat darstellen, "worauf" ihr System läuft, d.h. Betriebssysteme (z.B. Linux oder Android), Laufzeitumgebungen (z.B. Java Runtime Environment) oder gar (virtualisierte) Hardware sollen nicht hier als eigene separate Komponenten dargestellt werden. Ebenso können Middleware-Tiers (HTTP-Proxies, Message-Brokers etc.) und Datenbankmanagement-Systeme (PostgeSQL, MariaDB etc.) noch weggelassen werden.
-
 In diesem Abschnitt wird das System *CodeScope* als eine einzige, unzerlegte Komponente dargestellt. Die interne Struktur des Systems wird hier bewusst nicht betrachtet. Stattdessen wird ausschließlich gezeigt, welche externen Systeme, Dienste und Akteure mit CodeScope interagieren. Betriebssysteme, Hardware, Docker-Container, Datenbankmanagementsysteme oder andere technischen Laufzeitumgebungen werden – gemäß Vorgaben – nicht als eigene Komponenten dargestellt.
 
 Das System CodeScope umfasst sowohl die Desktop-Anwendung als auch die Android-App sowie das serverseitige Backend (Cloud Functions). Diese Teile bilden zusammen das Gesamtsystem, das aus Sicht des Kontextdiagramms als *eine einzelne Systemkomponente* betrachtet wird.
