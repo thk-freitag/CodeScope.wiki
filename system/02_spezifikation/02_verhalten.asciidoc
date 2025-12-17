@@ -52,6 +52,8 @@ a|
 [[fig:Kurs_Anlegen_Aktivitatsdiagramm]]
 ----
 @startuml
+skinparam dpi 200
+scale 10
 Start
     :Dozent druckt auf "Kurs erstellen";
     :Eingabe maske wird angezeigt;
@@ -72,9 +74,11 @@ stop
 |===
 
 a|
-[plantuml]
+[plantuml, svg, width=100%]
 [[fig:Kurs_Beitreten_Aktivitatsdiagramm]]
 --------
+skinparam dpi 200
+scale 10
 Start
     :Student druckt auf "Kurs beitreten";
     :Eingabemaske wird angezeigt;
