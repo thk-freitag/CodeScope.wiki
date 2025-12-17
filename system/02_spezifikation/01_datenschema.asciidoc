@@ -17,7 +17,7 @@ skinparam class {
 }
 
 skinparam ranksep 60
-skinparam nodesep 40
+skinparam nodesep 60
 
 '==========================
 ' Klassen

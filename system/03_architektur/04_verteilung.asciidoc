@@ -18,7 +18,7 @@ artifact "CodeScope_Desktop.jar" <<Executable JAR>> {
   component "SharedModule" as SM_Desktop
 }
 
-artifact "CloudFunctions.zip" <<Cloud Functions>> {
+artifact "CloudFunctions" <<Node.js Bundle>> {
   component "AnalyseBackend"
   component "KI-Integration"
   component "StorageTriggers"
@@ -31,8 +31,7 @@ artifact "kriterienkataloge/*.txt" <<Data Files>> {
 }
 
 "CodeScope_Android.apk" ..> "firebase-config.json" : nutzt
-"CodeScope_Desktop.jar" ..> "firebase-config.json" : nutzt
-"CloudFunctions.zip" ..> "firebase-config.json" : nutzt
+"CloudFunctions.zip" ..> "firebase-config.json" : stellt bereit
 @enduml
 ----
 
@@ -57,27 +56,26 @@ artifact "kriterienkataloge/*.txt" <<Data Files>> {
 ==== CloudFunctions.zip
 * *Typ:* Serverless Cloud Functions Bundle
 * *Enthaltene Komponenten:* 
-  - `/analyze` - HTTP-Endpunkt für Einzelanalysen
-  - `/batchAnalyze` - HTTP-Endpunkt für Batch-Analysen
-  - `onUploadTrigger` - Storage-Event-Handler
-  - `analyzeWithGemini` - KI-Integrationslogik
-  - `validateCatalog` - Kriterienkatalog-Validierung
+** `/analyseCode` - Eine zentrale Callable Cloud Function.
+*** Funktion: Authentifizierungsprüfung, Laden des Projekt-ZIPs aus dem Storage, In-Memory-Entpacken, Filtern der Dateitypen (Polyglot Support), Prompt-Engineering, Kommunikation mit Google Gemini 2.0 Flash, Speichern der Ergebnisse in Firestore.
+** `/batchAnalyze` - HTTP-Endpunkt für Batch-Analysen
+** `Gemini Integration` -  Nutzung des @google/generative-ai SDKs.
 * *Größe:* ca. 5-10 MB
 * *Verteilung:* Firebase CLI Deployment
 * *Zielplattform:* Google Cloud Platform (Node.js 20 Runtime)
 * *Format:* ZIP-Archiv mit Node.js-Code und package.json
 
-==== firebase-config.json
+==== google-services.json
 * *Typ:* Konfigurationsdatei
 * *Inhalt:* Firebase-Projektkonfiguration (API-Keys, Project-ID, Storage-Buckets)
 * *Größe:* ca. 2-5 KB
-* *Verteilung:* Eingebettet in Android/Desktop-Apps während Build-Zeit
+* *Verteilung:* Wird während der Build-Zeit fest in die Android-App einkompiliert.
 * *Format:* JSON
 
 ==== kriterienkataloge/*.txt
-* *Typ:* Daten-Dateien
+* *Typ:* Logische Definition / Parameter
 * *Inhalt:* Vordefinierte Kriterienkataloge (z.B. "SE-Praktikum", "Code-Review-Standards")
-* *Speicherort:* Firebase Storage unter `/catalogs/system/`
+* *Speicherort:* Firebase Storage unter `/catalogs`
 * *Format:* Plain Text (UTF-8)
 
 == [[sec:datenverteilung]] Daten-Verteilung
@@ -242,7 +240,7 @@ cloud "Google Cloud Platform" <<Cloud Provider>> {
 . *Projekt wählen:* `firebase use codescope-prod`
 . *Deployment:*
   - Alle Functions: `firebase deploy --only functions`
-  - Einzelne Function: `firebase deploy --only functions:analyze`
+  - Einzelne Function: `firebase deploy --only functions:analyseCode`
 . *Environment Variables setzen:*   
 
 [source,bash]
@@ -254,7 +252,7 @@ firebase functions:config:set gemini.api_key="YOUR_API_KEY"
 
 [source,bash]
 ----
-firebase functions:rollback analyze --region=europe-west1
+firebase functions:rollback analyseCode --region=europe-west3
 ----
 
 . *Monitoring:* Firebase Console → Functions → Logs
@@ -338,31 +336,31 @@ service firebase.storage {
 
 |Benutzerprofile, Rollen
 |Firestore Collection `users`
-|Firebase Firestore (europe-west1)
+|Firebase Firestore (europe-west3)
 
 |Kursdaten, Mitgliedschaften
 |Firestore Collection `courses`
-|Firebase Firestore (europe-west1)
+|Firebase Firestore (europe-west3)
 
 |Projektmetadaten
 |Firestore Collection `projects`
-|Firebase Firestore (europe-west1)
+|Firebase Firestore (europe-west3)
 
 |Quellcode-ZIP-Archive
 |Storage `/uploads/{userId}/{projectId}/`
-|Firebase Storage (europe-west1)
+|Firebase Storage (europe-west3)
 
 |Kriterienkatalog-Metadaten
 |Firestore Collection `catalogs`
-|Firebase Firestore (europe-west1)
+|Firebase Firestore (europe-west3)
 
 |Kriterienkatalog-Textdateien
 |Storage `/catalogs/{userId}/` oder `/catalogs/system/`
-|Firebase Storage (europe-west1)
+|Firebase Storage (europe-west3)
 
 |Analyseergebnisse
 |Firestore Collection `analysis`
-|Firebase Firestore (europe-west1)
+|Firebase Firestore (europe-west3)
 
 |Authentifizierungs-Tokens
 |Firebase Authentication
@@ -370,15 +368,15 @@ service firebase.storage {
 
 |Serverless-Code
 |Cloud Functions
-|Google Cloud Functions (europe-west1)
+|Google Cloud Functions (europe-west3)
 
 |API-Schlüssel, Secrets
 |Cloud Functions Environment Config
-|Google Secret Manager (europe-west1)
+|Google Secret Manager (europe-west3)
 
 |System-Logs
 |Cloud Logging
-|Google Cloud Logging (europe-west1)
+|Google Cloud Logging (europe-west3)
 |===
 
 === Deployment-Checkliste (Produktiv-Release)
@@ -400,7 +398,7 @@ service firebase.storage {
 - *Cloud Functions:* Automatische Skalierung durch Firebase (0 bis 1000+ gleichzeitige Instanzen)
 - *Firestore:* Automatische Skalierung (bis 1 Million gleichzeitige Verbindungen)
 - *Storage:* Unbegrenzte Skalierung (Pay-as-you-go)
-- *Kostenoptimierung:* Firebase Spark Plan (Free Tier) für Entwicklung
+- *Kostenoptimierung:* Firebase Spark Plan (Free Tier) für Entwicklung & Blaze Plan (kostenpflichtig) für Firebase Functions (kostenpflichtig, kostenloses Testkontingent)
 
 
 === Monitoring und Wartung
