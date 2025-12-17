@@ -651,6 +651,7 @@ activate AnalyseCtrl
 note right of AnalyseCtrl: 1. Analyse laden
 AnalyseCtrl -> AnalyseMgmt: loadAnalysis(analyseId)
 activate AnalyseMgmt
+
 AnalyseMgmt -> Firestore: getDocument("analysis/{id}")
 activate Firestore
 Firestore -> FirestoreDB: READ
@@ -659,12 +660,14 @@ FirestoreDB --> Firestore: Data
 deactivate FirestoreDB
 Firestore --> AnalyseMgmt: AnalysisResult
 deactivate Firestore
+
 AnalyseMgmt --> AnalyseCtrl: AnalysisResult
 deactivate AnalyseMgmt
 
 note right of AnalyseCtrl: 2. Projekt für Berechtigungs-Check laden
 AnalyseCtrl -> ProjektMgmt: findById(projectId)
 activate ProjektMgmt
+
 ProjektMgmt -> Firestore: getDocument("projects/{id}")
 activate Firestore
 Firestore --> ProjektMgmt: Project
@@ -708,6 +711,7 @@ end
 deactivate AnalyseCtrl
 deactivate UI
 @enduml
+
 
 
 *Beschreibung:*
