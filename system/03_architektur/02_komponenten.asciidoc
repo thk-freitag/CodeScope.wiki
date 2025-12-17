@@ -1,7 +1,6 @@
 [[sec:komponenten]]
 = [[sec:komponenten]] Komponenten
 
-NOTE: Beschreiben Sie in diesem Abschnitt die einzelnen, *inneren* Komponenten Ihres Systems, das im link:01_kontext#fig:kontextdiagramm[Kontextdiagramm] noch durch eine einzelne Komponente repräsentiert wurde.
 ////
 Komponente:
 Presentation Layer:
@@ -66,15 +65,15 @@ package logic {
     interface ILoginSteuerung
     LoginSteuerung - ILoginSteuerung
 
-    component KISteuerung <<service>> <<optional>>
+    component KISteuerung <<service>>
     interface IKISteuerung
     KISteuerung - IKISteuerung
 
-    component StudentKursSteuerung <<service>> <<optional>>
+    component StudentKursSteuerung <<service>>
     interface IStudentKursSteuerung
     StudentKursSteuerung - IStudentKursSteuerung
 
-    component DozentKursSteuerung <<service>> <<optional>>
+    component DozentKursSteuerung <<service>>
     interface IDozentKursSteuerung
     DozentKursSteuerung - IDozentKursSteuerung
 
@@ -149,13 +148,6 @@ ProjektVerwaltung .> IFirestoreClient : uses
 BenutzerVerwaltung .> IFirestoreClient : uses
 KriterienKatalogVerwaltung .> IFirestoreClient : uses
 AnalyseVerwaltung .> IFirestoreClient : uses
-
-note top
-  Implementierung: alle <<service>> und <<crud>> Komponenten
-  im `shared`-Modul (Kotlin Multiplatform).
-  <<client>>-Komponenten kapseln Firebase/REST/Auth.
-  Optionale Komponenten: KISteuerung, StudentKursSteuerung, DozentKursSteuerung.
-end note
 
 ' Layout/Hilfs-Verbindungen
 DesktopAppUI -[hidden]-> SharedUI
