@@ -1,8 +1,6 @@
 [[sec:laufzeitsicht]]
 = [[sec:laufzeitsicht]] Laufzeitsicht
 
-NOTE: Schildern Sie in diesem Abschnitt typische Abläufe zur Laufzeit Ihres Systems. Verwenden Sie hierzu beispielsweise UML-Sequenzdiagramme oder UML-Aktivitätsdiagramme. Achten Sie darauf, dass der Zusammenhang zum link:02_komponenten#fig:komponenten[Komponentendiagramm] klar ist. Bei Sequenzdiagrammen sollten z.B. die Lifelines nach den Komponenten aus dem link:01_kontext#fig:kontext[Kontextdiagramm] und dem link:02_komponenten#fig:komponenten[Komponentendiagramm] benannt sein. 
-
 
 In diesem Abschnitt werden typische Abläufe zur Laufzeit des CodeScope-Systems dargestellt. Die Sequenzdiagramme zeigen die Interaktionen zwischen den Komponenten aus dem Komponentendiagramm (<<sec:komponenten, Kapitel 3.2>>) und dem Kontextdiagramm (<<sec:kontext, Kapitel 3.1>>). Die Lifelines der Diagramme entsprechen den definierten Komponenten und externen Systemen.
 
