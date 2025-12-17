@@ -143,7 +143,7 @@ Im Folgenden werden die wichtigsten von CodeScope_WebAPI bereitgestellten Cloud-
 
 | `/analyze`
 | POST
-| `projectId`, `catalogId`, `sourceZipRef`, `catalogTxtRef`
+| `projectId`, `catalogId`, `modelId`
 | Startet eine Analyse und gibt `analysisId` + Status zurück.
 
 | `/analysis/{id}`
@@ -174,8 +174,7 @@ Startet eine Codeanalyse für ein bestimmtes Projekt unter Verwendung eines Krit
 {
   "projectId": "12345",
   "catalogId": "katalog_01",
-  "sourceZipRef": "uploads/user123/project123/source.zip",
-  "catalogTxtRef": "catalogs/user123/katalog_01.txt"
+  "modelId": "model_01"
 }
 ----
 
@@ -183,7 +182,8 @@ Startet eine Codeanalyse für ein bestimmtes Projekt unter Verwendung eines Krit
 ----
 {
   "analysisId": "a_67890",
-  "status": "queued"
+  "message": "Analyse gestartet",
+  "status": "PENDING"
 }
 ----
 
