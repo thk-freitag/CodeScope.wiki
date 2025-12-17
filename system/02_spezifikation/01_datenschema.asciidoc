@@ -7,7 +7,7 @@
 ----
 
 @startuml
-title Klassendiagramm - CodeScope
+title Datenschema - CodeScope
 
 skinparam classAttributeIconSize 0
 skinparam shadowing false
@@ -17,9 +17,7 @@ skinparam class {
 }
 
 skinparam ranksep 60
-' Vergrößert den VERTIKALEN Abstand
 skinparam nodesep 40
-' Vergrößert den HORIZONTALEN Abstand
 
 '==========================
 ' Klassen
@@ -104,19 +102,27 @@ class FeedbackItem {
 
 
 '==========================
-' Beziehungen
+' Beziehungen (fachlich, NoSQL-gerecht)
 '==========================
 
-User "1" --> "0..*" Project : besitzt >
-User "1" --> "0..*" Course : leitet (Dozent) >
-User "0..*" --> "0..*" Course : ist Mitglied (Student) >
-Course "0..*" --> "0..*" CriteriaCatalog : teilt >
-Project "1" --> "0..*" AnalysisResult : hat >
-AnalysisResult "*" --> "1" CriteriaCatalog : basiert auf >
-CriteriaCatalog "1" --> "1" User : erstelltVon >
+' Besitz / Verantwortlichkeit
+Project "0..*" --> "1" User : ownerId
+Course "0..*" --> "1" User : lecturerId
+CriteriaCatalog "0..*" --> "1" User : ownerId
 
-' Composition: AnalysisResult enthält FeedbackItems (optional, 0..*)
-AnalysisResult "1" *-- "0..*" FeedbackItem : feedback >
+' Mitgliedschaften (N:M über ID-Listen)
+Course "0..*" --> "0..*" User : memberIds
+
+' Teilen von Katalogen über Kurse
+Course "0..*" -- "0..*" CriteriaCatalog : sharedCatalogIds
+
+' Projekte und Analysen (zeitliche Entkopplung)
+Project "1" --> "0..*" AnalysisResult : projectId
+AnalysisResult "*" --> "1" CriteriaCatalog : criteriaCatalogId
+AnalysisResult "0..*" --> "1" User : userId
+
+' Eingebettete Struktur (Dokument-Unterstruktur)
+AnalysisResult "1" *-- "0..*" FeedbackItem : feedback
 
 @enduml
 
