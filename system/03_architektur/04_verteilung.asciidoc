@@ -31,7 +31,7 @@ artifact "kriterienkataloge/*.txt" <<Data Files>> {
 }
 
 "CodeScope_Android.apk" ..> "firebase-config.json" : nutzt
-"CloudFunctions.zip" ..> "firebase-config.json" : stellt bereit
+"CloudFunctions" ..> "firebase-config.json" : stellt bereit
 @enduml
 ----
 

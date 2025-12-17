@@ -17,17 +17,24 @@ skinparam boxPadding 10
 
 actor Benutzer
 
-box "CodeScope Client (Intern)" #LightBlue
-    participant "SharedUI" as UI
-    participant "LoginSteuerung" as LoginCtrl
-    participant "AuthProvider" as Auth
-    participant "BenutzerVerwaltung" as BenutzerMgmt
-    participant "FirestoreClient" as Firestore
+box "UI Layer" #LightBlue
+    participant "LoginScreen" as UI
 end box
 
-box "Google Cloud / Firebase (Extern)" #LightGray
-    database "Firebase Authentication" as FirebaseAuth
-    database "Firebase Firestore" as FirestoreDB
+box "Logic Layer" #E6F2FF
+    participant "LoginSteuerung" as LoginCtrl
+end box
+
+box "Data Layer" #F5F5F5
+    participant "AuthProviderImpl" as Auth
+    participant "BenutzerVerwaltungImpl" as BenutzerMgmt
+    participant "FirestoreClientImpl" as Firestore
+    participant "GoogleAuth" as GAuthWrapper
+end box
+
+box "External Services" #LightGray
+    database "Firebase Auth" as FirebaseAuth
+    database "Firestore DB" as FirestoreDB
 end box
 
 Benutzer -> UI: Klick "Mit Google anmelden"
@@ -39,55 +46,70 @@ activate LoginCtrl
 LoginCtrl -> Auth: signInWithGoogle()
 activate Auth
 
-Auth -> FirebaseAuth: OAuth2 Flow (Google Sign-In)
+Auth -> GAuthWrapper: getGoogleIdToken()
+activate GAuthWrapper
+GAuthWrapper --> Auth: GoogleAuthCredential
+deactivate GAuthWrapper
+
+Auth -> FirebaseAuth: signInWithCredential(credential)
 activate FirebaseAuth
-FirebaseAuth --> Auth: AuthResult (userId, token)
+FirebaseAuth --> Auth: FirebaseUser
 deactivate FirebaseAuth
 
-Auth --> LoginCtrl: AuthUser(userId)
-deactivate Auth
+note right of Auth: Private Methode:\nupdateTokenOnServer(user)
 
-note right of LoginCtrl: Nach technischem Login:\nLaden der fachlichen Rolle
-
-LoginCtrl -> BenutzerMgmt: getUserProfile(userId)
-activate BenutzerMgmt
-
-BenutzerMgmt -> Firestore: getDocument("users", userId)
+Auth -> Firestore: getDocument("users/{uid}")
 activate Firestore
+Firestore -> FirestoreDB: Read
+FirestoreDB --> Firestore: Result
+Firestore --> Auth: User? (Existierend oder null)
+deactivate Firestore
 
-Firestore -> FirestoreDB: Query Benutzerprofil
-activate FirestoreDB
-
-alt Benutzerprofil existiert
-    FirestoreDB --> Firestore: Benutzer-Dokument
-    Firestore --> BenutzerMgmt: Benutzer(id, rolle)
-else Erstmaliger Login (Registrierung)
-    FirestoreDB --> Firestore: null
-    Firestore --> BenutzerMgmt: null
-    BenutzerMgmt -> Firestore: createDocument("users", neuBenutzer)
-    Firestore -> FirestoreDB: Speichere neues Profil
-    FirestoreDB --> Firestore: success
-    Firestore --> BenutzerMgmt: Benutzer(id, rolle=STUDENT)
+alt User existiert nicht (null)
+    note right of Auth: Fallback auf Rolle STUDENT
+else User existiert
+    note right of Auth: Bestehende Rolle übernehmen
 end
 
-deactivate FirestoreDB
+Auth -> Firestore: setDocument("users/{uid}", user)
+activate Firestore
+Firestore -> FirestoreDB: Write / Merge
+FirestoreDB --> Firestore: Success
+Firestore --> Auth: Result<Unit>
 deactivate Firestore
+
+Auth -> Firestore: getDocument("users/{uid}")
+activate Firestore
+Firestore -> FirestoreDB: Read (Bestätigung)
+FirestoreDB --> Firestore: User Data
+Firestore --> Auth: User Object
+deactivate Firestore
+
+Auth --> LoginCtrl: Result<User>
+deactivate Auth
+
+note right of LoginCtrl: Redundante Prüfung / Laden über Repository
+
+LoginCtrl -> BenutzerMgmt: loadUser(userId)
+activate BenutzerMgmt
+
+BenutzerMgmt -> Firestore: getDocument("users/{uid}")
+activate Firestore
+Firestore -> FirestoreDB: Read
+FirestoreDB --> Firestore: User Data
+Firestore --> BenutzerMgmt: User Object
+deactivate Firestore
+
+BenutzerMgmt --> LoginCtrl: Result<User>
 deactivate BenutzerMgmt
 
-BenutzerMgmt --> LoginCtrl: Benutzerprofil
+LoginCtrl --> UI: Result<User>
 deactivate LoginCtrl
 
-LoginCtrl --> UI: LoginErfolgreich(benutzer)
-deactivate LoginCtrl
-
-note right of UI: UI-Routing basierend auf Rolle
-
-alt Rolle == ADMIN
-    UI -> Benutzer: Zeige Admin-Dashboard
-else Rolle == DOZENT
-    UI -> Benutzer: Zeige Dozenten-Dashboard
-else Rolle == STUDENT
-    UI -> Benutzer: Zeige Studenten-Dashboard (Standard)
+alt Login erfolgreich
+    UI -> Benutzer: Navigation zum Dashboard
+else Login fehlgeschlagen
+    UI -> Benutzer: Fehlermeldung anzeigen
 end
 
 deactivate UI
@@ -96,9 +118,14 @@ deactivate UI
 ----
 
 *Beschreibung:*
-Der Anmeldevorgang wird durch den Benutzer in der `SharedUI` initiiert. Zunächst führt der AuthProvider die rein technische Authentifizierung über Firebase Authentication (Google OAuth2) durch. Sobald die Identität bestätigt ist, fragt die `BenutzerVerwaltung` das fachliche Benutzerprofil (inklusive der Rolle) aus der Firestore-Datenbank ab. Handelt es sich um einen neuen Benutzer ohne Profil, wird automatisch ein neuer Datensatz mit der Rolle STUDENT angelegt.
+Der Anmeldevorgang wird durch den Benutzer in der `UI` initiiert. Die LoginSteuerung delegiert den Aufruf an den `AuthProvider`. Dieser führt zunächst die technische Authentifizierung über Firebase Authentication (Google OAuth2) durch.
 
-Abschließend wertet die UI das zurückgegebene Benutzerobjekt aus. Anhand der darin enthaltenen Rolle entscheidet die Anwendung, ob das Dashboard für Studenten, die erweiterte Ansicht für Dozenten oder die Administrationsoberfläche geladen wird.
+Im selben Schritt stellt der `AuthProvider` sicher, dass ein korrespondierendes Benutzerprofil in der Firestore-Datenbank existiert:
+
+* Existiert der Benutzer noch nicht, wird er automatisch mit der Rolle `STUDENT` angelegt.
+* Existiert er bereits, werden die Basisdaten (z. B. Name, E-Mail) aktualisiert.
+
+Anschließend lädt die `LoginSteuerung` über die `BenutzerVerwaltung` das nun sicher vorhandene Profil aus der Datenbank, um die aktuelle Rolle zu erhalten. Abschließend wertet die UI das zurückgegebene Benutzerobjekt aus und routet je nach Rolle (Student, Dozent, Admin) auf das entsprechende Dashboard.
 
 ---
 
@@ -110,80 +137,106 @@ Dieser Ablauf zeigt, wie ein Benutzer ein Quellcode-Projekt hochlädt.
 [plantuml, upload-project-sequence, svg]
 ----
 @startuml
-skinparam sequenceMessageAlign center
+skinparam sequenceMessageAlign center 
 skinparam boxPadding 10
 
 actor Student
 
-box "CodeScope Client (Intern)" #LightBlue
-    participant "SharedUI" as UI
-    participant "ProjektSteuerung" as ProjektCtrl
-    participant "ProjektVerwaltung" as ProjektMgmt
-    participant "FirestoreClient" as Firestore
+box "UI Layer" #LightBlue 
+    participant "ProjectUploadScreen" as UI 
 end box
 
-box "Google Cloud / Firebase (Extern)" #LightGray
-    database "Firebase Storage" as Storage
-    database "Firebase Firestore" as FirestoreDB
+box "Logic Layer" #E6F2FF 
+    participant "ProjektSteuerung" as ProjektCtrl 
+    participant "ProjektStorage" as StorageLogic 
 end box
 
-Student -> UI: Wählt Ordner oder ZIP-Datei
+box "Data Layer" #F5F5F5 
+    participant "FirebaseStorageClient" as StorageClient 
+    participant "ProjektVerwaltung" as ProjektRepo 
+    participant "FirestoreClient" as FirestoreClient 
+end box
+
+box "External Services" #LightGray 
+    database "Firebase Storage" as CloudStorage 
+    database "Firebase Firestore" as CloudDB 
+end box
+
+Student -> UI: Klick "Hochladen" 
 activate UI
 
-UI -> ProjektCtrl: uploadProjekt(dateien, kursId)
+note right of UI: readFileBytes()\nLiest Datei in ByteArray
+
+UI -> ProjektCtrl: uploadProject(name, ownerId, zipData) 
 activate ProjektCtrl
 
-note right of ProjektCtrl: Validierung (z.B. Größe < 50MB)\n& Erstellung ZIP-Archiv
+note right of ProjektCtrl: 1. Validierung\n(Input prüfen)
 
 alt Validierung erfolgreich
-    ProjektCtrl -> ProjektMgmt: saveProjekt(metadata, zipStream)
-    activate ProjektMgmt
+    note right of ProjektCtrl: 2. ID-Generierung\n(PRJ-Random)
+    ProjektCtrl -> ProjektCtrl: generiereProjektId()
 
-    group Upload Prozess
-        ProjektMgmt -> Firestore: generateId("projects")
-        activate Firestore
-        Firestore --> ProjektMgmt: neueProjektId
-        deactivate Firestore
+    note right of ProjektCtrl: 3. Binärdaten hochladen
+    ProjektCtrl -> StorageLogic: uploadProjektQuellcode(id, zipData)
+    activate StorageLogic
 
-        note right of ProjektMgmt: 1. Binärdaten hochladen
-        ProjektMgmt -> Storage: PUT /uploads/{uid}/{projektId}.zip
-        activate Storage
-        Storage --> ProjektMgmt: Upload Success (StorageRef)
-        deactivate Storage
+    StorageLogic -> StorageClient: uploadFile("projects/{id}/source.zip", data)
+    activate StorageClient
+    StorageClient -> CloudStorage: putData(bytes)
+    activate CloudStorage
+    CloudStorage --> StorageClient: Success
+    deactivate CloudStorage
+    StorageClient --> StorageLogic: Result.success
+    deactivate StorageClient
 
-        note right of ProjektMgmt: 2. Metadaten speichern
-        ProjektMgmt -> Firestore: createDocument("projects", metadata)
-        activate Firestore
-        Firestore -> FirestoreDB: Speichere Projekt-Metadaten
-        activate FirestoreDB
-        FirestoreDB --> Firestore: Success
-        deactivate FirestoreDB
-        Firestore --> ProjektMgmt: Success
-        deactivate Firestore
-    end
+    StorageLogic --> ProjektCtrl: Result<storagePfad>
+    deactivate StorageLogic
 
-    ProjektMgmt --> ProjektCtrl: Projekt(id, status="UPLOADED")
-    deactivate ProjektMgmt
+    note right of ProjektCtrl: 4. Metadaten speichern
 
-    ProjektCtrl --> UI: UploadErfolgreich
+    note right of ProjektCtrl: Erstelle Project-Objekt\n(Status = UPLOADED)
+
+    ProjektCtrl -> ProjektRepo: save(project)
+    activate ProjektRepo
+
+    ProjektRepo -> FirestoreClient: setDocument("projects/{id}", project)
+    activate FirestoreClient
+    FirestoreClient -> CloudDB: SET Document
+    activate CloudDB
+    CloudDB --> FirestoreClient: Success
+    deactivate CloudDB
+    FirestoreClient --> ProjektRepo: Result.success
+    deactivate FirestoreClient
+
+    ProjektRepo --> ProjektCtrl: Result<Project>
+    deactivate ProjektRepo
+
+    ProjektCtrl --> UI: Result.success(project)
     deactivate ProjektCtrl
 
-    UI -> Student: Zeige Erfolgsmeldung & \naktualisiere Projektliste
+    UI -> Student: onUploadComplete()\n(Callback zur Navigation)
 
-else Validierung fehlgeschlagen
-    ProjektCtrl --> UI: Fehler (z.B. "Datei zu groß")
-    UI -> Student: Zeige Fehlermeldung
+else Validierung oder Upload fehlgeschlagen 
+    ProjektCtrl --> UI: Result.failure 
+    UI -> Student: Zeige Fehlermeldung 
 end
 
-deactivate UI
+deactivate UI 
 @enduml
+
 
 ----
 
 *Beschreibung:*
-Der Prozess beginnt, wenn der Student in der `SharedUI` einen lokalen Projektordner oder eine ZIP-Datei auswählt. Die `ProjektSteuerung` übernimmt die Validierung und Komprimierung der Daten.
+Der Prozess beginnt, wenn der Student in der `UI` einen lokalen Projektordner oder eine ZIP-Datei auswählt. Die `UI` liest die Datei ein und übergibt die Binärdaten an die ProjektSteuerung, welche die Validierung übernimmt.
 
-Anschließend übergibt die Steuerung die Daten an die `ProjektVerwaltung`. Aus Performance-Gründen und um Limits der Server-Laufzeitumgebung zu umgehen, wird der RestClient hier nicht verwendet. Stattdessen lädt die ProjektVerwaltung die Binärdaten mithilfe des Firebase SDKs direkt in den Firebase Storage. Erst nach erfolgreichem Upload werden die Referenzdaten (Pfad, Ersteller, Datum) in Firebase Firestore festgeschrieben. Dies stellt sicher, dass keine Datenbankeinträge für fehlgeschlagene Uploads entstehen.
+Anschließend orchestriert die `ProjektSteuerung` den Upload-Prozess in zwei getrennten Schritten:
+
+1. Zunächst werden die Binärdaten über die Komponente `ProjektStorage` (welche den Firebase Storage Client nutzt) direkt in den Firebase Storage hochgeladen.
+
+2. Erst nach erfolgreichem Upload und Erhalt des Speicherpfads erstellt die Steuerung das Fachobjekt und übergibt es an die `ProjektVerwaltung`. Diese speichert die Metadaten (Pfad, Ersteller, Datum) abschließend in Firebase Firestore.
+
+Durch diese Trennung in der Logikschicht wird sichergestellt, dass Datenbankeinträge ("Dangling References") nur dann entstehen, wenn der physische Datei-Upload zuvor erfolgreich abgeschlossen wurde.
 
 ---
 
@@ -200,72 +253,77 @@ skinparam boxPadding 10
 
 actor "Student / Dozent" as User
 
-box "CodeScope Client (Intern)" #LightBlue
-    participant "SharedUI" as UI
-    participant "AnalyseSteuerung" as AnalyseCtrl
-    participant "AnalyseVerwaltung" as AnalyseMgmt
-    participant "RestClient" as Rest
+box "UI Layer" #LightBlue
+    participant "AnalysisConfigScreen" as UI
 end box
 
-box "Google Cloud / Firebase (Extern)" #LightGray
-    database "Firebase Firestore" as FirestoreDB
-    participant "Cloud Functions\n(Backend)" as CF
-    database "Firebase Storage" as Storage
-    participant "Google Gemini API" as KI
+box "Logic Layer" #E6F2FF
+    participant "AnalyseSteuerung" as AnalyseCtrl
+end box
+
+box "Data Layer" #F5F5F5
+    participant "ProjektVerwaltung" as ProjektRepo
+    participant "RestClient" as Rest
+    participant "FirebaseFunctions" as FFClient
+end box
+
+box "External Services" #LightGray
+    participant "Cloud Function\n(analyseCode)" as CF
 end box
 
 User -> UI: Klick "Analyse starten"
 activate UI
 
-UI -> AnalyseCtrl: startAnalyse(projektId, katalogId)
+UI -> AnalyseCtrl: startAnalysis(projectId, catalogId, model)
 activate AnalyseCtrl
 
-note right of AnalyseCtrl: Parallelisierung: Listener starten\n& Job an den Server senden
+note right of AnalyseCtrl: 1. Validierung & Projekt laden
 
-par Listener registrieren (Observer Pattern)
-    AnalyseCtrl -> AnalyseMgmt: observeAnalyseErgebnis(analyseId)
-    activate AnalyseMgmt
-    AnalyseMgmt -> FirestoreDB: LISTEN /analysis/{id}
+AnalyseCtrl -> ProjektRepo: findById(projectId)
+activate ProjektRepo
+ProjektRepo --> AnalyseCtrl: Project (Status check)
+deactivate ProjektRepo
 
-    note right of AnalyseMgmt: Client wartet passiv auf\nDatenbank-Updates
+alt Projekt Status OK
 
-else Trigger senden (Fire-and-Forget)
-    AnalyseCtrl -> Rest: POST /analyze {ids...}
+    note right of AnalyseCtrl: 2. Backend Trigger (Wartet auf ID)
+
+    AnalyseCtrl -> Rest: requestAnalysis(projectId, catalogId, model)
     activate Rest
-    Rest -> CF: Trigger Analyse
+    
+    Rest -> FFClient: httpsCallable("analyseCode").call(data)
+    activate FFClient
+    
+    FFClient -> CF: HTTPS Request
     activate CF
-
-    CF --> Rest: 202 Accepted (Job accepted)
+    
+    note right of CF: Server führt Analyse durch\n(Gemini, Storage, Firestore)
+    
+    CF --> FFClient: Response { "analysisId": "..." }
     deactivate CF
-    Rest --> AnalyseCtrl: Request gesendet
+    
+    FFClient --> Rest: HttpsCallableResult
+    deactivate FFClient
+    
+    Rest --> AnalyseCtrl: Result.success(analysisId)
     deactivate Rest
+
+    note right of AnalyseCtrl: 3. Lokalen Status aktualisieren
+
+    AnalyseCtrl -> ProjektRepo: save(project.copy(status=RUNNING))
+    activate ProjektRepo
+    ProjektRepo --> AnalyseCtrl: Result.success
+    deactivate ProjektRepo
+
+    AnalyseCtrl --> UI: Result.success(analysisId)
+    
+    UI -> User: Zeige Snackbar\n"Analyse gestartet (ID: ...)"
+
+else Fehler (z.B. Analyse läuft bereits)
+    AnalyseCtrl --> UI: Result.failure
+    UI -> User: Zeige Fehlermeldung
 end
 
-note right of CF: Asynchrone Server-Verarbeitung
-
-CF -> Storage: Lade ZIP & Kriterienkatalog
-activate Storage
-Storage --> CF: Binärdaten & Text
-deactivate Storage
-
-CF -> CF: Prompt Engineering\n(Kontext + Code + Regeln zusammenbauen)
-
-CF -> KI: POST /generateContent
-activate KI
-KI --> CF: JSON (Score, Feedback, Feedback-Items)
-deactivate KI
-
-CF -> FirestoreDB: WRITE /analysis/{id}\n(Status="FINISHED", Result=JSON)
-activate FirestoreDB
-FirestoreDB --[#blue]> AnalyseMgmt: <<Push Update via Socket>>
-deactivate FirestoreDB
-
-deactivate CF
-
-AnalyseMgmt --> AnalyseCtrl: onResult(AnalyseErgebnis)
-deactivate AnalyseMgmt
-
-AnalyseCtrl --> UI: Ergebnis anzeigen
 deactivate AnalyseCtrl
 deactivate UI
 @enduml
@@ -273,13 +331,11 @@ deactivate UI
 ----
 
 *Beschreibung:*
-Der Benutzer stößt die Analyse über die UI an. Die `AnalyseSteuerung` führt daraufhin zwei Aktionen parallel aus:
+Der Benutzer stößt die Analyse über die UI an. Die `AnalyseSteuerung` prüft zunächst die Voraussetzungen (Validierung, Projektstatus) und verhindert, dass eine Analyse gestartet wird, wenn das Projekt bereits bearbeitet wird.
 
-    . Beobachtung: Über die `AnalyseVerwaltung` wird ein Realtime-Listener auf das (noch zu erstellende oder aktualisierende) Ergebnisdokument in Firestore registriert. Dies stellt sicher, dass der Client sofort informiert wird, sobald Ergebnisse vorliegen, ohne aktiv nachfragen zu müssen ("Polling" entfällt).
+Anschließend wird der Prozess synchron initiiert: Der `RestClient` sendet einen Request an die Cloud Function (`analyseCode`) und wartet auf deren Ausführung. Die Cloud Function übernimmt die gesamte Logik (Laden des Quellcodes, Kommunikation mit der Google Gemini API, Speichern des Ergebnisses in Firestore).
 
-    . Trigger: Über den `RestClient` wird ein HTTP-Request an die Cloud Functions gesendet. Dieser Request dient nur als "Startschuss" und kehrt sofort zurück (HTTP 202 Accepted), um die UI nicht zu blockieren.
-
-Die eigentliche Logik läuft server-seitig: Die Cloud Function lädt den Quellcode aus dem Storage, baut den Prompt für das Sprachmodell (Prompt Engineering) zusammen und sendet diesen an die Google Gemini API. Sobald die KI antwortet, schreibt die Cloud Function das Ergebnis in die Datenbank. Durch den aktiven Listener aktualisiert sich die UI des Clients automatisch.
+Erst nachdem das Backend die Analyse erfolgreich abgeschlossen und die generierte Analyse-ID zurückgegeben hat, setzt die `AnalyseSteuerung` den lokalen Projektstatus auf `ANALYSIS_RUNNING` und gibt die ID an die UI zurück. Die UI nutzt diese Rückgabe, um dem Benutzer den Erfolg zu bestätigen (Snackbar) und den Navigationsfluss zum Ergebnis zu steuern. Ein paralleles "Polling" oder vorzeitiges Registrieren von Listenern entfällt in diesem Schritt, da der Client auf die Fertigmeldung des Servers wartet.
 
 ---
 
