@@ -53,7 +53,7 @@ a|
 ----
 @startuml
 skinparam dpi 200
-scale 10
+scale 9
 Start
     :Dozent druckt auf "Kurs erstellen";
     :Eingabe maske wird angezeigt;
@@ -78,7 +78,7 @@ a|
 [[fig:Kurs_Beitreten_Aktivitatsdiagramm]]
 --------
 skinparam dpi 200
-scale 10
+scale 9
 Start
     :Student druckt auf "Kurs beitreten";
     :Eingabemaske wird angezeigt;
