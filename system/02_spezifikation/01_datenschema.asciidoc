@@ -31,9 +31,6 @@ class Benutzer {
   - email : String
   - rolle : Rolle
   - registriertAm : Date
-  + anmelden()
-  + abmelden()
-  + rolleZuweisen(rolle : Rolle)
 }
 
 enum Rolle {
@@ -54,9 +51,6 @@ class Projekt {
   - erstelltAm : Date
   - status : ProjektStatus
   - codePfad : String
-  + hochladen(datei : File)
-  + analysieren(katalog : Kriterienkatalog)
-  + feedbackAnzeigen()
 }
 
 enum BewertungsStatus {
@@ -79,9 +73,6 @@ class Kriterienkatalog {
   - beschreibung : String
   - letzteAenderung : Date
   - fragen : List<Kriterium>
-  + hinzufügen(k : Kriterium)
-  + entfernen(k : Kriterium)
-  + exportieren() : File
 }
 
 class Analyseergebnis {
@@ -92,8 +83,6 @@ class Analyseergebnis {
   - kiModellName : String
   - kiModellVersion : String
   - bewertungsStatus : BewertungsStatus
-  + speichern()
-  + löschen()
 }
 
 
