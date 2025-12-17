@@ -25,64 +25,74 @@ skinparam nodesep 40
 ' Klassen
 '==========================
 
-class Benutzer {
+class User {
   - id : String
   - name : String
   - email : String
-  - rolle : Rolle
-  - registriertAm : Date
+  - role : UserRole
 }
 
-enum Rolle {
+enum UserRole {
   ADMIN
-  DOZENT
+  LECTURER
   STUDENT
 }
 
-class Kurs {
-  - kursId: String
-  - kursname : String
+class Course {
+  - id : String
+  - name : String
+  - lecturerId : String
+  - memberIds : List<String>
+  - sharedCatalogIds : List<String>
 }
 
 class Projekt {
   - id : String
-  - titel : String
-  - beschreibung : String
-  - erstelltAm : Date
-  - status : ProjektStatus
-  - codePfad : String
+  - name : String
+  - ownerId : String
+  - sourceLocation : String
+  - status : ProjectStatus
 }
 
-enum BewertungsStatus {
-  IN_ORDNUNG
-  NICHT_IN_ORDNUNG
-  NACHBESSERUNG_ERFORDERLICH
-  OFFEN
+enum AnalysisStatus {
+  PENDING
+  RUNNING
+  FINISHED
+  FAILED
 }
 
-enum ProjektStatus {
-  HOCHGELADEN
-  IN_BEARBEITUNG
-  ANALYSIERT
-  BEWERTET
+enum ProjectStatus {
+  UPLOADED
+  ANALYSIS_RUNNING
+  ANALYSED
+  REVIEWED
 }
 
-class Kriterienkatalog {
+class CriteriaCatalog {
   - id : String
   - name : String
-  - beschreibung : String
-  - letzteAenderung : Date
-  - fragen : List<Kriterium>
+  - ownerId : String
+  - fileIds : List<String>
+  - lastUpdated : Long
 }
 
-class Analyseergebnis {
+class AnalysisResult {
   - id : String
-  - erstelltAm : Date
-  - bewertung : Float
-  - feedback : String
-  - kiModellName : String
-  - kiModellVersion : String
-  - bewertungsStatus : BewertungsStatus
+  - userId : String
+  - projectId : String
+  - criteriaCatalogId : String
+  - model: String
+  - status : AnalysisStatus
+  - score: Int?
+  - feedback: List<FeedbackItem>
+  - createdAt : Long
+  - updatedAt : Long
+}
+
+class FeedbackItem {
+  - criterion: String
+  - comment: String
+  - rating: Int
 }
 
 
@@ -90,13 +100,16 @@ class Analyseergebnis {
 ' Beziehungen
 '==========================
 
-Benutzer "1" --> "0..*" Projekt : besitzt >
-Benutzer "1" --> "0..*" Kurs : leitet (Dozent) >
-Benutzer "0..*" --> "0..*" Kurs : ist Mitglied (Student) >
-Kurs  "1" --> "0..*" Kriterienkatalog : teilt >
-Projekt "1" --> "0..*" Analyseergebnis : hat >
-Analyseergebnis "*" --> "1" Kriterienkatalog : basiert auf >
-Kriterienkatalog "1" --> "1" Benutzer : erstelltVon >
+User "1" --> "0..*" Project : besitzt >
+User "1" --> "0..*" Course : leitet (Dozent) >
+User "0..*" --> "0..*" Course : ist Mitglied (Student) >
+Course "0..*" --> "0..*" CriteriaCatalog : teilt >
+Project "1" --> "0..*" AnalysisResult : hat >
+AnalysisResult "*" --> "1" CriteriaCatalog : basiert auf >
+CriteriaCatalog "1" --> "1" User : erstelltVon >
+
+' Composition: AnalysisResult enthält FeedbackItems (optional, 0..*)
+AnalysisResult "1" *-- "0..*" FeedbackItem : feedback >
 
 @enduml
 
@@ -106,15 +119,14 @@ Das obige UML-Klassendiagramm spezifiziert das konzeptionelle Datenschema für d
 
 Die Zusammenhänge der Daten stellen sich wie folgt dar:
 
-* **Benutzer und Rolle:** Die zentrale Entität ist der **`Benutzer`** (<<sec:LD04, /LD04/>>), der über Firebase Authentication verwaltet wird. Jeder Benutzer besitzt genau eine **`Rolle`** (STUDENT, DOZENT, ADMIN), die seine Berechtigungen im System steuert (siehe <<sec:LF100, /LF100/>>).
+* **User und Role:** Die zentrale Entität ist der **`User`** (<<sec:LD04, /LD04/>>), der über Firebase Authentication verwaltet wird. Jeder User besitzt genau eine **`Role`** (STUDENT, LECTURER, ADMIN), die seine Berechtigungen im System steuert (siehe <<sec:LF100, /LF100/>>).
 
-* **Kursverwaltung:** Ein `Benutzer` mit der Rolle DOZENT kann beliebig viele **`Kurse`** (<<sec:LD05, /LD05/>>) leiten (<<sec:LF70, /LF70/>>). Studierende (`Benutzer`) können "0..\*" Kursen beitreten, was als N:M-Beziehung ("ist Mitglied") modelliert ist (<<sec:LF71, /LF71/>>). Wir nutzen dieses Enum-Rolle-Modell (statt einer Vererbungshierarchie), da es perfekt zu unserem serverlosen Stack (Firebase) und den Anwendungsfällen (insb. <<sec:LF100, /LF100/>>) passt. Die in <<sec:akteure, Kapitel 1.2 Akteure>> beschriebene Vererbung von Rechten (z.B. "Dozent kann alles, was Student kann") wird auf der Anwendungslogik-Ebene umgesetzt, nicht im Datenschema.
+* **Kursverwaltung:** Ein `User` mit der Rolle LECTURER kann beliebig viele **`Courses`** (<<sec:LD05, /LD05/>>) leiten (<<sec:LF70, /LF70/>>). Studierende (`User`) können "0..\*" Kursen beitreten, was als N:M-Beziehung ("ist Mitglied") modelliert ist (<<sec:LF71, /LF71/>>). Wir nutzen dieses Enum-Rolle-Modell (statt einer Vererbungshierarchie), da es perfekt zu unserem serverlosen Stack (Firebase) und den Anwendungsfällen (insb. <<sec:LF100, /LF100/>>) passt. Die in <<sec:akteure, Kapitel 1.2 Akteure>> beschriebene Vererbung von Rechten (z.B. "Dozent kann alles, was Student kann") wird auf der Anwendungslogik-Ebene umgesetzt, nicht im Datenschema.
 
-* **Kataloge:** Ein **`Kriterienkatalog`** (<<sec:LF20, /LF20/>>) wird von einem `Benutzer` hochgeladen ("erstelltVon") und kann über einen `Kurs` mit Studierenden geteilt werden (<<sec:LF22, /LF22/>>).
+* **Catalog:** Ein **`CriteriaCatalog`** (<<sec:LF20, /LF20/>>) wird von einem `User` hochgeladen ("erstelltVon") und kann über einen `Course` mit Studierenden geteilt werden (<<sec:LF22, /LF22/>>).
 
-* **Projekte und Analysen (Entkopplung):** Ein `Benutzer` kann beliebig viele **`Projekte`** (<<sec:LD01, /LD01/>>) besitzen. Ein `Projekt` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. <<sec:LC09, /LC09/>>).
-
-* **Nachvollziehbarkeit:** Um Flexibilität und Nachvollziehbarkeit (<<sec:LQ07, /LQ07/>>) zu gewährleisten, ist ein `Projekt` nicht direkt mit einem Katalog verknüpft. Stattdessen kann ein `Projekt` beliebig viele **`Analyseergebnisse`** (<<sec:LD03, /LD03/>>) haben. Jedes `Analyseergebnis` speichert:
-    1.  Einen Verweis auf den *exakten* `Kriterienkatalog`, der zur Analysezeit verwendet wurde ("basiert auf").
+* **Projekte und Analysen (Entkopplung):** Ein `User` kann beliebig viele **`Projekte`** (<<sec:LD01, /LD01/>>) besitzen. Ein `Projekt` ist hierbei ein Metadaten-Container, dessen `codePfad` auf die eigentliche Codedatei (z.B. ein ZIP-Archiv) im Firebase Storage verweist (vgl. <<sec:LC09, /LC09/>>).
+* **Nachvollziehbarkeit:** Um Flexibilität und Nachvollziehbarkeit (<<sec:LQ07, /LQ07/>>) zu gewährleisten, ist ein `Project` nicht direkt mit einem Katalog verknüpft. Stattdessen kann ein `Project` beliebig viele **`AnalysisResult`** (<<sec:LD03, /LD03/>>) haben. Jedes `AnalysisResult` speichert:
+    1.  Einen Verweis auf den *exakten* `CriteriaCatalog`, der zur Analysezeit verwendet wurde ("basiert auf").
     2.  Den Namen und die Version des verwendeten KI-Modells (`kiModellName`, `kiModellVersion`) als `String`.
     3.  Den manuellen Status durch den Dozenten (`BewertungsStatus`) als `Enum` (vgl. <<sec:LF90, /LF90/>>).
