@@ -1,32 +1,59 @@
 [[sec:akteure]]
-= [[sec:akteure]] Akteure
+= Akteure
 
-Es existieren folgende Akteure, die mit der Anwendung interagieren. Die Interaktion zwischen dem System und den Akteuren wird mittels der Kotlin Multiplatform-Anwendung (Desktop und Android) realisiert.
+Es existieren folgende Akteure, die mit der Anwendung interagieren. Die Interaktion zwischen
+dem System und den Akteuren wird über die Kotlin-Multiplatform-Anwendung realisiert, die
+sowohl als Desktop- als auch als Android-Anwendung zur Verfügung steht.
 
-*Admin*::  
-Administratoren verwalten und überwachen die gesamte Plattform. Sie besitzen die höchsten Zugriffsrechte im System und können sämtliche Funktionen von Dozenten nutzen.  
-+  
-Ihre Rolle ist notwendig, damit es im System einen zentralen Benutzer gibt, der **Rollen und Rechte verwalten** sowie Benutzer den entsprechenden Gruppen zuordnen kann – beispielsweise Studierende zu Dozenten. Dadurch wird sichergestellt, dass die Plattform **organisiert, sicher und konsistent** bleibt.  
-+  
-Admins greifen über eine **separate Administrationsoberfläche** auf erweiterte Systemfunktionen zu. Sie können Benutzerkonten bearbeiten oder löschen und Rollen ändern.  
-+  
-Darüber hinaus sind sie befugt, **KI-Modelle zu aktualisieren** sowie **Systemstatistiken und Protokolle einzusehen**, um die Stabilität und Sicherheit der Anwendung dauerhaft sicherzustellen.
+*Admin*::
+Administratoren verwalten und überwachen die Plattform auf Systemebene. Sie besitzen die
+höchsten Zugriffsrechte im System und können insbesondere Benutzerrollen (Student, Dozent,
+Admin) verwalten.
+
+Darüber hinaus verfügen Administratoren über ein eigenes Admin-Panel innerhalb der
+Anwendung. Dieses ermöglicht es, den aktuellen Systemzustand einzusehen, insbesondere den
+Verbindungsstatus zu zentralen externen Diensten wie der angebundenen KI-API sowie der
+Firebase-Datenbank.
+
+Durch diese Funktionen stellen Administratoren sicher, dass das System betriebsbereit ist
+und zentrale Abhängigkeiten korrekt funktionieren. Das Admin-Panel dient dabei der
+technischen Überwachung und nicht der inhaltlichen Bewertung von Projekten.
 
 *Dozent*::
-Akteure dieser Gruppe nutzen die Desktop-Anwendung als Administrations-GUI. Sie können automatisierte Überprüfungen ganzer Software-Projekte auf Basis eines vordefinierten, detaillierten Kriterienkatalogs durch die KI durchführen lassen. Dazu können die Akteuere auch ganze Abgabeordner (z. B. aller Projektgruppen eines Praktikums) hochladen um eine Vielzahl an Projekten zu bewerten. Nach der Analyse können sie die Ergebnisse bzw. Bemerkungen von ihrem jeweiligen Kurs einsehen, den Status (z. B. "in Ordnung" / "nicht in Ordnung") setzen und Feedback für die Studierenden hinterlegen.
-+
-Über die Android-App können Dozenten die Ergebnisse und den Status aller Abgaben mobil einsehen, um diese beispielsweise während eines Praktikumstermins direkt mit den Studierenden zu besprechen.
+Akteure dieser Gruppe nutzen primär die Desktop-Anwendung zur Verwaltung und Bewertung von
+studentischen Software-Projekten. Sie können automatisierte Analysen einzelner oder
+mehrerer Projekte auf Basis eines vordefinierten Kriterienkatalogs durch die KI starten.
+
+Hierbei besteht die Möglichkeit, mehrere Projekte im Rahmen einer Batch-Analyse
+nacheinander analysieren zu lassen, um den Korrekturaufwand zu reduzieren. Nach Abschluss
+der Analysen können Dozenten die Ergebnisse einsehen, kommentieren, einen Bewertungsstatus
+(z. B. „in Ordnung“ / „nicht in Ordnung“) festlegen und Feedback für Studierende
+hinterlegen.
+
+Über die Android-Anwendung können Dozenten Analyseergebnisse und Statusinformationen auch
+mobil einsehen, um diese beispielsweise während eines Praktikumstermins mit Studierenden
+zu besprechen.
 
 *Student*::
-Studierende nutzen die Desktop-Anwendung, um ihre eigenen Softwareprojekte (z. B. von GitLab oder lokal) hochzuladen und mit einem eigenen oder einem vorgegebenen Kriterienkatalog von der KI überprüfen zu lassen. Sie erhalten direktes Feedback und Verbesserungsvorschläge zum Code, welcher nur vom Studierenden selbst eingesehen werden kann.
-+
-Zudem können Studierende in der Android-App (oder Desktop-App) das finale Ergebnis ihrer Abgabe  inklusive des Status (bestanden/nicht bestanden) und das Feedback einsehen, sobald diese vom Dozenten bewertet wurde.
+Studierende nutzen die Desktop-Anwendung, um eigene Softwareprojekte (z. B. aus einem
+Git-Repository oder lokal) hochzuladen und mit einem eigenen oder vorgegebenen
+Kriterienkatalog analysieren zu lassen. Sie erhalten automatisiertes Feedback und
+Verbesserungsvorschläge zum Code, die ausschließlich für sie selbst einsehbar sind.
 
-*KI*::  
-Die Künstliche Intelligenz (KI) bildet das technische Kernsystem der Plattform und fungiert als automatisierter Akteur. Sie analysiert und bewertet den eingereichten Quellcode anhand eines oder mehreren vordefinierten Kriterienkatalogs.  
-+  
-Die KI führt **Code-Analysen** sowohl syntaktisch (z. B. Formatierung, Struktur, Code-Smells) als auch semantisch (z. B. Logik, Funktionalität, Effizienz) durch. Auf dieser Grundlage erstellt sie **Feedback und Verbesserungsvorschläge**, die den Studierenden und Dozenten zur Verfügung gestellt werden.  
-+  
-Dozenten können mithilfe der KI automatisierte **Projektbewertungen** für einzelne oder mehrere Abgaben (Batch-Analysen) initiieren. Studierende können hingegen gezielte **Einzelprüfungen** ihrer Projekte durchführen lassen, um vor der finalen Abgabe Verbesserungspotenzial zu erkennen.  
-+  
-Die KI kommuniziert über eine API-Schnittstelle mit der Kotlin-Multiplattform-Anwendung.
+Zusätzlich können Studierende sowohl über die Desktop- als auch über die Android-Anwendung
+das finale Ergebnis ihrer Abgabe inklusive Status (z. B. bestanden / nicht bestanden) und
+das Feedback des Dozenten einsehen, sobald die Bewertung freigegeben wurde.
+
+*KI*::
+Die Künstliche Intelligenz (KI) bildet das technische Kernsystem der Plattform und fungiert
+als automatisierter Akteur. Sie analysiert und bewertet den eingereichten Quellcode anhand
+eines oder mehrerer vordefinierter Kriterienkataloge.
+
+Die KI führt Code-Analysen sowohl auf syntaktischer Ebene (z. B. Formatierung, Struktur,
+Code-Smells) als auch auf semantischer Ebene (z. B. Logik, Funktionalität, Effizienz) durch.
+Auf dieser Grundlage erstellt sie Feedback und Verbesserungsvorschläge, die den
+Studierenden und Dozenten zur Verfügung gestellt werden.
+
+Die Anbindung der KI erfolgt serverseitig über Firebase Cloud Functions, welche als
+Vermittlungsschicht zwischen der Kotlin-Multiplattform-Anwendung und der externen
+KI-API dienen.
