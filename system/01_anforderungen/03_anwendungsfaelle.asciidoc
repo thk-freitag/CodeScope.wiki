@@ -36,7 +36,7 @@ rectangle CodeScope {
     usecase (/LF100/ Rollen vergeben) as LF100
     usecase (/LF110/ Quellcodeanalyse durchführen) as LF110
 }
-Dozent <|-- Admin
+Student <|-- Admin
 Student <|-l- Dozent
 
 Student --> LF10
@@ -81,7 +81,7 @@ Beschreibung:: Der Benutzer wählt über die Desktop-Anwendung eine Quelle für 
 [horizontal]
 Priorität:: Muss
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer wählt einen vorhandenen Kriterienkatalog aus der Liste aus oder lädt eine neue Katalogdatei (Format: TXT, JSON/YAML, ggf. PDF) für die Analyse hoch.
+Beschreibung:: Der Benutzer wählt einen vorhandenen Kriterienkatalog aus der Liste aus oder lädt eine neue Katalogdatei (Format: TXT oder JSON) für die Analyse hoch.
 
 [[sec:LF21]]
 == [[sec:LF21]] /LF21/ Kriterienkataloge Anzeigen
@@ -105,7 +105,7 @@ Beschreibung:: Dozenten können einen von ihm verwalteten Kriterienkatalog (sieh
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen; Gewichtungen anpassen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen (/LF22/) zur Verfügung.
+Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen (/LF22/) zur Verfügung.
 
 [[sec:LF30]]
 == [[sec:LF30]] /LF30/ Quellcodeanalyse starten
@@ -177,7 +177,7 @@ Beschreibung:: Dozenten können einen neuen Kurs erstellen (z.B. "SYP WS25/26").
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Studierende können einem vom Dozenten erstellten Kurs beitreten, durch Eingabe des Kurs ID. Nach dem Beitritt erhalten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierendenkursansicht(/LF75/).
+Beschreibung:: Studierende können einen vom Dozenten erstellten Kurs beitreten. Nach dem Beitritt erhalten die Studierenden Zugriff auf geteilte Kriterienkataloge (/LF21/) und die Studierendenkursansicht(/LF75/).
 
 [[sec:LF72]]
 == [[sec:LF72]] /LF72/ Dozenten Kursansicht anzeigen
@@ -188,27 +188,27 @@ Akteur:: Dozent
 Beschreibung:: Dozenten können alle Studierende, die in ihrem Kurs sind, sehen und verwalten. Sie können außerdem für jeden Studierenden alle Analysen anzeigen lassen, die der Dozent an ihn gesendet hat.
 
 [[sec:LF73]]
-== [[sec:LF73]] /LF73/ Kursmitlied entfernen
+== [[sec:LF73]] /LF73/ Kursmitglied entfernen
 
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Dozenten können über die Kursansicht (/LF72/) Studierende aus dem Kurs enfernen.
+Beschreibung:: Dozenten können über die Kursansicht (/LF72/) Studierende aus dem Kurs entfernen.
 
 [[sec:LF74]]
-== [[sec:LF74]] /LF74/ Kursmitliedschaft beenden
+== [[sec:LF74]] /LF74/ Kursmitgliedschaft beenden
 
 [horizontal]
 Priorität:: Optional
 Akteur:: Dozent
-Beschreibung:: Studenten können ein Kurs, in dem sie sind, verlassen, indem sie den Button im Studentenkuransicht (/LF75/) klicken.
+Beschreibung:: Studenten können ein Kurs, in dem sie sind, verlassen, indem sie den Button im Studentenkursansicht (/LF75/) klicken.
 
 [[sec:LF75]]
 == [[sec:LF75]] /LF75/ Studentenkursansicht anzeigen
 
 [horizontal]
 Priorität:: Optional
-Akteur:: Dozent
+Akteur:: Student
 Beschreibung:: Studenten können Mitglieder und den Dozenten eines Kurses, an dem sie teilnehmen, sehen. Von dieser Ansicht können sie auch den Kurs verlassen(/LF74/)
 
 [[sec:LF80]]
@@ -241,4 +241,4 @@ Beschreibung:: Admins können bestehenden Nutzenden mit der Rolle Student die Ro
 [horizontal]
 Priorität:: Muss
 Akteur:: KI
-Beschreibung:: Die KI(Google Gemeni API als Default) verwendet einen angegebenen Kriterienkatalog (/LF20/), und Quellcode (/LF10/), um eine Quellcodeanalyse durchzuführen.
+Beschreibung:: Die KI(Google Gemeni API als Standard) verwendet einen angegebenen Kriterienkatalog (/LF20/), und Quellcode (/LF10/), um eine Quellcodeanalyse durchzuführen.
