@@ -84,3 +84,9 @@ Beschreibung:: Das System besteht aus einer Android-Anwendung sowie einer Deskto
 [horizontal]
 Kategorie:: Wartbarkeit / Änderbarkeit
 Beschreibung:: Das System muss so aufgebaut sein, dass zukünftig weitere KI-Modelle oder zusätzliche Features integriert werden können, ohne dass grundlegende Änderungen an der bestehenden Architektur notwendig sind.
+
+[[sec:LQ15]]
+== /LQ15/ Manipulationssicherheit
+[horizontal]
+Kategorie:: Manipulationssicherheit
+Beschreibung:: Das System muss robust gegen Adversarial Prompting sein. Kommentare oder Anweisungen innerhalb des zu analysierenden Quellcodes dürfen die Bewertungslogik oder das Ausgabeformat nicht verändern.
