@@ -25,9 +25,9 @@ box "Logic Layer" #E6F2FF
 end box
 
 box "Data Layer" #F5F5F5
-    participant "AuthProviderImpl" as Auth
-    participant "BenutzerVerwaltungImpl" as BenutzerMgmt
-    participant "FirestoreClientImpl" as Firestore
+    participant "AuthProvider" as Auth
+    participant "BenutzerVerwaltung" as BenutzerMgmt
+    participant "FirestoreClient" as Firestore
     participant "GoogleAuth" as GAuthWrapper
 end box
 
@@ -52,7 +52,17 @@ deactivate GAuthWrapper
 
 Auth -> FirebaseAuth: signInWithCredential(credential)
 activate FirebaseAuth
-FirebaseAuth --> Auth: FirebaseUser
+alt Authentifizierung erfolgreich
+    FirebaseAuth --> Auth: FirebaseUser
+else Authentifizierung fehlgeschlagen
+    FirebaseAuth --> Auth: Fehler
+    Auth --> LoginCtrl: Fehler
+    deactivate Auth
+    deactivate LoginCtrl
+    UI -> Benutzer: Fehlermeldung anzeigen
+    deactivate UI
+    return
+end
 deactivate FirebaseAuth
 
 note right of Auth
@@ -80,17 +90,8 @@ FirestoreDB --> Firestore: Success
 Firestore --> Auth: Result<Unit>
 deactivate Firestore
 
-Auth -> Firestore: getDocument("users/{uid}")
-activate Firestore
-Firestore -> FirestoreDB: Read (Bestätigung)
-FirestoreDB --> Firestore: User Data
-Firestore --> Auth: User Object
-deactivate Firestore
-
 Auth --> LoginCtrl: Result<User>
 deactivate Auth
-
-note right of LoginCtrl: Redundante Prüfung / Laden über Repository
 
 LoginCtrl -> BenutzerMgmt: loadUser(userId)
 activate BenutzerMgmt
@@ -678,13 +679,13 @@ end box
 User -> UI: Klick "Speichern"
 activate UI
 
-UI -> KatalogCtrl: uploadCriteriaCatalog(name, ownerId, fileIds)
+UI -> KatalogCtrl: createCatalog(name, ownerId, criteriaText)
 activate KatalogCtrl
 
 KatalogCtrl -> KatalogCtrl: generateCatalogId()
 KatalogCtrl -> KatalogCtrl: new CriteriaCatalog(...)
 
-KatalogCtrl -> KatalogMgmt: saveCatalog(catalog)
+KatalogCtrl -> KatalogMgmt: uploadCriteriaCatalog(name, ownerId, fileData, fileName)
 activate KatalogMgmt
 
 KatalogMgmt -> Firestore: setDocument("catalogs/{id}", catalog)
@@ -705,6 +706,7 @@ deactivate KatalogCtrl
 UI -> User: Bestätigung ("Katalog angelegt")
 deactivate UI
 @enduml
+
 ----
 
 *Beschreibung:*
