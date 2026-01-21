@@ -35,10 +35,10 @@ project starts the 2025/10/04
 [Präsentation MS3 vorbereiten] on {all} starts at 2025/12/10 and ends at [MS3.0]'s start
 
 ' --- Phase MS3 → MS4 (Implementierung & Tests) ---
-[Implementierung finalisieren] on {mehling} starts at [MS3.0]'s end and ends at 2026/01/15
+[Implementierungen finalisieren] on {mehling} starts at [MS3.0]'s end and ends at 2026/01/15
 [UI Finalisierung Desktop] on {lkanthak} starts at [MS3.0]'s end and ends at 2026/01/13
-[Android App Finalisierung] on {aschwart} starts at [MS3.0]'s end and ends at 2026/01/13
-[Testdurchführung & Testprotokoll] on {ffreita1} starts at 2026/01/05 and ends at 2026/01/18
+[Firebase Finalisierungen] on {ffreita1} starts at [MS3.0]'s end and ends at 2026/01/13
+[Testdurchführung & Testprotokoll] on {aschwart} starts at 2026/01/05 and ends at 2026/01/18
 [Präsentation MS4 vorbereiten] on {all} starts at 2026/01/10 and ends at [MS4.0]'s start
 
 ' --- Phase MS4 → MS5 (Benutzerdokumentation & Abnahme) ---
