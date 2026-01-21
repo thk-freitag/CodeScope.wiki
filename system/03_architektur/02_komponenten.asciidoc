@@ -267,15 +267,6 @@ Schnittstelle:: `ILoginSteuerung`
 Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IAuthProvider`, `IBenutzerVerwaltung`
 
-== Komponente `KISteuerung` (optional)
-Archetyp:: «service»
-Verantwortlichkeit::
-Steuert die Nutzung bzw. Konfiguration externer KI-Modelle (z. B. Gemini, GPT).
-Sie kapselt optionale Konfigurations- oder Vorauswahllogik und stellt keine eigene Analysefunktion bereit.
-Schnittstelle:: `IKISteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
-Benutzt:: `IRestClient`
-
 == Komponente `StudentKursSteuerung` (optional)
 Archetyp:: «service»
 Verantwortlichkeit::
