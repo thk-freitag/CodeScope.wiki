@@ -101,82 +101,63 @@ Die mobile App unterstützt den Upload von Projekten (<<sec:LF10>>) und konzentr
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
 
-Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System den beiden Client-Anwendungen (Android-App und Desktop-Anwendung)
-zur Verfügung stellt. Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese Schnittstellen zu. Die Kommunikation
-erfolgt über das Firebase-SDK; technisch werden die Aufrufe dabei über HTTPS übertragen.
+Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System den beiden Client-Anwendungen (Android-App und Desktop-Anwendung) zur Verfügung stellt. Die Clients greifen über die Google Cloud Platform (Firebase Cloud Functions, Firestore, Storage) auf diese Schnittstellen zu. Die Kommunikation erfolgt primär über das **Firebase Client SDK** (Callable Functions), wobei die Aufrufe technisch über HTTPS (POST) serialisiert übertragen werden.
 
 === Überblick
 
-CodeScope_WebAPI stellt eine HTTP-basierte Cloud-Function-Schnittstelle bereit, die konzeptionell REST-ähnlich aufgebaut ist.
-Sie wird serverseitig über Google Firebase bereitgestellt und besteht im Wesentlichen aus:
+CodeScope_WebAPI ist als Serverless-Architektur realisiert und stellt die zentrale Business-Logik bereit. Sie besteht im Wesentlichen aus:
 
-* HTTPS-getriggerten Cloud Functions
-* Firestore als dokumentenorientierte Datenbank
-* Firebase Storage zur Ablage von hochgeladenen ZIP-Archiven und Kriterienkatalogen
-* Firebase Authentication zur Authentifizierung der Benutzer
+* **Cloud Functions (Gen 1):** Ausführung der Analyselogik und KI-Interaktion.
+* **Firestore:** Dokumentenorientierte Datenbank für Benutzerdaten, Projekte und Analyseergebnisse.
+* **Firebase Storage:** Ablage von ZIP-Archiven (Quellcode) und Kriterienkatalogen.
+* **Firebase Authentication:** Authentifizierung der Benutzer.
+* **Google Generative AI (Gemini 2.0 Flash):** LLM zur semantischen Code-Analyse.
+* **Secret Manager:** Sichere Verwahrung sensibler Schlüssel (z. B. `GEMINI_API_KEY`).
 
-In der aktuellen Ausbaustufe unterstützt das System Kriterienkataloge ausschließlich als einfache Textdateien (`.txt`).
-Diese Dateien werden im Storage abgelegt und über Metadaten (z. B. Pfad, Name, Besitzer) in Firestore referenziert.
+In der aktuellen Ausbaustufe unterstützt das System Kriterienkataloge bevorzugt im **JSON-Format** (für gewichtete Bewertungen), bietet aber eine Abwärtskompatibilität für einfache Textdateien.
 
 === Kommunikationsmodell
 
-1. Der Benutzer authentifiziert sich über Firebase Authentication (z. B. Google-Login).
-2. Der Client lädt ein ZIP mit dem Quellcode-Projekt in Firebase Storage hoch.
-3. Der Client ruft eine Cloud Function (Analyse) über das Firebase-SDK auf und übergibt Referenzen auf Projekt, Kriterienkatalog und KI-Modell
-   (siehe <<sec:LF30>> und <<sec:LF80>>).
-4. Die Cloud Function liest Quellcode und Kriterienkatalog aus Storage, führt die Analyse (inkl. KI-Aufruf) aus und schreibt die Ergebnisse nach Firestore.
-5. Die Clients lesen/observieren relevante Firestore-Dokumente (oder rufen sie explizit ab) und stellen die Analyseergebnisse in der UI dar.
+Der Ablauf einer Analyse folgt diesem Schema:
 
-Damit stellt CodeScope_WebAPI die zentrale Integrationsschicht zwischen UI, Persistenz und Analyse-Logik dar.
+1.  Der Benutzer authentifiziert sich am Client (Android/Desktop) via Firebase Auth.
+2.  Der Client lädt das Projekt-ZIP und ggf. Kriterienkataloge direkt in den Firebase Storage.
+3.  Metadaten (Projektname, Katalogtitel) werden direkt via Firestore-SDK geschrieben.
+4.  Für rechenintensive Aufgaben ruft der Client eine **Cloud Function** auf (z. B. `analyseCode`).
+5.  Die Cloud Function holt die Daten aus Storage/Firestore, führt die KI-Analyse durch, berechnet den Score und persistiert das Ergebnis in Firestore.
+6.  Die Clients "hören" (Realtime-Listener) auf das Ergebnisdokument in Firestore und zeigen es an, sobald der Status auf `FINISHED` wechselt.
 
-=== Bereitgestellte API-Endpunkte (Cloud Functions, konzeptionell)
+=== Bereitgestellte Cloud Functions
 
-Im Folgenden werden die wichtigsten Endpunkte beschrieben. Die Darstellung ist konzeptionell und entspricht logisch den bereitgestellten Cloud Functions.
-Alle Anfragen sind authentifizierungspflichtig und erwarten ein gültiges Firebase-ID-Token.
+Da das System auf *Callable Functions* setzt, gibt es keine klassischen REST-URLs, sondern benannte Funktionsaufrufe. Alle Funktionen setzen eine Authentifizierung voraus.
 
-[options="header",cols="2,1,3,3"]
+[options="header",cols="2,2,4"]
 |===
-| Endpoint
-| Methode
-| Eingaben (wichtigste Felder)
+| Funktionsname
+| Eingabeparameter (Payload)
 | Ausgabe / Zweck
 
-| `/analyze`
-| POST
-| `projectId`, `catalogId`, `modelId`
-| Startet eine Analyse und gibt `analysisId` + Status zurück.
+| `analyseCode`
+| `projectId`, `catalogId`, `modelId`, `courseId`
+| Orchestriert die Analyse. Lädt ZIP und Katalog, führt Prompt-Engineering (inkl. Injection-Defense) durch, berechnet den gewichteten Score und speichert das Ergebnis. +
+*Rückgabe:* `{ analysisId, status, score }`
 
-| `/analysis/{id}`
-| GET
-| `id` (Pfadparameter)
-| Liefert Status und – falls abgeschlossen – Analyseergebnis.
-
-| `/catalogs`
-| GET
-| – (Benutzerkontext via Auth)
-| Gibt alle verfügbaren Kriterienkataloge zurück.
-
-| `/catalogs`
-| POST
-| `name`, `storageRef`
-| Legt einen neuen Kriterienkatalog in Firestore an.
+| `generateCriteria`
+| `topic`
+| Hilfsfunktion für Dozenten. Generiert basierend auf einem Thema Vorschläge für Bewertungskriterien mittels KI. +
+*Rückgabe:* `{ criteria: ["Kriterium 1", ...] }`
 |===
 
-=== Authentifizierung und Berechtigungen
+NOTE: Standard-CRUD-Operationen (z. B. Liste aller Projekte laden, Katalog anlegen) erfolgen direkt über das Firestore-SDK und benötigen keine eigene Cloud Function.
 
-Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. Berechtigungen werden anhand der in Firestore gespeicherten
-Rolleninformationen (Student, Dozent, Admin) geprüft. Abhängig von der Rolle werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt.
-Unberechtigte Zugriffe führen zu einer HTTP-Antwort mit Statuscode `403 Forbidden`.
+=== Authentifizierung und Sicherheit
+
+* **Authentifizierung:** Zugriff ist nur mit validem Firebase-ID-Token möglich (`context.auth`).
+* **Rollenkonzept:** Berechtigungen (Student/Dozent) werden über Firestore Security Rules und Rollenfelder validiert.
+* **Prompt Injection Defense:** Bei der Verarbeitung von Nutzer-Code (`analyseCode`) implementiert die API eine "Sandwich-Defense" und Delimiter-Techniken, um Manipulationen der Bewertung durch Kommentare im Quellcode zu verhindern.
 
 === Datenformate
 
-* **API-Transportformat:** JSON
-* **Kriterienkataloge:** Textdateien (`.txt`, MIME-Typ `text/plain`) im Firebase Storage, referenziert über JSON-Metadaten (`storageRef`, `name`, `catalogId`)
-* **Quellcode:** ZIP-Archiv (`.zip`, MIME-Typ `application/zip`) im Storage
-
-=== Zusammenfassung
-
-CodeScope_WebAPI stellt eine HTTP-basierte, JSON-verwendende Backend-Schnittstelle bereit, über die beide Clients (Android und Desktop)
-Analysen starten, Metadaten zu Projekten und Kriterienkatalogen verwalten und Analyseergebnisse abrufen können. Die Kriterienkataloge werden
-in der aktuellen Ausbaustufe als `.txt`-Dateien im Storage gespeichert und über Metadaten referenziert (siehe <<sec:LF20>> und <<sec:LF23>>).
-Durch diese Trennung lässt sich das System später leicht erweitern, um zusätzliche Katalog-Formate (z. B. JSON, YAML, PDF) zu unterstützen.
+* **Transport:** JSON (automatisch serialisiert durch SDK).
+* **Kriterienkataloge:** JSON-Dateien (empfohlen für Gewichtung/Scoring-Typ) oder Textdateien im Storage.
+* **Quellcode:** ZIP-Archive (`application/zip`).
