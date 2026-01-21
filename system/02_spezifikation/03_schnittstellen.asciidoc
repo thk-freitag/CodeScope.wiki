@@ -137,12 +137,12 @@ Da das System auf *Callable Functions* setzt, gibt es keine klassischen REST-URL
 | Eingabeparameter (Payload)
 | Ausgabe / Zweck
 
-| `analyseCode`
+| POST `analyseCode`
 | `projectId`, `catalogId`, `modelId`, `courseId`
 | Orchestriert die Analyse. Lädt ZIP und Katalog, führt Prompt-Engineering (inkl. Injection-Defense) durch, berechnet den gewichteten Score und speichert das Ergebnis. +
 *Rückgabe:* `{ analysisId, status, score }`
 
-| `generateCriteria`
+| POST `generateCriteria`
 | `topic`
 | Hilfsfunktion für Dozenten. Generiert basierend auf einem Thema Vorschläge für Bewertungskriterien mittels KI. +
 *Rückgabe:* `{ criteria: ["Kriterium 1", ...] }`
