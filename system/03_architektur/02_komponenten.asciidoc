@@ -14,133 +14,80 @@ Die Komponenten sind in vier Gruppen gegliedert:
 [[fig:komponentendiagramm]]
 ----
 @startuml
-left to right direction
+top to bottom direction
 skinparam componentStyle rectangle
+skinparam shadowing false
 
-package presentation {
+package "Presentation Layer" {
     component DesktopAppUI <<UI>>
     component AndroidAppUI <<UI>>
     component SharedUI <<UI>>
-    interface ISharedUI
-    SharedUI - ISharedUI
 }
 
-package logic {
+package "Logic Layer" {
     component AnalyseSteuerung <<service>>
-    interface IAnalyseSteuerung
-    AnalyseSteuerung - IAnalyseSteuerung
-
     component ProjektSteuerung <<service>>
-    interface IProjektSteuerung
-    ProjektSteuerung - IProjektSteuerung
-
-    component AdminSteuerung <<service>>
-    interface IAdminSteuerung
-    AdminSteuerung - IAdminSteuerung
-
-    component KriterienkatalogSteuerung <<service>>
-    interface IKriterienkatalogSteuerung
-    KriterienkatalogSteuerung - IKriterienkatalogSteuerung
-
     component LoginSteuerung <<service>>
-    interface ILoginSteuerung
-    LoginSteuerung - ILoginSteuerung
-
-    component KISteuerung <<service>> #DDDDDD
-    interface IKISteuerung
-    KISteuerung - IKISteuerung
+    component KriterienkatalogSteuerung <<service>>
+    component AdminSteuerung <<service>>
 
     component StudentKursSteuerung <<service>> #DDDDDD
-    interface IStudentKursSteuerung
-    StudentKursSteuerung - IStudentKursSteuerung
-
     component DozentKursSteuerung <<service>> #DDDDDD
-    interface IDozentKursSteuerung
-    DozentKursSteuerung - IDozentKursSteuerung
+    component KISteuerung <<service>> #DDDDDD
 
     component ProjektStorage <<service>>
-    interface IProjektStorage
-    ProjektStorage - IProjektStorage
 }
 
-package dataaccess {
-    component KursVerwaltung <<crud>>
-    interface IKursVerwaltung
-    KursVerwaltung - IKursVerwaltung
-
-    component ProjektVerwaltung <<crud>>
-    interface IProjektVerwaltung
-    ProjektVerwaltung - IProjektVerwaltung
-
-    component BenutzerVerwaltung <<crud>>
-    interface IBenutzerVerwaltung
-    BenutzerVerwaltung - IBenutzerVerwaltung
-
-    component KriterienKatalogVerwaltung <<crud>>
-    interface IKriterienKatalogVerwaltung
-    KriterienKatalogVerwaltung - IKriterienKatalogVerwaltung
-
+package "Data Access Layer" {
     component AnalyseVerwaltung <<crud>>
-    interface IAnalyseVerwaltung
-    AnalyseVerwaltung - IAnalyseVerwaltung
+    component ProjektVerwaltung <<crud>>
+    component KursVerwaltung <<crud>>
+    component BenutzerVerwaltung <<crud>>
+    component KriterienKatalogVerwaltung <<crud>>
 }
 
-package clients {
+package "Infrastructure / Clients" {
     component FirestoreClient <<client>>
-    interface IFirestoreClient
-    FirestoreClient - IFirestoreClient
-
-    component AuthProvider <<client>>
-    interface IAuthProvider
-    AuthProvider - IAuthProvider
-
     component FirebaseStorageClient <<client>>
-    interface IFirebaseStorageClient
-    FirebaseStorageClient - IFirebaseStorageClient
-
+    component AuthProvider <<client>>
     component RestClient <<client>>
-    interface IRestClient
-    RestClient - IRestClient
 }
 
-' Präsentation nutzt gemeinsame UI
-DesktopAppUI .> ISharedUI : uses
-AndroidAppUI .> ISharedUI : uses
+' Layer dependencies
+DesktopAppUI --> SharedUI
+AndroidAppUI --> SharedUI
 
-' SharedUI greift auf Logik-Services zu
-SharedUI .> IAnalyseSteuerung : uses
-SharedUI .> IProjektSteuerung : uses
-SharedUI .> IAdminSteuerung : uses
-SharedUI .> IKriterienkatalogSteuerung : uses
-SharedUI .> ILoginSteuerung : uses
-SharedUI .> IStudentKursSteuerung : uses (optional)
-SharedUI .> IDozentKursSteuerung : uses (optional)
-SharedUI .> IProjektStorage : uses
+SharedUI --> AnalyseSteuerung
+SharedUI --> ProjektSteuerung
+SharedUI --> LoginSteuerung
+SharedUI --> KriterienkatalogSteuerung
+SharedUI --> AdminSteuerung
+SharedUI --> StudentKursSteuerung
+SharedUI --> DozentKursSteuerung
+SharedUI --> ProjektStorage
 
-' Service -> CRUD / Client Abhängigkeiten
-AnalyseSteuerung .> IAnalyseVerwaltung : uses
-AnalyseSteuerung .> IRestClient : uses
-ProjektSteuerung .> IProjektVerwaltung : uses
-AdminSteuerung .> IBenutzerVerwaltung : uses
-KriterienkatalogSteuerung .> IKriterienKatalogVerwaltung : uses
-LoginSteuerung .> IAuthProvider : uses
-LoginSteuerung .> IBenutzerVerwaltung : uses
+AnalyseSteuerung --> AnalyseVerwaltung
+AnalyseSteuerung --> RestClient
 
-KISteuerung .> IRestClient : uses (optional)
-StudentKursSteuerung .> IKursVerwaltung : uses (optional)
-DozentKursSteuerung .> IKursVerwaltung : uses (optional)
+ProjektSteuerung --> ProjektVerwaltung
+ProjektSteuerung --> ProjektStorage
 
-' CRUD -> Firestore
-KursVerwaltung .> IFirestoreClient : uses
-ProjektVerwaltung .> IFirestoreClient : uses
-BenutzerVerwaltung .> IFirestoreClient : uses
-KriterienKatalogVerwaltung .> IFirestoreClient : uses
-AnalyseVerwaltung .> IFirestoreClient : uses
+LoginSteuerung --> AuthProvider
+LoginSteuerung --> BenutzerVerwaltung
 
-' Storage über technischen Client
-ProjektStorage .> IFirebaseStorageClient : uses
+KriterienkatalogSteuerung --> KriterienKatalogVerwaltung
+StudentKursSteuerung --> KursVerwaltung
+DozentKursSteuerung --> KursVerwaltung
 
+AnalyseVerwaltung --> FirestoreClient
+ProjektVerwaltung --> FirestoreClient
+KursVerwaltung --> FirestoreClient
+BenutzerVerwaltung --> FirestoreClient
+KriterienKatalogVerwaltung --> FirestoreClient
+
+ProjektStorage --> FirebaseStorageClient
 @enduml
+
 ----
 
 NOTE: Die Komponenten `KISteuerung`, `StudentKursSteuerung` und `DozentKursSteuerung` sind optional (grau dargestellt). Die Kernfunktionalität von CodeScope (Projekt-Upload, Analyse, Historie, Rollenverwaltung) ist ohne diese Komponenten lauffähig.
