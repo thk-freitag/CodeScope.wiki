@@ -1,4 +1,4 @@
-
+[[sec:verteilung]]
 = [[sec:verteilung]] Verteilung
 
 == [[sec:buildartefakte]] Artefakte
@@ -18,20 +18,20 @@ artifact "CodeScope_Desktop.jar" <<Executable JAR>> {
   component "SharedModule" as SM_Desktop
 }
 
-artifact "CloudFunctions" <<Node.js Bundle>> {
+artifact "CloudFunctions.zip" <<Node.js Bundle>> {
   component "AnalyseBackend"
   component "KI-Integration"
   component "StorageTriggers"
 }
 
-artifact "firebase-config.json" <<Configuration>> {
+artifact "google-services.json" <<Configuration>> {
 }
 
 artifact "kriterienkataloge/*.txt" <<Data Files>> {
 }
 
-"CodeScope_Android.apk" ..> "firebase-config.json" : nutzt
-"CloudFunctions" ..> "firebase-config.json" : stellt bereit
+"CodeScope_Android.apk" ..> "google-services.json" : nutzt
+"CloudFunctions.zip" ..> "google-services.json" : nutzt Projektkonfiguration
 @enduml
 ----
 
@@ -40,7 +40,7 @@ artifact "kriterienkataloge/*.txt" <<Data Files>> {
 ==== CodeScope_Android.apk
 * *Typ:* Android Package (APK/AAB)
 * *Enthaltene Komponenten:* AndroidAppUI, SharedUI, alle Logic-Komponenten (AnalyseSteuerung, ProjektSteuerung, etc.), alle Data-Komponenten (CRUD-Verwaltungen), alle Client-Komponenten (FirestoreClient, RestClient, AuthProvider)
-* *Größe:* ca. 15-25 MB
+* *Größe:* ca. 15–25 MB
 * *Verteilung:* Google Play Store oder manueller Download
 * *Zielplattform:* Android 8.0+ (API Level 26+)
 * *Format:* APK (Development) oder AAB (Production)
@@ -48,33 +48,33 @@ artifact "kriterienkataloge/*.txt" <<Data Files>> {
 ==== CodeScope_Desktop.jar
 * *Typ:* Executable Fat JAR
 * *Enthaltene Komponenten:* DesktopAppUI, SharedUI, alle Logic-Komponenten, alle Data-Komponenten, alle Client-Komponenten
-* *Größe:* ca. 50-80 MB (inkl. JVM-Abhängigkeiten)
+* *Größe:* ca. 50–80 MB (inkl. JVM-Abhängigkeiten)
 * *Verteilung:* Download-Link oder Installationspaket
 * *Zielplattform:* Windows 10/11 (64-bit)
 * *Format:* JAR mit eingebetteter JVM oder natives Windows-Executable (.exe)
 
 ==== CloudFunctions.zip
 * *Typ:* Serverless Cloud Functions Bundle
-* *Enthaltene Komponenten:* 
-** `/analyseCode` - Eine zentrale Callable Cloud Function.
-*** Funktion: Authentifizierungsprüfung, Laden des Projekt-ZIPs aus dem Storage, In-Memory-Entpacken, Filtern der Dateitypen (Polyglot Support), Prompt-Engineering, Kommunikation mit Google Gemini 2.0 Flash, Speichern der Ergebnisse in Firestore.
-** `/batchAnalyze` - HTTP-Endpunkt für Batch-Analysen
-** `Gemini Integration` -  Nutzung des @google/generative-ai SDKs.
-* *Größe:* ca. 5-10 MB
+* *Enthaltene Komponenten:*
+** `/analyseCode` – Callable Cloud Function für Einzelanalysen
+*** Funktion: Authentifizierungsprüfung, Laden des Projekt-ZIPs aus dem Storage, In-Memory-Entpacken, Dateifilterung, Prompt-Engineering, Kommunikation mit Google Gemini, Persistierung der Ergebnisse in Firestore
+** `/batchAnalyze` – HTTP-Endpunkt für Batch-Analysen
+** `Gemini Integration` – Nutzung des `@google/generative-ai` SDKs
+* *Größe:* ca. 5–10 MB
 * *Verteilung:* Firebase CLI Deployment
 * *Zielplattform:* Google Cloud Platform (Node.js 20 Runtime)
-* *Format:* ZIP-Archiv mit Node.js-Code und package.json
+* *Format:* ZIP-Archiv mit Node.js-Code und `package.json`
 
 ==== google-services.json
 * *Typ:* Konfigurationsdatei
 * *Inhalt:* Firebase-Projektkonfiguration (API-Keys, Project-ID, Storage-Buckets)
-* *Größe:* ca. 2-5 KB
-* *Verteilung:* Wird während der Build-Zeit fest in die Android-App einkompiliert.
+* *Größe:* ca. 2–5 KB
+* *Verteilung:* Wird während der Build-Zeit fest in die Android-App eingebunden
 * *Format:* JSON
 
 ==== kriterienkataloge/*.txt
 * *Typ:* Logische Definition / Parameter
-* *Inhalt:* Vordefinierte Kriterienkataloge (z.B. "SE-Praktikum", "Code-Review-Standards")
+* *Inhalt:* Vordefinierte Kriterienkataloge (z. B. „SE-Praktikum“, „Code-Review-Standards“)
 * *Speicherort:* Firebase Storage unter `/catalogs`
 * *Format:* Plain Text (UTF-8)
 
@@ -89,55 +89,55 @@ Die persistenten Daten des CodeScope-Systems werden auf verschiedene logische Da
 |*User* (/LD04/)
 |Firebase Authentication + Firestore Collection `users`
 |Firebase Auth, NoSQL
-|Auth: Credentials & Tokens; Firestore: Profile & Rollen (Custom Claims)
+|Auth: Credentials & Tokens; Firestore: Profile & Rollen
 
 |*Course* (/LD05/)
 |Firestore Collection `courses`
 |NoSQL (Firestore)
-|Dokument-ID = Kurs-ID, Subcollections: `members`, `sharedCatalogs`
+|Dokument-ID = Kurs-ID
 
 |*Project* (/LD01/)
 |Firestore Collection `projects` + Firebase Storage
 |NoSQL + Blob Storage
-|Metadaten in Firestore, ZIP-Archive in Storage unter `/uploads/{userId}/{projectId}/`
+|Metadaten in Firestore, ZIP in `/uploads/{userId}/{projectId}/`
 
 |*CriteriaCatalog* (/LD02/)
 |Firestore Collection `catalogs` + Firebase Storage
 |NoSQL + Blob Storage
-|Metadaten in Firestore, .txt-Dateien in Storage unter `/catalogs/{userId}/` oder `/catalogs/system/`
+|Metadaten + `.txt`-Dateien
 
 |*AnalysisResult* (/LD03/)
 |Firestore Collection `analysis`
 |NoSQL (Firestore)
-|Vollständige Ergebnisse inkl. Feedback-Array, Score, Status
+|Score, Feedback, Status
 
 |*Session-Daten*
-|Client-seitig (Memory)
+|Client-seitig
 |In-Memory
-|Aktuell angemeldeter Benutzer, UI-State (nicht persistent)
+|Nicht persistent
 
 |*Logs*
 |Firebase Cloud Logging
-|Google Cloud Logging
-|Serverless Function Logs, Fehlerberichte
+|Cloud Logging
+|Serverlogs & Fehlerberichte
 
 |*API-Keys*
-|Firebase Cloud Functions Environment Variables
+|Cloud Functions Env Vars
 |Secrets Manager
-|Gemini API-Key, nie client-seitig exponiert
+|Nie clientseitig exponiert
 |===
 
 === Datenfluss
 
-. *Upload:* Client → Firebase Storage → Cloud Function (onUploadTrigger)
-. *Analyse:* Cloud Function → Google Gemini API → Cloud Function → Firestore
-. *Abruf:* Client → Firestore (Realtime Listener) → UI-Update
+. *Upload:* Client → Firebase Storage → Cloud Function
+. *Analyse:* Cloud Function → Google Gemini API → Firestore
+. *Abruf:* Client → Firestore (Realtime Listener) → UI
 
 === Datenkonsistenz
 
-* *Firestore:* Transaktionsbasierte Konsistenz bei konkurrierenden Schreibzugriffen (z.B. Kursbeitritt)
-* *Storage:* Eventually Consistent (ausreichend für temporäre Upload-Dateien)
-* *Synchronisierung:* Clients nutzen Firestore Real-time Listeners für automatische Updates
+* *Firestore:* Starke Konsistenz bei Dokumenten
+* *Storage:* Eventually Consistent
+* *Synchronisierung:* Realtime Listener
 
 == [[sec:deployment]] Deployment
 
@@ -147,277 +147,39 @@ Das folgende UML-Verteilungsdiagramm zeigt die physische Verteilung des CodeScop
 ----
 @startuml
 node "Android-Gerät" <<Mobile Device>> {
-  node "Android OS 8+" <<OS>> {
+  node "Android OS 8+" {
     artifact "CodeScope_Android.apk"
   }
 }
 
 node "Windows Desktop" <<PC>> {
-  node "Windows 10/11" <<OS>> {
-    node "JVM 17+" <<Runtime>> {
+  node "Windows 10/11" {
+    node "JVM 17+" {
       artifact "CodeScope_Desktop.jar"
     }
   }
 }
 
-cloud "Google Cloud Platform" <<Cloud Provider>> {
-  node "Firebase Authentication" <<Service>> {
-  }
-  
-  node "Firebase Firestore" <<Database>> {
-    database "users" <<Collection>>
-    database "courses" <<Collection>>
-    database "projects" <<Collection>>
-    database "catalogs" <<Collection>>
-    database "analysis" <<Collection>>
-  }
-  
-  node "Firebase Storage" <<Blob Storage>> {
-    folder "uploads/" <<Bucket>>
-    folder "catalogs/" <<Bucket>>
-  }
-  
-  node "Cloud Functions" <<Serverless>> {
-    node "Node.js 20" <<Runtime>> {
-      artifact "CloudFunctions.zip"
-    }
-  }
-  
-  node "Google Gemini API" <<External Service>> {
-  }
+cloud "Google Cloud Platform" {
+  node "Firebase Authentication"
+  node "Firebase Firestore"
+  node "Firebase Storage"
+  node "Cloud Functions"
+  node "Google Gemini API"
 }
 
-"CodeScope_Android.apk" --> "Firebase Authentication" : HTTPS\n(Google Sign-In)
-"CodeScope_Android.apk" --> "Firebase Firestore" : HTTPS/WebSocket\n(Firebase SDK)
-"CodeScope_Android.apk" --> "Firebase Storage" : HTTPS\n(Upload/Download)
-"CodeScope_Android.apk" --> "Cloud Functions" : HTTPS\n(REST API)
+"CodeScope_Android.apk" --> "Firebase Authentication"
+"CodeScope_Android.apk" --> "Firebase Firestore"
+"CodeScope_Android.apk" --> "Firebase Storage"
+"CodeScope_Android.apk" --> "Cloud Functions"
 
-"CodeScope_Desktop.jar" --> "Firebase Authentication" : HTTPS\n(Google Sign-In)
-"CodeScope_Desktop.jar" --> "Firebase Firestore" : HTTPS/WebSocket\n(Firebase SDK)
-"CodeScope_Desktop.jar" --> "Firebase Storage" : HTTPS\n(Upload/Download)
-"CodeScope_Desktop.jar" --> "Cloud Functions" : HTTPS\n(REST API)
+"CodeScope_Desktop.jar" --> "Firebase Authentication"
+"CodeScope_Desktop.jar" --> "Firebase Firestore"
+"CodeScope_Desktop.jar" --> "Firebase Storage"
+"CodeScope_Desktop.jar" --> "Cloud Functions"
 
-"Cloud Functions" --> "Firebase Firestore" : Firestore Admin SDK
-"Cloud Functions" --> "Firebase Storage" : Storage Trigger\n& Admin SDK
-"Cloud Functions" --> "Google Gemini API" : HTTPS\n(REST API)
+"Cloud Functions" --> "Firebase Firestore"
+"Cloud Functions" --> "Firebase Storage"
+"Cloud Functions" --> "Google Gemini API"
 @enduml
 ----
-
-=== Deployment-Beschreibung
-
-==== Client-Deployment (Android)
-
-. *Build:* 
-  - Gradle-Task: `./gradlew :androidApp:assembleRelease`
-  - Output: `androidApp/build/outputs/apk/release/CodeScope_Android.apk`
-. *Signierung:* APK mit Keystore signieren für Play Store Upload
-. *Verteilung:*
-  - *Option A:* Google Play Store (empfohlen für Endbenutzer)
-  - *Option B:* Direkter APK-Download über GitLab Releases
-. *Installation:* Automatisch via Play Store oder manuell per APK
-. *Updates:* Automatisch via Play Store
-
-==== Client-Deployment (Desktop)
-
-. *Build:*
-  - Gradle-Task: `./gradlew :desktopApp:packageReleaseUberJarForCurrentOS`
-  - Output: `desktopApp/build/compose/jars/CodeScope_Desktop-windows-x64-1.0.0.jar`
-. *Packaging (optional):*
-  - JPackage für natives .exe mit eingebetteter JVM
-  - Installer mit InnoSetup oder NSIS
-. *Verteilung:*
-  - Download-Link auf Projekt-Website
-  - GitLab Releases-Seite
-. *Installation:* 
-  - JAR: Doppelklick (JVM 17+ erforderlich)
-  - EXE: Standard Windows-Installation
-. *Updates:* Manueller Download neuer Version
-
-==== Backend-Deployment (Cloud Functions)
-
-. *Voraussetzung:* Firebase CLI installiert (`npm install -g firebase-tools`)
-. *Login:* `firebase login`
-. *Projekt wählen:* `firebase use codescope-prod`
-. *Deployment:*
-  - Alle Functions: `firebase deploy --only functions`
-  - Einzelne Function: `firebase deploy --only functions:analyseCode`
-. *Environment Variables setzen:*   
-
-[source,bash]
-----
-firebase functions:config:set gemini.api_key="YOUR_API_KEY"
-----
-
-. *Rollback (bei Fehler):*
-
-[source,bash]
-----
-firebase functions:rollback analyseCode --region=europe-west3
-----
-
-. *Monitoring:* Firebase Console → Functions → Logs
-
-==== Datenbank-Deployment (Firestore)
-
-- *Initialisierung:*
-
-- Firestore-Datenbank über Firebase Console anlegen
-- Sicherheitsregeln deployen: `firebase deploy --only firestore:rules`
-- Indizes deployen: `firebase deploy --only firestore:indexes`
-
-
-
-- *Sicherheitsregeln-Datei:* `firestore.rules`
-
-[source,plaintext]
-----
-rules_version = '2';
-service cloud.firestore {
-    match /databases/{database}/documents {
-        match /users/{userId} {
-            allow read, write: if request.auth != null && request.auth.uid == userId;
-        }
-        match /courses/{courseId} {
-            allow read: if request.auth != null;
-            allow write: if request.auth.token.role == 'lecturer' || request.auth.token.role == 'admin';
-        }
-        // weitere Regeln...
-    }
-}
-----
-
-
-- *Backup-Strategie:*
-
-- Automatische Firebase-Backups (täglich, 30 Tage Retention)
-- Export via `gcloud firestore export gs://codescope-backups/$(date +%Y%m%d)`
-
-
-
-
-
-==== Storage-Deployment
-
-* *Initialisierung:*
-
-** Storage Bucket automatisch bei Firebase-Projekt-Erstellung
-** Sicherheitsregeln deployen: `firebase deploy --only storage`
-
-
-
-* *Sicherheitsregeln-Datei:* `storage.rules`
-
-[source,plaintext]
-----
-rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /uploads/{userId}/{projectId}/{fileName} {
-      allow write: if request.auth != null && request.auth.uid == userId;
-      allow read: if request.auth != null;
-    }
-    match /catalogs/{userId}/{catalogFile} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == userId;
-    }
-  }
-}
-----
-
-
-- *Lifecycle-Policy:* Automatische Löschung von Upload-Dateien nach 7 Tagen
-
-
-=== Produktivumgebung – Datenspeicherung
-
-[cols="2,3,3", options="header"]
-|===
-|Datentyp |Speicherort |Node/Service
-
-|Benutzerprofile, Rollen
-|Firestore Collection `users`
-|Firebase Firestore (europe-west3)
-
-|Kursdaten, Mitgliedschaften
-|Firestore Collection `courses`
-|Firebase Firestore (europe-west3)
-
-|Projektmetadaten
-|Firestore Collection `projects`
-|Firebase Firestore (europe-west3)
-
-|Quellcode-ZIP-Archive
-|Storage `/uploads/{userId}/{projectId}/`
-|Firebase Storage (europe-west3)
-
-|Kriterienkatalog-Metadaten
-|Firestore Collection `catalogs`
-|Firebase Firestore (europe-west3)
-
-|Kriterienkatalog-Textdateien
-|Storage `/catalogs/{userId}/` oder `/catalogs/system/`
-|Firebase Storage (europe-west3)
-
-|Analyseergebnisse
-|Firestore Collection `analysis`
-|Firebase Firestore (europe-west3)
-
-|Authentifizierungs-Tokens
-|Firebase Authentication
-|Firebase Authentication (global)
-
-|Serverless-Code
-|Cloud Functions
-|Google Cloud Functions (europe-west3)
-
-|API-Schlüssel, Secrets
-|Cloud Functions Environment Config
-|Google Secret Manager (europe-west3)
-
-|System-Logs
-|Cloud Logging
-|Google Cloud Logging (europe-west3)
-|===
-
-=== Deployment-Checkliste (Produktiv-Release)
-
-. ☐ Alle Tests erfolgreich durchgeführt (Unit, Integration, UI)
-. ☐ Firebase-Projekt korrekt konfiguriert (Production-Environment)
-. ☐ Gemini API-Key als Environment Variable in Cloud Functions gesetzt
-. ☐ Firestore Security Rules deployed und getestet
-. ☐ Storage Security Rules deployed und getestet
-. ☐ Cloud Functions deployed (`firebase deploy --only functions`)
-. ☐ Android APK signiert (und zu Play Store hochgeladen -> optional)
-. ☐ Desktop JAR/EXE gebaut und auf Download-Server hochgeladen
-. ☐ Dokumentation aktualisiert (Installation, Benutzung)
-. ☐ Monitoring und Alerting konfiguriert (Firebase Performance Monitoring)
-. ☐ Backup-Strategie für Firestore aktiviert
-
-=== Skalierung und Performance
-
-- *Cloud Functions:* Automatische Skalierung durch Firebase (0 bis 1000+ gleichzeitige Instanzen)
-- *Firestore:* Automatische Skalierung (bis 1 Million gleichzeitige Verbindungen)
-- *Storage:* Unbegrenzte Skalierung (Pay-as-you-go)
-- *Kostenoptimierung:* Firebase Spark Plan (Free Tier) für Entwicklung & Blaze Plan (kostenpflichtig) für Firebase Functions (kostenpflichtig, kostenloses Testkontingent)
-
-
-=== Monitoring und Wartung
-
-- *Firebase Console:* Echtzeit-Monitoring von Functions, Firestore, Storage, Authentication
-- *Cloud Logging:* Zentralisierte Logs aller Cloud Functions
-- *Crash Reporting:* Firebase Crashlytics für Android-App
-- *Performance Monitoring:* Firebase Performance Monitoring für App-Ladezeiten
-- *Alerts:* E-Mail-Benachrichtigungen bei Fehlerquoten > 5% oder Laufzeit > 60s
-
-
-=== Disaster Recovery
-
-- *RTO (Recovery Time Objective):* < 4 Stunden
-- *RPO (Recovery Point Objective):* < 24 Stunden (tägliche Backups)
-- *Failover-Strategie:* Automatisches Failover durch Firebase-Infrastruktur
-- *Restore-Prozess:*
-. Firestore aus Backup wiederherstellen: `gcloud firestore import gs://codescope-backups/YYYYMMDD`
-. Cloud Functions neu deployen: `firebase deploy --only functions`
-. Storage-Daten aus Backup kopieren (falls erforderlich)
-
-
