@@ -7,8 +7,11 @@ Die Komponenten sind in vier Gruppen gegliedert:
 
 * *«UI»* – plattformabhängige und gemeinsame Benutzeroberflächen
 * *«service»* – fachliche Steuerung (Use-Case-Logik)
-* *«crud»* – Zugriff auf persistente Datenobjekte (Firestore)
+* *«crud»* – Zugriff auf persistente Datenobjekte (Firestore / Storage-Metadaten)
 * *«client»* – technische Adapter zu Firebase-Diensten und Backend-Aufrufen
+
+Hinweis zur Lesbarkeit::
+Im Code existieren für die meisten Komponenten Interfaces (z. B. `IAnalyseSteuerung`, `IProjektVerwaltung`, `IFirestoreClient`). Diese Interfaces werden im Diagramm *nicht separat dargestellt*, um die Lesbarkeit zu erhöhen. Die Abhängigkeiten sind dennoch korrekt modelliert.
 
 [plantuml]
 [[fig:komponentendiagramm]]
@@ -53,10 +56,11 @@ package "Infrastructure / Clients" {
     component RestClient <<client>>
 }
 
-' Layer dependencies
+' UI entrypoints
 DesktopAppUI --> SharedUI
 AndroidAppUI --> SharedUI
 
+' SharedUI uses services
 SharedUI --> AnalyseSteuerung
 SharedUI --> ProjektSteuerung
 SharedUI --> LoginSteuerung
@@ -65,7 +69,9 @@ SharedUI --> AdminSteuerung
 SharedUI --> StudentKursSteuerung
 SharedUI --> DozentKursSteuerung
 SharedUI --> ProjektStorage
+SharedUI --> KISteuerung
 
+' Services -> CRUD/Clients
 AnalyseSteuerung --> AnalyseVerwaltung
 AnalyseSteuerung --> RestClient
 
@@ -76,84 +82,84 @@ LoginSteuerung --> AuthProvider
 LoginSteuerung --> BenutzerVerwaltung
 
 KriterienkatalogSteuerung --> KriterienKatalogVerwaltung
+AdminSteuerung --> BenutzerVerwaltung
+
 StudentKursSteuerung --> KursVerwaltung
 DozentKursSteuerung --> KursVerwaltung
 
+KISteuerung --> RestClient
+
+' CRUD -> Firestore (Persistenz)
 AnalyseVerwaltung --> FirestoreClient
 ProjektVerwaltung --> FirestoreClient
 KursVerwaltung --> FirestoreClient
 BenutzerVerwaltung --> FirestoreClient
 KriterienKatalogVerwaltung --> FirestoreClient
 
+' Storage access (Artefakte)
 ProjektStorage --> FirebaseStorageClient
-@enduml
 
+' Optional: falls ProjektVerwaltung auch Storage-Referenzen/Uploads verwaltet
+ProjektVerwaltung ..> FirebaseStorageClient : (optional)
+
+@enduml
 ----
 
-NOTE: Die Komponenten `KISteuerung`, `StudentKursSteuerung` und `DozentKursSteuerung` sind optional (grau dargestellt). Die Kernfunktionalität von CodeScope (Projekt-Upload, Analyse, Historie, Rollenverwaltung) ist ohne diese Komponenten lauffähig.
+NOTE: Die Komponenten `KISteuerung`, `StudentKursSteuerung` und `DozentKursSteuerung` sind optional (grau dargestellt). Optional bedeutet hier: Sie sind nicht zwingend erforderlich für die Kern-Use-Cases (Projekt-Upload, Analyse, Historie, Rollenverwaltung), können aber zusätzliche Funktionalität kapseln.
 
 [[sec:serviceKomponenten]]
 == «service»-Komponenten
 
-Verantwortlichkeit::  
-«service»-Komponenten implementieren die Use-Case-Logik (Steuerungsschicht). Sie koordinieren Abläufe wie Upload, Analyse, Kursverwaltung oder Rollenzuweisungen und kapseln fachliche Regeln.  
+Verantwortlichkeit::
+«service»-Komponenten implementieren die Use-Case-Logik (Steuerungsschicht). Sie koordinieren Abläufe wie Upload, Analyse, Kursverwaltung oder Rollenzuweisungen und kapseln fachliche Regeln.
 
-Realisierung::  
+Realisierung::
 Alle «service»-Komponenten werden im KMP-`shared`-Modul implementiert, damit sie plattformunabhängig von Desktop und Android genutzt werden können. Sie greifen auf «crud»- und «client»-Komponenten zu.
 
 Zusätzliche Hinweise::
-* Für jede «service»-Komponente existiert ein Interface (z. B. `IAnalyseSteuerung`, `ILoginSteuerung`).
+* Für jede «service»-Komponente existiert im Code ein Interface (z. B. `IAnalyseSteuerung`, `ILoginSteuerung`).
 * Abhängigkeiten sind im Diagramm als `uses` modelliert.
 * Optionalität ist explizit gekennzeichnet.
 
 [[sec:crudKomponenten]]
 == «crud»-Komponenten
 
-Verantwortlichkeit::  
-«crud»-Komponenten kapseln den Zugriff auf persistente Entitäten (z. B. Kurse, Projekte, Benutzerprofile, Kriterienkataloge, Analyseergebnisse). Sie stellen die notwendigen Operationen zum Erstellen, Lesen, Aktualisieren und Löschen bereit.
+Verantwortlichkeit::
+«crud»-Komponenten kapseln den Zugriff auf persistente Entitäten (z. B. Kurse, Projekte, Benutzerprofile, Kriterienkataloge, Analyseergebnisse). Sie stellen Operationen zum Erstellen, Lesen, Aktualisieren und Löschen bereit.
 
-Realisierung::  
-«crud»-Komponenten werden im `shared`-Modul implementiert und nutzen den technischen Firestore-Wrapper (`IFirestoreClient`).  
+Realisierung::
+«crud»-Komponenten werden im `shared`-Modul implementiert und greifen primär über `IFirestoreClient` auf Firestore zu.
 
-Zusätzliche Hinweise::
-* Jede «crud»-Komponente stellt ein Interface bereit (z. B. `IKursVerwaltung`, `IProjektVerwaltung`).
-* Der Zugriff auf Firestore erfolgt ausschließlich über `IFirestoreClient`.
+Wichtig::
+Die Backend-/KI-Aufrufe erfolgen *nicht* in den CRUD-Komponenten, sondern in der Logikschicht (z. B. `AnalyseSteuerung`/`KISteuerung`) über den `IRestClient` (Callable Functions).
 
 [[sec:clientKomponenten]]
 == «client»-Komponenten
 
-Verantwortlichkeit::  
+Verantwortlichkeit::
 «client»-Komponenten kapseln technische Infrastrukturzugriffe: Firestore, Firebase Authentication, Firebase Storage sowie Backend-Aufrufe (Cloud Functions). Dadurch bleibt die fachliche Logik (Services) von SDK-Details entkoppelt.
 
-Realisierung::  
+Realisierung::
 Implementierung im KMP-`shared`-Modul mittels geeigneter KMP-Bibliotheken (z. B. `dev.gitlive:firebase-*`) und plattformspezifischer Adapter.
 
-Hinweis zu Backend-Aufrufen::  
-Die Kommunikation zu Cloud Functions erfolgt in CodeScope über *Firebase Callable Functions*. Auf Android wird dies über das Firebase SDK realisiert; auf Desktop erfolgt der Aufruf kompatibel zum Callable-Protokoll über HTTPS. Der Name `RestClient` beschreibt hierbei den technischen HTTP-Transport, auch wenn die Semantik Callable Functions entspricht.
-
-Zusätzliche Hinweise::
-* Schnittstellen: `IFirestoreClient`, `IAuthProvider`, `IFirebaseStorageClient`, `IRestClient`
-* Zweck: Kapselung von SDK-/Transportdetails (Auth, Firestore, Storage, Callable/HTTP)
+Hinweis zu Backend-Aufrufen::
+Die Kommunikation zu Cloud Functions erfolgt in CodeScope über *Firebase Callable Functions*. Auf Android wird dies über das Firebase SDK realisiert; auf Desktop erfolgt der Aufruf kompatibel zum Callable-Protokoll über HTTPS. Der Name `RestClient` beschreibt den technischen HTTP-Transport, auch wenn die Semantik Callable Functions entspricht.
 
 [[sec:uiKomponenten]]
 == «UI»-Komponenten
 
-Verantwortlichkeit::  
+Verantwortlichkeit::
 «UI»-Komponenten stellen die Benutzeroberfläche bereit. Desktop und Android besitzen jeweils einen plattformspezifischen Einstiegspunkt, nutzen aber gemeinsame Screens und UI-Logik über Compose Multiplatform (`SharedUI`).
 
 == Komponente `DesktopAppUI`
 Archetyp:: «UI»
 Verantwortlichkeit:: Darstellung und Interaktion für die Desktop-Benutzeroberfläche (z. B. Upload lokaler Ordner/ZIP-Archive).
 Realisierung:: JVM-Desktop-Anwendung, die `SharedUI` instanziiert.
-Schnittstelle:: `ISharedUI`
-Benutzt:: `ISharedUI`
 
 == Komponente `AndroidAppUI`
 Archetyp:: «UI»
 Verantwortlichkeit:: Darstellung und Interaktion für die Android-Benutzeroberfläche (Lifecycle, Permissions, mobile Navigation).
 Realisierung:: Android-App, die `SharedUI` instanziiert.
-Schnittstelle:: `ISharedUI`
-Benutzt:: `ISharedUI`
 
 == Komponente `SharedUI`
 Archetyp:: «UI»
@@ -164,85 +170,71 @@ Benutzt:: «service»-Komponenten (z. B. `IAnalyseSteuerung`, `ILoginSteuerung`,
 == Komponente `AnalyseSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit:: Koordiniert den Analyseprozess (inkl. Batch-Analyse), startet Backend-Aufrufe und verarbeitet Rückgaben.
-Schnittstelle:: `IAnalyseSteuerung`
-Benutzt:: `IAnalyseVerwaltung`, `IRestClient`
+Benutzt:: `IAnalyseVerwaltung` (Persistenz/Status), `IRestClient` (Callable/HTTP)
 
 == Komponente `ProjektSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit:: Projektmanagement: Validierung von Uploads, Metadaten, Vorbereitung für Analyse.
-Schnittstelle:: `IProjektSteuerung`
 Benutzt:: `IProjektVerwaltung`, `IProjektStorage`
 
 == Komponente `AdminSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit:: Administrative Funktionen wie Rollenzuweisungen und System-Checks (Admin-Panel).
-Schnittstelle:: `IAdminSteuerung`
 Benutzt:: `IBenutzerVerwaltung`
 
 == Komponente `KriterienkatalogSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit:: Verwaltung von Kriterienkatalogen (Erstellen, Bearbeiten, Löschen, Import/Export).
-Schnittstelle:: `IKriterienkatalogSteuerung`
 Benutzt:: `IKriterienKatalogVerwaltung`
 
 == Komponente `LoginSteuerung`
 Archetyp:: «service»
 Verantwortlichkeit:: Login/Logout/Registrierung und Laden des Benutzerprofils.
-Schnittstelle:: `ILoginSteuerung`
 Benutzt:: `IAuthProvider`, `IBenutzerVerwaltung`
 
 == Komponente `KISteuerung` (optional)
 Archetyp:: «service»
-Verantwortlichkeit:: Optionale Steuerung von Modell-/KI-Konfigurationen (z. B. Vorauswahl, Umschaltung, Metadaten).
-Schnittstelle:: `IKISteuerung`
+Verantwortlichkeit:: Optionale Kapselung von KI-/Modell-Konfiguration (z. B. Auswahl, Metadaten, Modell-IDs).
 Benutzt:: `IRestClient`
 
 == Komponente `StudentKursSteuerung` (optional)
 Archetyp:: «service»
 Verantwortlichkeit:: Kurslogik für Studierende (Beitritt, Austritt, gefilterte Sicht).
-Schnittstelle:: `IStudentKursSteuerung`
 Benutzt:: `IKursVerwaltung`
 
 == Komponente `DozentKursSteuerung` (optional)
 Archetyp:: «service»
 Verantwortlichkeit:: Kurslogik für Dozenten (Kurse erstellen, Mitglieder verwalten, Einsicht).
-Schnittstelle:: `IDozentKursSteuerung`
 Benutzt:: `IKursVerwaltung`
 
 == Komponente `ProjektStorage`
 Archetyp:: «service»
 Verantwortlichkeit:: Upload/Verwaltung von Quellcode-Artefakten (z. B. ZIP) in Firebase Storage.
-Schnittstelle:: `IProjektStorage`
 Benutzt:: `IFirebaseStorageClient`
 
-== Komponente `KursVerwaltung`
+== Komponente `AnalyseVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit:: Persistenzzugriff für Kurse (Mapping Firestore ↔ Kurs-Objekte).
-Schnittstelle:: `IKursVerwaltung`
+Verantwortlichkeit:: Persistenzzugriff für Analyseaufträge/-ergebnisse und Statusverfolgung.
 Benutzt:: `IFirestoreClient`
 
 == Komponente `ProjektVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit:: Persistenzzugriff für Projekte und deren Metadaten.
-Schnittstelle:: `IProjektVerwaltung`
+Verantwortlichkeit:: Persistenzzugriff für Projekte und deren Metadaten (inkl. Storage-Referenzen).
+Benutzt:: `IFirestoreClient` (und optional `IFirebaseStorageClient`, falls Upload/Storage-Operationen hier mitgekapselt werden)
+
+== Komponente `KursVerwaltung`
+Archetyp:: «crud»
+Verantwortlichkeit:: Persistenzzugriff für Kurse.
 Benutzt:: `IFirestoreClient`
 
 == Komponente `BenutzerVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit:: Persistenzzugriff für Benutzerprofile inkl. Rollen.
-Schnittstelle:: `IBenutzerVerwaltung`
 Benutzt:: `IFirestoreClient`
 
 == Komponente `KriterienKatalogVerwaltung`
 Archetyp:: «crud»
 Verantwortlichkeit:: Persistenzzugriff für Kriterienkataloge (Metadaten + Storage-Referenzen).
-Schnittstelle:: `IKriterienKatalogVerwaltung`
-Benutzt:: `IFirestoreClient`
-
-== Komponente `AnalyseVerwaltung`
-Archetyp:: «crud»
-Verantwortlichkeit:: Persistenzzugriff für Analyseaufträge/-ergebnisse und Statusverfolgung.
-Schnittstelle:: `IAnalyseVerwaltung`
 Benutzt:: `IFirestoreClient`
 
 == Komponente `FirestoreClient`
@@ -266,5 +258,5 @@ Verantwortlichkeit:: Wrapper für Firebase Authentication (Google Sign-In, Token
 Schnittstelle:: `IAuthProvider`
 Nutzt:: z. B. `dev.gitlive:firebase-auth`
 
-Implementierungshinweis::  
-Alle «service»- und «crud»-Komponenten sind im KMP-`shared`-Modul implementiert. Die «client»-Komponenten kapseln plattformspezifische SDKs und Transportdetails (Auth, Firestore, Storage, Callable/HTTP). Optionale Komponenten sind eindeutig als optional gekennzeichnet.
+Implementierungshinweis::
+Alle «service»- und «crud»-Komponenten sind im KMP-`shared`-Modul implementiert. Die «client»-Komponenten kapseln plattformspezifische SDKs und Transportdetails (Auth, Firestore, Storage, Callable/HTTP).
