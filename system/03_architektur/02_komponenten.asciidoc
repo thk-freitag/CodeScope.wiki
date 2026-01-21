@@ -1,38 +1,19 @@
 [[sec:komponenten]]
 = [[sec:komponenten]] Komponenten
 
-////
-Komponente:
-Presentation Layer:
-Desktop Gui
-Android Gui
-Shared Gui
+In diesem Abschnitt wird das System *CodeScope* in seine wesentlichen internen Komponenten zerlegt. Die Darstellung orientiert sich an der Kotlin-Multiplatform-Architektur: Plattform-spezifische Einstiegspunkte (Desktop/Android) nutzen gemeinsame UI- und Logikanteile aus dem `shared`-Modul.
 
-Logic Layer:
-AnalyseSteuerung
-ProjektSteuerung
-AdminSteuerung
-KriterienkatalogSteuerung
-LoginSteuerung
-KISteuerung (Optional)
-StudentKursSteuerung (Optional)
-DozentKursSteuerung (Optional)
-ProjektStorage
+Die Komponenten sind in vier Gruppen gegliedert:
 
-Data Access Layer:
-KursVerwaltung
-ProjektVerwaltung
-BenutzerVerwaltung
-KriterienKatalogVerwaltung
-AnalyseVerwaltung
-FirestoreClient
-RestClient
-AuthProvider
-////
+* *«UI»* – plattformabhängige und gemeinsame Benutzeroberflächen
+* *«service»* – fachliche Steuerung (Use-Case-Logik)
+* *«crud»* – Zugriff auf persistente Datenobjekte (Firestore)
+* *«client»* – technische Adapter zu Firebase-Diensten und Backend-Aufrufen
 
 [plantuml]
 [[fig:komponentendiagramm]]
------
+----
+@startuml
 left to right direction
 skinparam componentStyle rectangle
 
@@ -65,15 +46,15 @@ package logic {
     interface ILoginSteuerung
     LoginSteuerung - ILoginSteuerung
 
-    component KISteuerung <<service>>
+    component KISteuerung <<service>> #DDDDDD
     interface IKISteuerung
     KISteuerung - IKISteuerung
 
-    component StudentKursSteuerung <<service>>
+    component StudentKursSteuerung <<service>> #DDDDDD
     interface IStudentKursSteuerung
     StudentKursSteuerung - IStudentKursSteuerung
 
-    component DozentKursSteuerung <<service>>
+    component DozentKursSteuerung <<service>> #DDDDDD
     interface IDozentKursSteuerung
     DozentKursSteuerung - IDozentKursSteuerung
 
@@ -102,18 +83,24 @@ package dataaccess {
     component AnalyseVerwaltung <<crud>>
     interface IAnalyseVerwaltung
     AnalyseVerwaltung - IAnalyseVerwaltung
+}
 
+package clients {
     component FirestoreClient <<client>>
     interface IFirestoreClient
     FirestoreClient - IFirestoreClient
 
-    component RestClient <<client>>
-    interface IRestClient
-    RestClient - IRestClient
-
     component AuthProvider <<client>>
     interface IAuthProvider
     AuthProvider - IAuthProvider
+
+    component FirebaseStorageClient <<client>>
+    interface IFirebaseStorageClient
+    FirebaseStorageClient - IFirebaseStorageClient
+
+    component RestClient <<client>>
+    interface IRestClient
+    RestClient - IRestClient
 }
 
 ' Präsentation nutzt gemeinsame UI
@@ -126,21 +113,22 @@ SharedUI .> IProjektSteuerung : uses
 SharedUI .> IAdminSteuerung : uses
 SharedUI .> IKriterienkatalogSteuerung : uses
 SharedUI .> ILoginSteuerung : uses
-SharedUI .> IStudentKursSteuerung : uses
-SharedUI .> IDozentKursSteuerung : uses
+SharedUI .> IStudentKursSteuerung : uses (optional)
+SharedUI .> IDozentKursSteuerung : uses (optional)
 SharedUI .> IProjektStorage : uses
 
 ' Service -> CRUD / Client Abhängigkeiten
 AnalyseSteuerung .> IAnalyseVerwaltung : uses
+AnalyseSteuerung .> IRestClient : uses
 ProjektSteuerung .> IProjektVerwaltung : uses
 AdminSteuerung .> IBenutzerVerwaltung : uses
 KriterienkatalogSteuerung .> IKriterienKatalogVerwaltung : uses
 LoginSteuerung .> IAuthProvider : uses
 LoginSteuerung .> IBenutzerVerwaltung : uses
-KISteuerung .> IRestClient : uses
-StudentKursSteuerung .> IKursVerwaltung : uses
-DozentKursSteuerung .> IKursVerwaltung : uses
-AnalyseVerwaltung .> IRestClient : uses
+
+KISteuerung .> IRestClient : uses (optional)
+StudentKursSteuerung .> IKursVerwaltung : uses (optional)
+DozentKursSteuerung .> IKursVerwaltung : uses (optional)
 
 ' CRUD -> Firestore
 KursVerwaltung .> IFirestoreClient : uses
@@ -149,224 +137,187 @@ BenutzerVerwaltung .> IFirestoreClient : uses
 KriterienKatalogVerwaltung .> IFirestoreClient : uses
 AnalyseVerwaltung .> IFirestoreClient : uses
 
-' Layout/Hilfs-Verbindungen
-DesktopAppUI -[hidden]-> SharedUI
-SharedUI -[hidden]-> AndroidAppUI
+' Storage über technischen Client
+ProjektStorage .> IFirebaseStorageClient : uses
 
-AnalyseSteuerung -[hidden]-> ProjektSteuerung
-ProjektSteuerung -[hidden]-> AdminSteuerung
-AdminSteuerung -[hidden]-> KriterienkatalogSteuerung
+@enduml
+----
 
-LoginSteuerung -[hidden]-> KISteuerung
-KISteuerung -[hidden]-> StudentKursSteuerung
-StudentKursSteuerung -[hidden]-> DozentKursSteuerung
-
-KursVerwaltung -[hidden]-> ProjektVerwaltung
-ProjektVerwaltung -[hidden]-> BenutzerVerwaltung
-BenutzerVerwaltung -[hidden]-> KriterienKatalogVerwaltung
-AnalyseVerwaltung -[hidden]-> FirestoreClient
-FirestoreClient -[hidden]-> RestClient
-RestClient -[hidden]-> AuthProvider
------
+NOTE: Die Komponenten `KISteuerung`, `StudentKursSteuerung` und `DozentKursSteuerung` sind optional (grau dargestellt). Die Kernfunktionalität von CodeScope (Projekt-Upload, Analyse, Historie, Rollenverwaltung) ist ohne diese Komponenten lauffähig.
 
 [[sec:serviceKomponenten]]
 == «service»-Komponenten
-Verantwortlichkeit::
-«service»-Komponenten sind für die interne Steuerung und Datenverarbeitung in der App zuständig. In diesen Komponenten wird das Steuerungsverhalten aller Anwendungsfälle (z. B. Analyse starten, Projekt hochladen) realisiert. Sie bilden den Kern der Geschäftslogik.
-Realisierung::
-«service»-Komponenten werden manuell in Kotlin Multiplatform implementiert. Alle «service»-Komponenten befinden sich im `shared`-Bereich der App, damit sie plattformunabhängig von Android und Desktop genutzt werden können. Sie greifen auf «crud»- und «client»-Komponenten zu.
+
+Verantwortlichkeit::  
+«service»-Komponenten implementieren die Use-Case-Logik (Steuerungsschicht). Sie koordinieren Abläufe wie Upload, Analyse, Kursverwaltung oder Rollenzuweisungen und kapseln fachliche Regeln.  
+
+Realisierung::  
+Alle «service»-Komponenten werden im KMP-`shared`-Modul implementiert, damit sie plattformunabhängig von Desktop und Android genutzt werden können. Sie greifen auf «crud»- und «client»-Komponenten zu.
 
 Zusätzliche Hinweise::
-* Schnittstellen sind für alle «service»-Komponenten definiert (z. B. `IAnalyseSteuerung`, `IProjektSteuerung`, `ILoginSteuerung`).
-* Optionale Komponenten sind explizit als optional gekennzeichnet.
-* Explizite Abhängigkeiten (uses) sind in den Komponentenbeschreibungen angegeben.
+* Für jede «service»-Komponente existiert ein Interface (z. B. `IAnalyseSteuerung`, `ILoginSteuerung`).
+* Abhängigkeiten sind im Diagramm als `uses` modelliert.
+* Optionalität ist explizit gekennzeichnet.
 
 [[sec:crudKomponenten]]
 == «crud»-Komponenten
-Verantwortlichkeit::
-«crud»-Komponenten kapseln den Zugriff auf die persistierten Daten. Sie definieren die Methoden, um Objekte (wie Projekte, Kurse, Benutzer) in der Firestore-Datenbank zu verwalten.
-Realisierung::
-«crud»-Komponenten werden manuell in Kotlin Multiplatform mithilfe des Google Firebase SDKs implementiert. Alle «crud»-Komponenten befinden sich im `shared`-Bereich der App, damit sie plattformunabhängig von Android und Desktop genutzt werden können.
+
+Verantwortlichkeit::  
+«crud»-Komponenten kapseln den Zugriff auf persistente Entitäten (z. B. Kurse, Projekte, Benutzerprofile, Kriterienkataloge, Analyseergebnisse). Sie stellen die notwendigen Operationen zum Erstellen, Lesen, Aktualisieren und Löschen bereit.
+
+Realisierung::  
+«crud»-Komponenten werden im `shared`-Modul implementiert und nutzen den technischen Firestore-Wrapper (`IFirestoreClient`).  
 
 Zusätzliche Hinweise::
-* Jede «crud»-Komponente stellt eine Interface-Schnittstelle bereit (z. B. `IKursVerwaltung`, `IProjektVerwaltung`).
-* CRUD-Komponenten nutzen den technischen Firestore-Wrapper (`IFirestoreClient`) zur Persistenz.
+* Jede «crud»-Komponente stellt ein Interface bereit (z. B. `IKursVerwaltung`, `IProjektVerwaltung`).
+* Der Zugriff auf Firestore erfolgt ausschließlich über `IFirestoreClient`.
 
 [[sec:clientKomponenten]]
 == «client»-Komponenten
-Verantwortlichkeit::
-«client»-Komponenten ermöglichen die Kommunikation mit externen Schnittstellen und Infrastruktur-Diensten wie Google Firestore, Firebase Authentication oder den Cloud Functions.
-Realisierung::
-Implementierung im `shared`-Modul mittels Firebase SDK und Kotlin Multiplatform. Sie abstrahieren die Netzwerkkommunikation und API-Details von der Geschäftslogik.
+
+Verantwortlichkeit::  
+«client»-Komponenten kapseln technische Infrastrukturzugriffe: Firestore, Firebase Authentication, Firebase Storage sowie Backend-Aufrufe (Cloud Functions). Dadurch bleibt die fachliche Logik (Services) von SDK-Details entkoppelt.
+
+Realisierung::  
+Implementierung im KMP-`shared`-Modul mittels geeigneter KMP-Bibliotheken (z. B. `dev.gitlive:firebase-*`) und plattformspezifischer Adapter.
+
+Hinweis zu Backend-Aufrufen::  
+Die Kommunikation zu Cloud Functions erfolgt in CodeScope über *Firebase Callable Functions*. Auf Android wird dies über das Firebase SDK realisiert; auf Desktop erfolgt der Aufruf kompatibel zum Callable-Protokoll über HTTPS. Der Name `RestClient` beschreibt hierbei den technischen HTTP-Transport, auch wenn die Semantik Callable Functions entspricht.
 
 Zusätzliche Hinweise::
-* Schnittstellen: `IFirestoreClient`, `IRestClient`, `IAuthProvider`.
-* Zweck: Kapselung plattformspezifischer SDKs (Firestore, Auth, HTTP). Nutzung z. B. `dev.gitlive:firebase-auth` für Auth.
+* Schnittstellen: `IFirestoreClient`, `IAuthProvider`, `IFirebaseStorageClient`, `IRestClient`
+* Zweck: Kapselung von SDK-/Transportdetails (Auth, Firestore, Storage, Callable/HTTP)
 
 [[sec:uiKomponenten]]
 == «UI»-Komponenten
-Verantwortlichkeit::
-«UI»-Komponenten sind verantwortlich für die visuelle Darstellung der App und ermöglichen dem Nutzer, im Rahmen seiner Berechtigung, die Anwendung über die grafische Oberfläche zu steuern.
+
+Verantwortlichkeit::  
+«UI»-Komponenten stellen die Benutzeroberfläche bereit. Desktop und Android besitzen jeweils einen plattformspezifischen Einstiegspunkt, nutzen aber gemeinsame Screens und UI-Logik über Compose Multiplatform (`SharedUI`).
 
 == Komponente `DesktopAppUI`
 Archetyp:: «UI»
-Verantwortlichkeit::
-Darstellung und Interaktion für die Desktop-Benutzeroberfläche. Sie ermöglicht spezifische Desktop-Funktionen wie ZIP-Archiven für den Upload.
-Realisierung::
-Implementiert als JVM-Anwendung. Sie instanziiert die `SharedUI` und stellt den Einstiegspunkt für die Desktop-Anwendung dar.
+Verantwortlichkeit:: Darstellung und Interaktion für die Desktop-Benutzeroberfläche (z. B. Upload lokaler Ordner/ZIP-Archive).
+Realisierung:: JVM-Desktop-Anwendung, die `SharedUI` instanziiert.
 Schnittstelle:: `ISharedUI`
 Benutzt:: `ISharedUI`
 
 == Komponente `AndroidAppUI`
 Archetyp:: «UI»
-Verantwortlichkeit::
-Darstellung und Interaktion für die Android-Benutzeroberfläche. Sie behandelt mobile Interaktionsmuster, Lifecycle-Events der App und Permissions.
-Realisierung::
-Implementierung als Android-App. Sie instanziiert die `SharedUI` und stellt den Einstiegspunkt für die Android-Anwendung dar.
+Verantwortlichkeit:: Darstellung und Interaktion für die Android-Benutzeroberfläche (Lifecycle, Permissions, mobile Navigation).
+Realisierung:: Android-App, die `SharedUI` instanziiert.
 Schnittstelle:: `ISharedUI`
 Benutzt:: `ISharedUI`
 
 == Komponente `SharedUI`
 Archetyp:: «UI»
-Verantwortlichkeit::
-Bereitstellung der gemeinsamen UI-Logik, Screens (Dashboard, Login, Editor, Listen) und UI-Elemente (Buttons, Cards).
-Realisierung::
-Realisierung im `shared`-Modul mit Compose Multiplatform.
-Benutzt:: gesamte package `logic` (z. B. `IAnalyseSteuerung`, `IProjektSteuerung`, `ILoginSteuerung`, `IProjektStorage`)
+Verantwortlichkeit:: Gemeinsame Screens und UI-Elemente (Compose Multiplatform) sowie ViewModel-/UI-Logik.
+Realisierung:: `shared`-Modul mit Compose Multiplatform.
+Benutzt:: «service»-Komponenten (z. B. `IAnalyseSteuerung`, `ILoginSteuerung`, `IProjektStorage`)
 
 == Komponente `AnalyseSteuerung`
 Archetyp:: «service»
-Verantwortlichkeit::
-Koordination des gesamten Analyseprozesses. Sie steuert den Ablauf von der Auftragserteilung bis zum Empfang der Ergebnisse, inklusive Batch-Verarbeitung für mehrere Projekte.
+Verantwortlichkeit:: Koordiniert den Analyseprozess (inkl. Batch-Analyse), startet Backend-Aufrufe und verarbeitet Rückgaben.
 Schnittstelle:: `IAnalyseSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
-Benutzt:: `IAnalyseVerwaltung`, optional `IRestClient` (für externe Analyse-APIs)
+Benutzt:: `IAnalyseVerwaltung`, `IRestClient`
 
 == Komponente `ProjektSteuerung`
 Archetyp:: «service»
-Verantwortlichkeit::
-Geschäftslogik für Projektmanagement. Validiert hochgeladene Dateien, extrahiert Metadaten (z. B. aus Git-Repositories) und bereitet Daten für die Analyse vor.
+Verantwortlichkeit:: Projektmanagement: Validierung von Uploads, Metadaten, Vorbereitung für Analyse.
 Schnittstelle:: `IProjektSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IProjektVerwaltung`, `IProjektStorage`
 
 == Komponente `AdminSteuerung`
 Archetyp:: «service»
-Verantwortlichkeit::
-Logik für administrative Aufgaben. Verwaltet Systemzustände und sensitive Benutzeroperationen wie Rollenzuweisungen.
+Verantwortlichkeit:: Administrative Funktionen wie Rollenzuweisungen und System-Checks (Admin-Panel).
 Schnittstelle:: `IAdminSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IBenutzerVerwaltung`
 
 == Komponente `KriterienkatalogSteuerung`
 Archetyp:: «service»
-Verantwortlichkeit::
-Verwaltung der Fragenkataloge. Logik zum Erstellen, Editieren (Versionierung) und Validieren von Kriterien sowie Import/Export-Funktionen.
+Verantwortlichkeit:: Verwaltung von Kriterienkatalogen (Erstellen, Bearbeiten, Löschen, Import/Export).
 Schnittstelle:: `IKriterienkatalogSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IKriterienKatalogVerwaltung`
 
 == Komponente `LoginSteuerung`
 Archetyp:: «service»
-Verantwortlichkeit::
-Steuerung der Authentifizierungsflüsse. Login, Logout, Registrierung und das Abrufen des aktuellen Benutzerprofils beim Start.
+Verantwortlichkeit:: Login/Logout/Registrierung und Laden des Benutzerprofils.
 Schnittstelle:: `ILoginSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IAuthProvider`, `IBenutzerVerwaltung`
 
 == Komponente `KISteuerung` (optional)
 Archetyp:: «service»
-Verantwortlichkeit::
-Steuert die Nutzung bzw. Konfiguration externer KI-Modelle (z. B. Gemini, GPT).
+Verantwortlichkeit:: Optionale Steuerung von Modell-/KI-Konfigurationen (z. B. Vorauswahl, Umschaltung, Metadaten).
 Schnittstelle:: `IKISteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IRestClient`
 
 == Komponente `StudentKursSteuerung` (optional)
 Archetyp:: «service»
-Verantwortlichkeit::
-Kurslogik für Studierende. Validiert Beitrittscodes und filtert Kursinhalte.
+Verantwortlichkeit:: Kurslogik für Studierende (Beitritt, Austritt, gefilterte Sicht).
 Schnittstelle:: `IStudentKursSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IKursVerwaltung`
 
 == Komponente `DozentKursSteuerung` (optional)
 Archetyp:: «service»
-Verantwortlichkeit::
-Kurslogik für Dozenten. Erstellung von Kursen, Generierung von Einladungs-Codes, Entfernen von Mitgliedern und Einsicht in alle Studentenergebnisse.
+Verantwortlichkeit:: Kurslogik für Dozenten (Kurse erstellen, Mitglieder verwalten, Einsicht).
 Schnittstelle:: `IDozentKursSteuerung`
-Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IKursVerwaltung`
 
 == Komponente `ProjektStorage`
 Archetyp:: «service»
-Verantwortlichkeit::
-Technische Komponente zum Hochladen/Verwalten von Projektquellcode (z. B. ZIP-Dateien) in objektbasiertem Speicher.
+Verantwortlichkeit:: Upload/Verwaltung von Quellcode-Artefakten (z. B. ZIP) in Firebase Storage.
 Schnittstelle:: `IProjektStorage`
-Realisierung:: Implementierung als Wrapper um `IFirebaseStorageClient` im `shared`-Modul.
 Benutzt:: `IFirebaseStorageClient`
 
 == Komponente `KursVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit::
-Datenzugriff auf die Ressource "Kurs". Mappt Datenbank-Dokumente auf Kurs-Objekte.
+Verantwortlichkeit:: Persistenzzugriff für Kurse (Mapping Firestore ↔ Kurs-Objekte).
 Schnittstelle:: `IKursVerwaltung`
-Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
 Benutzt:: `IFirestoreClient`
 
 == Komponente `ProjektVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit::
-Datenzugriff auf die Ressource "Projekt". Verwaltet Metadaten und Verknüpfungen zum User.
+Verantwortlichkeit:: Persistenzzugriff für Projekte und deren Metadaten.
 Schnittstelle:: `IProjektVerwaltung`
-Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
 Benutzt:: `IFirestoreClient`
 
 == Komponente `BenutzerVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit::
-Datenzugriff auf Benutzerprofile. Speichert Einstellungen und Rollen.
+Verantwortlichkeit:: Persistenzzugriff für Benutzerprofile inkl. Rollen.
 Schnittstelle:: `IBenutzerVerwaltung`
-Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
 Benutzt:: `IFirestoreClient`
 
 == Komponente `KriterienKatalogVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit::
-Datenzugriff auf Kriterienkataloge.
+Verantwortlichkeit:: Persistenzzugriff für Kriterienkataloge (Metadaten + Storage-Referenzen).
 Schnittstelle:: `IKriterienKatalogVerwaltung`
-Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
 Benutzt:: `IFirestoreClient`
 
 == Komponente `AnalyseVerwaltung`
 Archetyp:: «crud»
-Verantwortlichkeit::
-Datenzugriff und Erstellung von Analyseergebnissen. Speichert das generierte Feedback und Scores. Dient als Abstraktionslayer zwischen `AnalyseSteuerung` und externen Services.
+Verantwortlichkeit:: Persistenzzugriff für Analyseaufträge/-ergebnisse und Statusverfolgung.
 Schnittstelle:: `IAnalyseVerwaltung`
-Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
-Benutzt:: `IFirestoreClient`, optional `IRestClient`
+Benutzt:: `IFirestoreClient`
 
 == Komponente `FirestoreClient`
 Archetyp:: «client»
-Verantwortlichkeit::
-Technischer Wrapper für die Google Firestore Datenbank. Initialisiert die Verbindung und ermöglicht die Kommunikation mit der Datenbank.
+Verantwortlichkeit:: Technischer Wrapper für Firestore (Initialisierung, Zugriff, Serialisierung).
 Schnittstelle:: `IFirestoreClient`
-Realisierung:: s. <<sec:clientKomponenten, «client»-Komponenten>>
+
+== Komponente `FirebaseStorageClient`
+Archetyp:: «client»
+Verantwortlichkeit:: Technischer Wrapper für Firebase Storage (Upload/Download, Pfad-Handling).
+Schnittstelle:: `IFirebaseStorageClient`
 
 == Komponente `RestClient`
 Archetyp:: «client»
-Verantwortlichkeit::
-Generischer HTTP-Client für REST-Anfragen an das Backend (Cloud Functions). Behandelt Timeouts und Serialisierung.
+Verantwortlichkeit:: Technischer Client für Backend-Aufrufe (Firebase Callable via SDK/HTTPS), inkl. Serialisierung und Timeouts.
 Schnittstelle:: `IRestClient`
-Realisierung:: s. <<sec:clientKomponenten, «client»-Komponenten>>
 
 == Komponente `AuthProvider`
 Archetyp:: «client»
-Verantwortlichkeit::
-Wrapper für Authentifizierungsdienste. Verwaltet OAuth2-/Firebase-Auth-Flows (Google Sign-In).
+Verantwortlichkeit:: Wrapper für Firebase Authentication (Google Sign-In, Token, Session).
 Schnittstelle:: `IAuthProvider`
-Realisierung:: s. <<sec:clientKomponenten, «client»-Komponenten>>
-Nutzt:: `dev.gitlive:firebase-auth` zur Anbindung nativer Sign-In SDKs.
+Nutzt:: z. B. `dev.gitlive:firebase-auth`
 
-Implementierungshinweis::
-Alle \<<service\>\> und \<<crud\>\> Komponenten werden im `shared`-Modul (Kotlin Multiplatform) implementiert. \<<client\>\> Komponenten kapseln plattformspezifische SDKs (Firestore, Auth, HTTP). Optionale Komponenten sind eindeutig als optional gekennzeichnet.
+Implementierungshinweis::  
+Alle «service»- und «crud»-Komponenten sind im KMP-`shared`-Modul implementiert. Die «client»-Komponenten kapseln plattformspezifische SDKs und Transportdetails (Auth, Firestore, Storage, Callable/HTTP). Optionale Komponenten sind eindeutig als optional gekennzeichnet.
