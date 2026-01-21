@@ -211,7 +211,7 @@ Verantwortlichkeit::
 == Komponente `DesktopAppUI`
 Archetyp:: «UI»
 Verantwortlichkeit::
-Darstellung und Interaktion für die Desktop-Benutzeroberfläche. Sie ermöglicht spezifische Desktop-Funktionen wie ZIP-Archiven für den Upload.
+Darstellung und Interaktion für die Desktop-Benutzeroberfläche. Sie ermöglicht spezifische Desktop-Funktionen wie ZIP-Archive für den Upload.
 Realisierung::
 Implementiert als JVM-Anwendung. Sie instanziiert die `SharedUI` und stellt den Einstiegspunkt für die Desktop-Anwendung dar.
 Schnittstelle:: `ISharedUI`
@@ -240,7 +240,7 @@ Verantwortlichkeit::
 Koordination des gesamten Analyseprozesses. Sie steuert den Ablauf von der Auftragserteilung bis zum Empfang der Ergebnisse, inklusive Batch-Verarbeitung für mehrere Projekte.
 Schnittstelle:: `IAnalyseSteuerung`
 Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
-Benutzt:: `IAnalyseVerwaltung`, optional `IRestClient` (für externe Analyse-APIs)
+Benutzt:: `IAnalyseVerwaltung`, `IRestClient` (für externe Analyse-APIs)
 
 == Komponente `ProjektSteuerung`
 Archetyp:: «service»
@@ -278,6 +278,7 @@ Benutzt:: `IAuthProvider`, `IBenutzerVerwaltung`
 Archetyp:: «service»
 Verantwortlichkeit::
 Steuert die Nutzung bzw. Konfiguration externer KI-Modelle (z. B. Gemini, GPT).
+Sie kapselt optionale Konfigurations- oder Vorauswahllogik und stellt keine eigene Analysefunktion bereit.
 Schnittstelle:: `IKISteuerung`
 Realisierung:: s. <<sec:serviceKomponenten, «service»-Komponenten>>
 Benutzt:: `IRestClient`
@@ -320,7 +321,7 @@ Verantwortlichkeit::
 Datenzugriff auf die Ressource "Projekt". Verwaltet Metadaten und Verknüpfungen zum User.
 Schnittstelle:: `IProjektVerwaltung`
 Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
-Benutzt:: `IFirestoreClient`
+Benutzt:: `IFirestoreClient`, `IFirebaseStorageClient`
 
 == Komponente `BenutzerVerwaltung`
 Archetyp:: «crud»
@@ -344,7 +345,7 @@ Verantwortlichkeit::
 Datenzugriff und Erstellung von Analyseergebnissen. Speichert das generierte Feedback und Scores. Dient als Abstraktionslayer zwischen `AnalyseSteuerung` und externen Services.
 Schnittstelle:: `IAnalyseVerwaltung`
 Realisierung:: s. <<sec:crudKomponenten, «crud»-Komponenten>>
-Benutzt:: `IFirestoreClient`, optional `IRestClient`
+Benutzt:: `IFirestoreClient`, `IRestClient`
 
 == Komponente `FirestoreClient`
 Archetyp:: «client»
