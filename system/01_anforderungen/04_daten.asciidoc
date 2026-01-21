@@ -8,7 +8,7 @@ Ebene. Ziel ist es, ein gemeinsames Verständnis der zentralen Entitäten zu sch
 dabei auf technische Details der Speicherung (z. B. in Firebase) einzugehen.
 
 [[sec:LD01]]
-== /LD01/ Project
+== [[sec:LD01]] /LD01/ Project
 Ein *Project* repräsentiert eine von einem Benutzer hochgeladene Codebasis, die durch die KI
 analysiert werden soll. Jedes Projekt enthält Metadaten (z. B. Projektname, Upload-Datum)
 sowie Referenzen auf den zugehörigen Kriterienkatalog und die Analyseergebnisse. Die
@@ -23,7 +23,7 @@ Attribute (Beispiele):
 - status (z. B. „UPLOADED“, „ANALYZED“, „REVIEWED“)
 
 [[sec:LD02]]
-== /LD02/ CriteriaCatalog
+== [[sec:LD02]] /LD02/ CriteriaCatalog
 Ein *CriteriaCatalog* ist eine Sammlung von Fragen und Bewertungskriterien, anhand derer die
 KI den Quellcode bewertet. Benutzer können mehrere unterschiedliche Kriterienkataloge
 definieren, z. B. für verschiedene Bewertungsschwerpunkte wie Codequalität oder
@@ -38,7 +38,7 @@ Attribute (Beispiele):
 - lastUpdated
 
 [[sec:LD03]]
-== /LD03/ AnalysisResult
+== [[sec:LD03]] /LD03/ AnalysisResult
 Ein *AnalysisResult* ist das Ergebnis einer durch die KI durchgeführten Codeanalyse. Es
 enthält erkannte Schwächen, Stärken sowie Verbesserungsvorschläge. Jedes Analyseergebnis
 ist eindeutig einem Projekt sowie einem Kriterienkatalog zugeordnet.
@@ -56,7 +56,7 @@ Attribute (Beispiele):
 - updatedAt
 
 [[sec:LD04]]
-== /LD04/ User
+== [[sec:LD04]] /LD04/ User
 Ein *User* stellt eine Person dar, die das System verwendet. Benutzer können Studierende,
 Dozenten oder Administratoren sein. Die Authentifizierung erfolgt über einen
 Google-Login (Firebase Authentication). Benutzer können eigene Projekte, Analysen und
@@ -69,7 +69,7 @@ Attribute (Beispiele):
 - role (z. B. „STUDENT“, „LECTURER“, „ADMIN“)
 
 [[sec:LD05]]
-== /LD05/ Course
+== [[sec:LD05]] /LD05/ Course
 Ein *Course* dient der Bündelung von Benutzern (Dozenten und Studierenden) und fachlichen
 Ressourcen. Er ermöglicht es Dozenten, Kriterienkataloge gezielt mit einer Gruppe von
 Studierenden zu teilen und deren Analyseergebnisse einzusehen. Studierende treten einem
@@ -83,7 +83,7 @@ Attribute (Beispiele):
 - sharedCatalogIds
 
 [[sec:LD06]]
-== /LD06/ Beziehungen zwischen den Entitäten
+== [[sec:LD61]] /LD06/ Beziehungen zwischen den Entitäten
 
 - Ein *User* kann mehrere *Projects* besitzen.
 - Ein *User* (Dozent) kann mehrere *Courses* erstellen und leiten.
