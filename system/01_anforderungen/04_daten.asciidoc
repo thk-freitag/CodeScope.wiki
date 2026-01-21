@@ -1,5 +1,5 @@
 [[sec:daten]]
-= Daten
+= [[sec:daten]]  Daten
 
 Im System CodeScope werden verschiedene Entitätstypen verarbeitet, die für die Durchführung
 und Verwaltung von automatisierten Codeanalysen notwendig sind. Die folgenden Abschnitte
