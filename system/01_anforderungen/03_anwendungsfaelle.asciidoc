@@ -281,15 +281,3 @@ Beschreibung:: Admins können alle im System angelegten Kurse einsehen und diese
 Priorität:: Muss
 Akteur:: KI
 Beschreibung:: Die KI(Google Gemeni API als Standard) verwendet einen angegebenen Kriterienkatalog (/LF20/), und Quellcode (/LF10/), um eine Quellcodeanalyse durchzuführen.
-
-admin:
-alle nutzer sehen
-benutzer role andern
-benutzer deactivieren
-kurse löschen
-alle kurse anzeigen lassen
-
-student:
-kurs verlassen
-analyse teilen
-ki generierte kritierenkataloge erstellen
