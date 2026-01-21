@@ -112,7 +112,7 @@ Beschreibung:: Dozenten können einen von ihm verwalteten Kriterienkatalog (sieh
 [horizontal]
 Priorität:: Optional
 Akteur:: Student, Dozent
-Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen (/LF22/) zur Verfügung.
+Beschreibung:: Der Benutzer kann Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen (/LF22/) zur Verfügung.
 
 [[sec:LF24]]
 == [[sec:LF24]] /LF24/ KI-Kriterienkatalog erstellen
