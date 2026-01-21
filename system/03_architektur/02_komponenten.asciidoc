@@ -100,7 +100,7 @@ KriterienKatalogVerwaltung --> FirestoreClient
 ProjektStorage --> FirebaseStorageClient
 
 ' Optional: falls ProjektVerwaltung auch Storage-Referenzen/Uploads verwaltet
-ProjektVerwaltung ..> FirebaseStorageClient : (optional)
+ProjektVerwaltung ..> FirebaseStorageClient
 
 @enduml
 ----
