@@ -1,123 +1,182 @@
+// In dieser Datei wird ein Bild mittels image: eingebunden.
+// Daher sollte die relative Lage des Abbildungsverzeichnisses angegeben werden.
+ifndef::imagesdir[]
+:imagesdir: ../../abbildungen
+endif::[]
+
 [[sec:schnittstellen]]
 = [[sec:schnittstellen]] Schnittstellen
 
 [[sec:ui]]
 == [[sec:ui]] User Interface `CodeScope_Desktop` und `CodeScope_Android`
-
-In diesem Abschnitt werden die Benutzerschnittstellen der Desktop-Anwendung sowie der Android-App beschrieben.
-Beide Clients greifen auf denselben Funktionsumfang des Backends zu, unterscheiden sich jedoch im
-Bedienkonzept und im Umfang der dargestellten Funktionen.
+In diesem Abschnitt werden die Schnittstellen der Desktop-Anwendung und der Android-App beschrieben.  
 
 === Überblick -- Desktop-Anwendung
+.Desktop-Login
+image::01-Desktop-Login.png[01-Desktop-Login, width=100%]
+Login/Registrierung (<<sec:LF60>>, <<sec:LF61>>) via Google; Voraussetzung für Zugriff auf Projekte (<<sec:LF10>>), Kataloge (<<sec:LF20>>), Analysen (<<sec:LF30>>), Historie (<<sec:LF40>>).
 
-Die Desktop-Anwendung stellt den vollständigen Funktionsumfang von CodeScope bereit und richtet sich
-primär an Dozenten sowie Studierende zur Verwaltung, Analyse und Bewertung von Projekten.
+.Desktop-Dashboard-Student
+image::02-Desktop-Dashboard-Student.png[02-Desktop-Dashboard-Student, width=100%]
+Zentrale Navigation: Startpunkte für Quellcode hochladen (<<sec:LF10>>), Kriterienkatalog wählen/anzeigen (<<sec:LF20>>, <<sec:LF21>>), Analyse starten (<<sec:LF30>>), Historie ansehen (<<sec:LF40>>), Kursfunktionen (<<sec:LF71>>, <<sec:LF75>>).
 
-* Login/Registrierung via Google (<<sec:LF60>>, <<sec:LF61>>)
-* Upload von Quellcode (<<sec:LF10>>) und Kriterienkatalogen (<<sec:LF20>>)
-* Start von Einzel- und Batch-Analysen (<<sec:LF30>>, <<sec:LF80>>)
-* Verwaltung von Kriterienkatalogen (<<sec:LF23>>)
-* Kursverwaltung für Dozenten (<<sec:LF70>>–<<sec:LF73>>)
-* Anzeige und Nachbearbeitung von Analyseergebnissen (<<sec:LF40>>, <<sec:LF90>>, <<sec:LF31>>)
-* Administrationsfunktionen für Benutzerrollen (<<sec:LF100>>)
+.Desktop-Project-Upload
+image::03-Desktop-Project-Upload.png[03-Desktop-Project-Upload, width=100%]
+Upload von Einzelprojekt oder Archiv (Mehrfachprojekte für Batch, <<sec:LF10>>, <<sec:LF80>>); Validierung der ZIP-Struktur vor Analyse (Basis für <<sec:LF30>>).
 
-Die Desktop-Anwendung dient als zentrales Arbeitswerkzeug für umfangreiche Analyse- und
-Verwaltungsaufgaben.
+.Desktop-Analysis-Configuration
+image::04-Desktop-Analysis-Configuration.png[04-Desktop-Analysis-Configuration, width=100%]
+Auswahl Projekt (<<sec:LF10>>), Kriterienkatalog (<<sec:LF20>>, ggf. verwaltet über <<sec:LF23>>), optional geteilte Kurskataloge (<<sec:LF22>>), KI-Modell (<<sec:LF50>>); Start der Analyse (<<sec:LF30>>).
 
-=== Überblick -- Android-App
+.Desktop-Analysis-Results
+image::05-Desktop-Analysis-Results.png[05-Desktop-Analysis-Results, width=100%]
+Anzeige von Status, Score und Feedback nach Abschluss (<<sec:LF40>>); Möglichkeit zum Löschen von Ergebnissen (<<sec:LF41>>); Grundlage für manuelle Nachbearbeitung und Freigabe durch Dozenten (<<sec:LF90>>, <<sec:LF31>>).
 
-Die Android-App stellt eine mobile Variante von CodeScope dar und erlaubt Studierenden sowie
-Dozenten den Zugriff auf zentrale Funktionen unterwegs.
+.Desktop-Criteria-Management
+image::09-Desktop-Criteria-Management.png[09-Desktop-Criteria-Management, width=100%]
+Erstellen/Bearbeiten/Löschen von Kriterienkatalogen (<<sec:LF23>>), Teilen mit Kursen (<<sec:LF22>>); Auswahl für spätere Analysen (<<sec:LF20>>).
 
-Unterstützte Funktionen sind u. a.:
+.Desktop-Course-Teacher
+image::10-Desktop-Course-Teacher.png[10-Desktop-Course-Teacher, width=100%]
+Dozentensicht: Kursverwaltung (Anlegen <<sec:LF70>>), Mitgliederübersicht (<<sec:LF72>>), Entfernen von Mitgliedern (<<sec:LF73>>), Batch-Analysen starten (<<sec:LF80>>).
 
-* Login/Logout (<<sec:LF60>>, <<sec:LF61>>)
-* Upload von Quellcode-Projekten (<<sec:LF10>>)
-* Auswahl von Kriterienkatalogen (<<sec:LF20>>, <<sec:LF21>>)
-* Start von Analysen (<<sec:LF30>>)
-* Anzeige von Analyseergebnissen und Historie (<<sec:LF40>>, <<sec:LF31>>)
-* Kursfunktionen (<<sec:LF71>>, <<sec:LF75>>)
+.Desktop-Course-Student
+image::11-Desktop-Course-Student.png[11-Desktop-Course-Student, width=100%]
+Studentensicht des Kurses: Beitritt zu Kursen über Code/Link (<<sec:LF71>>), Mitglieder/Dozent ansehen (<<sec:LF75>>), Zugriff auf geteilte Kataloge (<<sec:LF22>>), Kurs verlassen (<<sec:LF74>>).
 
-Die mobile Anwendung konzentriert sich auf Kernfunktionen und bietet eine vereinfachte,
-touch-optimierte Benutzeroberfläche. Nicht dargestellte Detailfunktionen entsprechen
-inhaltlich der Desktop-Version und werden aus Gründen der Übersichtlichkeit nicht doppelt beschrieben.
+.Desktop-Kurs-bsp-Student
+image::20-Desktop-Kurs-bsp-Student.png[20-Desktop-Kurs-bsp-Student, width=100%]
+Detailansicht eines Kurses: Kontext für Analysen (<<sec:LF30>>), Kataloge (<<sec:LF22>>), Austritt (<<sec:LF74>>); Referenz zur Historie einzelner Kursanalysen (<<sec:LF40>>).
+
+.Desktop-Kurs-Management
+image::19-Desktop-Kurs-Management.png[19-Desktop-Kurs-Management, width=100%]
+Administratives Kurs-CRUD für Dozenten (<<sec:LF70>>, <<sec:LF72>>); rollenabhängige Aktionen (Dozent vs. Student).
+
+.Desktop-Assessment-Management
+image::12-Desktop-Assessment-Management.png[12-Desktop-Assessment-Management, width=100%]
+Manuelle Nachbearbeitung von Analyseergebnissen (<<sec:LF90>>), Finalisierung und Versand der Bewertung (<<sec:LF31>>), Löschfunktionen (<<sec:LF41>>).
+
+.Desktop-Admin-Panel
+image::13-Desktop-Admin-Panel.png[13-Desktop-Admin-Panel, width=100%]
+Rollenvergabe und administrative Funktionen (<<sec:LF100>>); Übersicht über Systementitäten (z. B. Nutzer/Kurse) zur Administration.
+
+.Desktop-Flow
+image::17-Desktop-Flow.png[17-Desktop-Flow, width=100%]
+Ablaufkette: Upload (<<sec:LF10>>), Katalog wählen/verwalten (<<sec:LF20>>, <<sec:LF23>>), Modell wählen (<<sec:LF50>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>), Bewertung verwalten/senden (<<sec:LF90>>, <<sec:LF31>>).
+
+.Desktop-Flow
+image::21-Desktop-Flow.png[21-Desktop-Flow, width=100%]
+Ablaufkette (Screenshots)
+
+=== Überblick -- Android-App  
+.Android-Login
+image::06-Android-Login.png[06-Android-Login, width=40%]
+Mobiler Login/Logout (<<sec:LF60>>, <<sec:LF61>>) für Zugriff auf persönliche Analysen (<<sec:LF40>>).
+
+.Android-Dashboard
+image::07-Android-Dashboard.png[07-Android-Dashboard, width=40%]
+Kompakte Übersicht: Einstieg zu Upload (<<sec:LF10>>), Katalogen (<<sec:LF21>>), Analyse starten (<<sec:LF30>>), Kursfunktionen (<<sec:LF71>>, <<sec:LF75>>).
+
+.Android-Results
+image::08-Android-Results.png[08-Android-Results, width=40%]
+Mobiles Resultat-Detail: Status, Score, Feedback (<<sec:LF40>>); Anzeige finaler Bewertung nach Versand (<<sec:LF31>>).
+
+.Android-Courses
+image::14-Android-Courses.png[14-Android-Courses, width=40%]
+Liste eigener Kurse: Beitritt (<<sec:LF71>>), Auswahl für geteilte Kataloge (<<sec:LF22>>), Zugriff auf Kursansicht (<<sec:LF75>>).
+
+.Android-Criteria
+image::15-Android-Criteria.png[15-Android-Criteria, width=40%]
+Anzeige verfügbarer Kriterienkataloge (<<sec:LF21>>), Auswahl für Analyse (<<sec:LF20>>); geteilt durch Dozenten (<<sec:LF22>>).
+
+.Android-Profile
+image::16-Android-Profile.png[16-Android-Profile, width=40%]
+Benutzerprofil: Kontoinformationen; Ausgangspunkt für Logout (<<sec:LF61>>).
+
+.Android-Flow
+image::18-Android-Flow.png[18-Android-Flow, width=100%]
+Mobiler Prozess: Login (<<sec:LF61>>), Kurs beitreten (<<sec:LF71>>), Katalog wählen (<<sec:LF20>>), Analyse starten (<<sec:LF30>>), KI-Ausführung (<<sec:LF110>>), Ergebnisse/Historie (<<sec:LF40>>).
+Die mobile App unterstützt den Upload von Projekten (<<sec:LF10>>) und konzentriert sich auf Kernfunktionen. Nicht dargestellte Screens sind identisch zur Desktop-Version und werden hier nicht wiederholt, um Redundanz zu vermeiden und die Übersichtlichkeit zu wahren.
 
 [[sec:api]]
 == [[sec:api]] API `CodeScope_WebAPI`
 
-Dieser Abschnitt beschreibt die vom System bereitgestellten Backend-Schnittstellen, die von der
-Desktop- und Android-Anwendung genutzt werden. Die API wird serverseitig über Google Firebase
-realisiert und über HTTPS angesprochen.
+Dieser Abschnitt beschreibt die Schnittstellen, die das CodeScope-System den beiden Client-Anwendungen (Android-App und Desktop-Anwendung)
+zur Verfügung stellt. Die Clients greifen über Firebase (Cloud Functions, Firestore, Storage) auf diese Schnittstellen zu. Die Kommunikation
+erfolgt über das Firebase-SDK; technisch werden die Aufrufe dabei über HTTPS übertragen.
 
 === Überblick
 
-CodeScope_WebAPI stellt eine HTTP-basierte Cloud-Function-Schnittstelle bereit, die konzeptionell
-REST-ähnlich aufgebaut ist. Die Kommunikation erfolgt technisch über das Firebase-SDK.
+CodeScope_WebAPI stellt eine HTTP-basierte Cloud-Function-Schnittstelle bereit, die konzeptionell REST-ähnlich aufgebaut ist.
+Sie wird serverseitig über Google Firebase bereitgestellt und besteht im Wesentlichen aus:
 
-Die Backend-Infrastruktur besteht aus:
-
-* HTTPS-getriggerten Firebase Cloud Functions
-* Cloud Firestore als dokumentenorientierte Datenbank
-* Firebase Storage zur Ablage von Quellcode-Archiven und Kriterienkatalogen
+* HTTPS-getriggerten Cloud Functions
+* Firestore als dokumentenorientierte Datenbank
+* Firebase Storage zur Ablage von hochgeladenen ZIP-Archiven und Kriterienkatalogen
 * Firebase Authentication zur Authentifizierung der Benutzer
 
-Kriterienkataloge werden in der aktuellen Ausbaustufe ausschließlich als einfache Textdateien
-(`.txt`) im Storage gespeichert und über Metadaten in Firestore referenziert.
+In der aktuellen Ausbaustufe unterstützt das System Kriterienkataloge ausschließlich als einfache Textdateien (`.txt`).
+Diese Dateien werden im Storage abgelegt und über Metadaten (z. B. Pfad, Name, Besitzer) in Firestore referenziert.
 
 === Kommunikationsmodell
 
-1. Der Benutzer authentifiziert sich über Firebase Authentication.
-2. Der Client lädt Quellcode (ZIP) oder Kriterienkataloge (TXT) in Firebase Storage hoch.
-3. Der Client ruft eine Cloud Function zur Analyse über das Firebase-SDK auf und übergibt
-   Referenzen auf Projekt, Kriterienkatalog und KI-Modell.
-4. Die Cloud Function führt die Analyse durch (inkl. KI-Aufruf) und speichert das Ergebnis
-   in Firestore.
-5. Die Clients lesen oder beobachten die relevanten Firestore-Dokumente und stellen die
-   Ergebnisse in der Benutzeroberfläche dar.
+1. Der Benutzer authentifiziert sich über Firebase Authentication (z. B. Google-Login).
+2. Der Client lädt ein ZIP mit dem Quellcode-Projekt in Firebase Storage hoch.
+3. Der Client ruft eine Cloud Function (Analyse) über das Firebase-SDK auf und übergibt Referenzen auf Projekt, Kriterienkatalog und KI-Modell
+   (siehe <<sec:LF30>> und <<sec:LF80>>).
+4. Die Cloud Function liest Quellcode und Kriterienkatalog aus Storage, führt die Analyse (inkl. KI-Aufruf) aus und schreibt die Ergebnisse nach Firestore.
+5. Die Clients lesen/observieren relevante Firestore-Dokumente (oder rufen sie explizit ab) und stellen die Analyseergebnisse in der UI dar.
 
-=== Bereitgestellte API-Endpunkte (konzeptionell)
+Damit stellt CodeScope_WebAPI die zentrale Integrationsschicht zwischen UI, Persistenz und Analyse-Logik dar.
 
-Die folgenden Endpunkte beschreiben die logisch bereitgestellten Cloud Functions.
-Alle Aufrufe sind authentifizierungspflichtig.
+=== Bereitgestellte API-Endpunkte (Cloud Functions, konzeptionell)
 
+Im Folgenden werden die wichtigsten Endpunkte beschrieben. Die Darstellung ist konzeptionell und entspricht logisch den bereitgestellten Cloud Functions.
+Alle Anfragen sind authentifizierungspflichtig und erwarten ein gültiges Firebase-ID-Token.
+
+[options="header",cols="2,1,3,3"]
 |===
-| Endpoint | Methode | Zweck
+| Endpoint
+| Methode
+| Eingaben (wichtigste Felder)
+| Ausgabe / Zweck
 
 | `/analyze`
 | POST
-| Startet eine Analyse für ein Projekt.
+| `projectId`, `catalogId`, `modelId`
+| Startet eine Analyse und gibt `analysisId` + Status zurück.
 
 | `/analysis/{id}`
 | GET
-| Liefert Status und Ergebnis einer Analyse.
+| `id` (Pfadparameter)
+| Liefert Status und – falls abgeschlossen – Analyseergebnis.
 
 | `/catalogs`
 | GET
-| Gibt verfügbare Kriterienkataloge zurück.
+| – (Benutzerkontext via Auth)
+| Gibt alle verfügbaren Kriterienkataloge zurück.
 
 | `/catalogs`
 | POST
-| Legt einen neuen Kriterienkatalog an.
+| `name`, `storageRef`
+| Legt einen neuen Kriterienkatalog in Firestore an.
 |===
 
 === Authentifizierung und Berechtigungen
 
-Alle API-Aufrufe setzen ein gültiges Firebase-ID-Token voraus. Die Berechtigungen der Benutzer
-(Student, Dozent, Admin) werden anhand der in Firestore gespeicherten Rolleninformationen geprüft.
-Abhängig von der Rolle werden Zugriffe auf Kurse, Projekte, Kriterienkataloge und Analysen
-eingeschränkt.
-
-Unberechtigte Zugriffe führen zu einer HTTP-Antwort mit dem Statuscode `403 Forbidden`.
+Alle beschriebenen Endpunkte setzen ein gültiges Firebase-ID-Token voraus. Berechtigungen werden anhand der in Firestore gespeicherten
+Rolleninformationen (Student, Dozent, Admin) geprüft. Abhängig von der Rolle werden Zugriffe auf Kurse, Projekte, Kataloge und Analysen eingeschränkt.
+Unberechtigte Zugriffe führen zu einer HTTP-Antwort mit Statuscode `403 Forbidden`.
 
 === Datenformate
 
 * **API-Transportformat:** JSON
-* **Quellcode:** ZIP-Archive (`application/zip`) im Firebase Storage
-* **Kriterienkataloge:** Textdateien (`text/plain`) im Firebase Storage
+* **Kriterienkataloge:** Textdateien (`.txt`, MIME-Typ `text/plain`) im Firebase Storage, referenziert über JSON-Metadaten (`storageRef`, `name`, `catalogId`)
+* **Quellcode:** ZIP-Archiv (`.zip`, MIME-Typ `application/zip`) im Storage
 
 === Zusammenfassung
 
-CodeScope_WebAPI bildet die zentrale Integrationsschicht zwischen Benutzeroberflächen,
-Persistenz und Analyse-Logik. Durch die Trennung von Metadaten (Firestore) und Dateien (Storage)
-ist das System modular aufgebaut und kann später problemlos um weitere Katalogformate oder
-KI-Modelle erweitert werden.
+CodeScope_WebAPI stellt eine HTTP-basierte, JSON-verwendende Backend-Schnittstelle bereit, über die beide Clients (Android und Desktop)
+Analysen starten, Metadaten zu Projekten und Kriterienkatalogen verwalten und Analyseergebnisse abrufen können. Die Kriterienkataloge werden
+in der aktuellen Ausbaustufe als `.txt`-Dateien im Storage gespeichert und über Metadaten referenziert (siehe <<sec:LF20>> und <<sec:LF23>>).
+Durch diese Trennung lässt sich das System später leicht erweitern, um zusätzliche Katalog-Formate (z. B. JSON, YAML, PDF) zu unterstützen.
