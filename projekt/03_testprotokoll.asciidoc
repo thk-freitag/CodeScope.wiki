@@ -1,6 +1,423 @@
 [[sec:testprotokoll]]
 = [[sec:testprotokoll]] Testprotokoll
 
-NOTE: Beschreiben Sie hier Testfälle und -ergebnisse. Sie können die Testfall-Spezifiation von einzelnen Testdurchführungen trennen. Letztlich reicht hier aber das Protokoll der letzten Testdurchführung vor der Übergabe an den Betreuer. Sollten Sie Ihre Tests automatisieren, können Sie an dieser Stelle auch auf generierte Reports verweisen.
- 
+[[TF10]]
+== [[TF10]] /TF10/ Quellcode Hochladen
 
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF10[/LF10/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Gehe zum Projekte-Screen oder klicke auf "Neue Analyse starten" im Dashboard.
+3. Wähle eine der möglichen Quellcode-Hochlademöglichkeiten aus (Lokales ZIP, Git-Repository oder Google Drive).
+4. Einen Projektnamen in das Feld eingeben.
+5. Quellcode auswählen (ZIP vom Dateisystem, Git-Repository oder ZIP von Google Drive).
+6. Auf den Button "Quellcode hochladen" drücken.
+erwartetes Ergebnis:: Der Screen "Analyse konfigurieren" wird angezeigt und der Quellcode existiert in Firebase Firestore und Firebase Storage.
+Ergebnis:: Der Quellcode wurde erfolgreich in unser Firebase-System eingetragen und der korrekte Screen wird angezeigt.
+
+[[TF20]]
+== [[TF20]] /TF20/ Kriterienkatalog Hochladen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF20[/LF20/]
+
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Gehe zum Projekte-Screen oder klicke auf "Neue Analyse starten" im Dashboard.
+3. Wähle eine der möglichen Quellcode-Hochlademöglichkeiten aus (Lokales ZIP, Git-Repository oder Google Drive).
+4. Einen Projektnamen in das Feld eingeben.
+5. Quellcode auswählen (ZIP vom Dateisystem, Git-Repository oder ZIP von Google Drive).
+6. Auf den Button "Quellcode hochladen" drücken.
+7. Auf den Button "Upload" drücken.
+8. Eine TXT- oder JSON-Datei vom Dateisystem auswählen.
+9. Auf den Button "Hochladen" im Dialogfenster drücken.
+erwartetes Ergebnis:: Der Katalog erscheint in der Liste der verfügbaren Kriterienkataloge und existiert in Firebase Firestore und Firebase Storage.
+Ergebnis:: Der Kriterienkatalog wurde erfolgreich in das Firebase-System eingetragen und erschien sofort in der Liste der verfügbaren Kataloge.
+
+Beschreibung(Desktop)::
+
+1. Starte die Desktop-Anwendung.
+2. Gehe zu den Kriterienkatalogen.
+3. Drücke auf den Button "Datei auswählen".
+4. Wähle eine TXT- oder JSON-Datei vom Dateisystem aus.
+erwartetes Ergebnis:: Der Katalog erscheint in der Liste der verfügbaren Kriterienkataloge und existiert in Firebase Firestore und Firebase Storage.
+Ergebnis:: Eine Snackbar wird angezeigt, der Katalog wird in der App angezeigt und er existiert in Firebase.
+
+[[TF21]]
+== [[TF21]] /TF21/ Kriterienkataloge Anzeigen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF21[/LF21/]
+Beschreibung(Desktop)::
+
+1. Starte die Desktop-Anwendung.
+2. Navigiere zum Screen "Kriterienkataloge".
+erwartetes Ergebnis:: Es werden alle Standard-Kataloge sowie selbst erstellte Kataloge im Screen angezeigt.
+Ergebnis:: Alle Kataloge, die angezeigt werden sollen, wurden angezeigt.
+
+[[TF22]]
+== [[TF22]] /TF22/ Kriterienkatalog im Kurs teilen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF22[/LF22/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zum Screen "Kurse".
+4. Bei einem Kurs auf "Verwalten" drücken.
+5. Neben "Kriterienkataloge" auf "+" drücken.
+6. Kriterienkatalog auswählen.
+erwartetes Ergebnis:: Der Katalog wird im Kurs angezeigt und die Catalog-ID steht in Firebase Firestore unter dem Kurs im Feld "sharedCatalogIds".
+Ergebnis:: Der Katalog wurde erfolgreich angezeigt und in Firebase Firestore gespeichert.
+
+[[TF23]]
+== [[TF23]] /TF23/ Kriterienkatalog verwalten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF23[/LF23/]
+Beschreibung(Desktop)::
+
+1. Starte die Desktop-Anwendung.
+2. Navigiere zum Screen "Kriterienkataloge".
+3. Drücke den Button "Neuer Katalog".
+4. Gib dem Kriterienkatalog einen Namen.
+5. Erstelle einen Kriterienkatalog mit zwei Kriterien.
+6. Beim neuen Kriterienkatalog auf "Bearbeiten" drücken.
+7. Ein Kriterium im Katalog ändern.
+8. Ein Kriterium zum Katalog hinzufügen.
+9. Ein Kriterium löschen.
+10. Auf "Speichern" drücken.
+11. Vollständigkeit des Kriterienkatalogs überprüfen.
+12. Beim Kriterienkatalog auf "Löschen" drücken.
+erwartetes Ergebnis:: Der Katalog wird erfolgreich erstellt, die Änderungen werden übernommen und nach dem Löschen ist er nicht mehr in der Liste vorhanden.
+Ergebnis:: Der Kriterienkatalog wurde erfolgreich erstellt, geändert und gelöscht.
+
+[[TF24]]
+== [[TF24]] /TF24/ KI-Kriterienkatalog erstellen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF24[/LF24/]
+Beschreibung(Desktop)::
+
+1. Starte die Desktop-Anwendung.
+2. Navigiere zum Screen "Kriterienkataloge".
+3. Klicke auf "Neuer Katalog".
+4. Gib einen Prompt ein.
+5. Klicke auf "KI-Vorschlag generieren".
+6. Drücke auf "Erstellen".
+erwartetes Ergebnis:: Ein neuer Kriterienkatalog mit thematisch passenden Kriterien wird erstellt und gespeichert.
+Ergebnis:: Ein neuer Kriterienkatalog wurde von der KI generiert und in Firebase Firestore gespeichert.
+
+[[TF30]]
+== [[TF30]] /TF30/ Quellcodeanalyse starten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF30[/LF30/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Navigiere zum Projekte-Screen.
+3. Wähle eine der möglichen Quellcode-Hochlademöglichkeiten aus (Lokales ZIP, Git-Repository oder Google Drive).
+4. Einen Projektnamen in das Feld eingeben.
+5. Quellcode auswählen (ZIP vom Dateisystem, Git-Repository oder ZIP von Google Drive).
+6. Auf den Button "Quellcode hochladen" drücken.
+7. Einen Kriterienkatalog auswählen.
+8. Ein KI-Modell auswählen.
+9. Auf "Analyse starten" drücken.
+erwartetes Ergebnis:: Nach einer kurzen Wartezeit wird ein detailliertes Analyseergebnis angezeigt, das auch in Firebase Firestore vorhanden ist.
+Ergebnis:: Nach einer Sekunde wurde ein detailliertes Analyseergebnis angezeigt.
+
+[[TF31]]
+== [[TF31]] /TF31/ Bewertung an Studierende senden
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF31[/LF31/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zum Screen "Bewertungen".
+4. Drücke bei einer abgegebenen Bewertung auf "Jetzt bewerten".
+5. Füge einen Kommentar zur Bewertung hinzu.
+6. Drücke auf "Speichern".
+erwartetes Ergebnis:: Die Analyse wird mit dem Feedback unter "Abgeschlossen" angezeigt und der Student kann bei der Analyse das Feedback vom Dozenten sehen.
+Ergebnis:: Die Analyse wurde richtig beim Studenten angezeigt und befindet sich beim Dozenten ebenfalls unter "Abgeschlossen".
+
+[[TF40]]
+== [[TF40]] /TF40/ Feedback-/Bewertungshistorie anzeigen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF40[/LF40/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Navigiere zum Dashboard.
+erwartetes Ergebnis:: Alle für den Benutzer existierenden Bewertungen/Analysen werden angezeigt.
+Ergebnis:: Alle Analysen für den Benutzer werden angezeigt.
+
+[[TF41]]
+== [[TF41]] /TF41/ Analyseergebnisse löschen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF41[/LF41/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Navigiere zum Dashboard.
+3. Wähle eine Analyse aus der Bewertungshistorie aus.
+4. Drücke auf den roten Mülleimer.
+erwartetes Ergebnis:: Der Eintrag verschwindet dauerhaft aus der Historie und ist nicht mehr in Firebase Firestore vorhanden.
+Ergebnis:: Die Analyse ist nicht mehr in Firebase vorhanden.
+
+[[TF42]]
+== [[TF42]] /TF42/ Analyseergebnisse teilen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF42[/LF42/]
+Beschreibung(Mobile)::
+
+1. Starte die mobile Anwendung.
+2. Navigiere zum Dashboard.
+3. Wähle eine Analyse aus der Bewertungshistorie aus.
+4. Drücke auf das weiße Share-Icon.
+erwartetes Ergebnis:: Das Analyseergebnis kann mit anderen Personen über Apps wie WhatsApp geteilt werden.
+Ergebnis:: Durch Drücken des Share-Icons wird ein Text in der Zwischenablage gespeichert, der über die Android Share-UI an Apps wie WhatsApp, Gmail etc. versendet werden kann.
+
+[[TF50]]
+== [[TF50]] /TF50/ KI-Modell ändern
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF50[/LF50/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Navigiere zum Projekte-Screen.
+3. Wähle eine der möglichen Quellcode-Hochlademöglichkeiten aus (Lokales ZIP, Git-Repository oder Google Drive).
+4. Einen Projektnamen in das Feld eingeben.
+5. Quellcode auswählen (ZIP vom Dateisystem, Git-Repository oder ZIP von Google Drive).
+6. Drücke den Button "Hochladen".
+7. Wähle einen Kriterienkatalog aus.
+8. Wähle ein KI-Modell aus.
+9. Drücke auf "Analyse starten".
+erwartetes Ergebnis:: Die Analyse wird mit dem gewählten Modell durchgeführt und in Firebase Firestore gespeichert, wobei das benutzte Modell unter dem Schlüssel "model" steht.
+Ergebnis:: Die Analyse wurde mit dem korrekten Modell gespeichert.
+
+[[TF60]]
+== [[TF60]] /TF60/ Registrieren
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF60[/LF60/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Drücke auf "Abmelden".
+3. Drücke auf "Mit Google anmelden".
+4. Schließe den Google-Anmeldeprozess mit einem Google-Konto ab, das noch nicht in der App registriert ist.
+erwartetes Ergebnis:: Ein neuer User-Eintrag wird in Firebase Firestore erstellt und der Nutzer wird eingeloggt.
+Ergebnis:: Der Nutzer wurde erfolgreich in Firebase Firestore eingetragen und in der App eingeloggt.
+
+[[TF61]]
+== [[TF61]] /TF61/ Einloggen/Ausloggen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF61[/LF61/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Drücke auf "Abmelden".
+3. Drücke auf "Mit Google anmelden".
+4. Schließe den Google-Anmeldeprozess ab.
+erwartetes Ergebnis:: Der Nutzer meldet sich erfolgreich ab und danach wieder an.
+Ergebnis:: Der Nutzer konnte sich erfolgreich abmelden und dann wieder anmelden.
+
+[[TF70]]
+== [[TF70]] /TF70/ Kurs anlegen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF70[/LF70/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zu "Kurse".
+4. Drücke auf "Neuer Kurs".
+5. Gib einen Kursnamen ein.
+6. Drücke auf "Erstellen".
+erwartetes Ergebnis:: Der Kurs erscheint in der Kursübersicht und Studierende können diesem Kurs beitreten.
+Ergebnis:: Der Kurs wurde erstellt und für Studierende angezeigt.
+
+[[TF71]]
+== [[TF71]] /TF71/ Kurs beitreten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF71[/LF71/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Student**.
+3. Navigiere zu "Kurse".
+4. Drücke auf "Verfügbar".
+5. Drücke auf "Beitreten" bei einem beliebigen Kurs.
+erwartetes Ergebnis:: Der Student ist Mitglied des Kurses und wird anderen Studierenden sowie dem Dozenten im Kurs angezeigt.
+Ergebnis:: Der Student wurde erfolgreich zum Kurs hinzugefügt und war sowohl für den Dozenten als auch für andere Studierende im Kurs sichtbar.
+
+[[TF72]]
+== [[TF72]] /TF72/ Dozenten Kursansicht anzeigen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF72[/LF72/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zum Screen "Kurs".
+4. Drücke auf "Verwalten" bei einem beliebigen Kurs.
+erwartetes Ergebnis:: Die Kursansicht mit Kriterienkatalogen, abgegebenen Analysen und Mitgliedern wird angezeigt.
+Ergebnis:: Die Kursansicht wurde erfolgreich mit dem korrekten Inhalt geöffnet.
+
+[[TF73]]
+== [[TF73]] /TF73/ Kursmitglied entfernen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF73[/LF73/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zum Screen "Kurs".
+4. Drücke auf "Verwalten" bei einem beliebigen Kurs.
+5. Drücke bei einem Mitglied des Kurses den Button "Entfernen".
+erwartetes Ergebnis:: Der Student wird aus dem Kurs entfernt.
+Ergebnis:: Der Student wurde erfolgreich aus dem Kurs entfernt.
+
+[[TF74]]
+== [[TF74]] /TF74/ Kursmitgliedschaft beenden
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF74[/LF74/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Student**.
+3. Navigiere zum Screen "Kurs".
+4. Drücke auf einen Kurs.
+5. Drücke auf "Kurs verlassen".
+erwartetes Ergebnis:: Der Student wird aus dem Kurs entfernt und ist für andere Mitglieder nicht mehr als Mitglied sichtbar.
+Ergebnis:: Der Student wurde erfolgreich aus dem Kurs entfernt.
+
+[[TF75]]
+== [[TF75]] /TF75/ Studenten Kursansicht anzeigen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF75[/LF75/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Student**.
+3. Navigiere zum Screen "Kurs".
+4. Drücke auf einen Kurs.
+erwartetes Ergebnis:: Die Kursansicht wird angezeigt mit Kriterienkatalogen, selbst abgegebenen Analysen und Mitgliedern.
+Ergebnis:: Die Kursansicht wurde erfolgreich angezeigt.
+
+[[TF80]]
+== [[TF80]] /TF80/ Batch-Analyse starten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF80[/LF80/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zum Screen "Bewertungen".
+4. Wähle mehrere ausstehende Bewertungen aus.
+5. Drücke auf "Batch-Analyse starten".
+6. Wähle einen Kriterienkatalog aus.
+7. Wähle ein KI-Modell aus.
+8. Drücke auf "Starten".
+erwartetes Ergebnis:: Für alle ausgewählten Projekte wird eine Analyse gestartet und erfolgreich abgeschlossen.
+Ergebnis:: Es wurden erfolgreich mehrere Analysen gleichzeitig ausgeführt und von der KI bewertet. Das korrekte KI-Modell wird bei den Analysen angezeigt.
+
+[[TF90]]
+== [[TF90]] /TF90/ Analyseergebnisse verwalten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF90[/LF90/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Dozent**.
+3. Navigiere zum Screen "Bewertungen".
+4. Drücke auf "Jetzt bewerten".
+5. Score anpassen.
+6. Kommentar hinzufügen.
+7. Auf "Speichern" drücken.
+erwartetes Ergebnis:: Die Änderungen werden korrekt in Firebase Firestore gespeichert und der Kommentar wird dem Studenten angezeigt.
+Ergebnis:: Die Analyse wurde erfolgreich geändert und der Kommentar ist für den Studenten sichtbar.
+
+[[TF100]]
+== [[TF100]] /TF100/ Rollen vergeben
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF100[/LF100/]
+Beschreibung::
+
+1. Starte die Anwendung.
+2. Login als **Admin**.
+3. Navigiere zum Admin-Panel.
+4. Bei einem beliebigen Nutzer auf "Rolle ändern" drücken.
+5. Eine entsprechende andere Rolle aussuchen.
+erwartetes Ergebnis:: Die Rolle der ausgewählten Person, die in Firebase Firestore gespeichert wird, ändert sich zur ausgesuchten Rolle. Beim nächsten Login hat diese Person Zugriff auf die Funktionen, die für die Rolle zur Verfügung stehen.
+Ergebnis:: Die Rolle wurde erfolgreich geändert und in Firebase Firestore gespeichert.
+
+[[TF101]]
+== [[TF101]] /TF101/ Benutzer verwalten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF101[/LF101/]
+Beschreibung::
+
+1. Starte die Anwendung.
+2. Login als **Admin**.
+3. Navigiere zum Admin-Panel.
+4. Einen beliebigen Nutzer deaktivieren.
+5. Den deaktivierten Nutzer wieder aktivieren.
+erwartetes Ergebnis:: Der Admin kann sich alle Nutzer der App anzeigen lassen und diese deaktivieren.
+Ergebnis:: Alle Nutzer der App werden erfolgreich mit E-Mail und Rolle angezeigt. Der deaktivierte Nutzer wurde sofort aus der App ausgeloggt und konnte sich nicht mehr mit der deaktivierten E-Mail einloggen. Der Nutzer wurde danach erfolgreich reaktiviert und konnte sich wieder einloggen.
+
+[[TF102]]
+== [[TF102]] /TF102/ Kurse verwalten
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF102[/LF102/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Login als **Admin**.
+3. Navigiere zum Admin-Panel.
+4. Drücke auf "Kurse".
+5. Drücke bei einem beliebigen Kurs auf "Kurs löschen".
+erwartetes Ergebnis:: Alle in Firebase Firestore gespeicherten Kurse werden im Admin-Panel angezeigt. Beim Drücken auf "Kurs löschen" wird der ausgewählte Kurs gelöscht.
+Ergebnis:: Alle in Firebase Firestore gespeicherten Kurse wurden angezeigt. Der gelöschte Kurs wurde aus Firebase Firestore entfernt und wird für Studierende nicht mehr angezeigt.
+
+[[TF110]]
+== [[TF110]] /TF110/ Quellcodeanalyse durchführen
+
+[horizontal]
+Anwendungsfall:: link:../01_anforderungen/03_anwendungsfaelle#LF110[/LF110/]
+Beschreibung(Mobile/Desktop)::
+
+1. Starte die Anwendung.
+2. Navigiere zum Projekte-Screen.
+3. Wähle eine der möglichen Quellcode-Hochlademöglichkeiten aus (Lokales ZIP, Git-Repository oder Google Drive).
+4. Einen Projektnamen in das Feld eingeben.
+5. Quellcode auswählen (ZIP vom Dateisystem, Git-Repository oder ZIP von Google Drive).
+6. Auf den Button "Quellcode hochladen" drücken.
+7. Einen Kriterienkatalog auswählen.
+8. Ein KI-Modell auswählen.
+9. Auf "Analyse starten" drücken.
+erwartetes Ergebnis:: Der Quellcode wird von der KI basierend auf den Kriterien im Kriterienkatalog analysiert. Die Analyse wird dann in Firebase Firestore gespeichert und dem Nutzer in der Anwendung angezeigt.
+Ergebnis:: Der Quellcode wurde ausführlich basierend auf den Kriterien im Kriterienkatalog bewertet. Die Analyseergebnisse wurden ebenfalls in Firebase Firestore gespeichert und dem Benutzer angezeigt.
