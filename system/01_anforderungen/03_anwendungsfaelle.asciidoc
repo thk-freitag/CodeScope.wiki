@@ -18,10 +18,12 @@ rectangle CodeScope {
     usecase (/LF21/ Kriterienkataloge Anzeigen) as LF21
     usecase (/LF22/ Kriterienkatalog im Kurs teilen) as LF22
     usecase (/LF23/ Kriterienkatalog verwalten) as LF23
+    usecase (/LF24/ KI-Kriterienkatalog erstellen) as LF24
     usecase (/LF30/ Quellcodeanalyse starten) as LF30
     usecase (/LF31/ Bewertung an Studierende senden) as LF31
     usecase (/LF40/ Feedback-/Bewertunghistorie anzeigen) as LF40
     usecase (/LF41/ Analyseergebnisse löschen) as LF41
+    usecase (/LF42/ Analyseergebnisse teilen) as LF42
     usecase (/LF50/ KI-Modell ändern) as LF50
     usecase (/LF60/ Registrieren) as LF60
     usecase (/LF61/ Einloggen/Ausloggen) as LF61
@@ -34,9 +36,10 @@ rectangle CodeScope {
     usecase (/LF80/ Batch-Analyse starten) as LF80
     usecase (/LF90/ Analyseergebnisse verwalten) as LF90
     usecase (/LF100/ Rollen vergeben) as LF100
+    usecase (/LF101/ Benutzer verwalten) as LF101
+    usecase (/LF102/ Kurse verwalten) as LF102
     usecase (/LF110/ Quellcodeanalyse durchführen) as LF110
 }
-Student <|-- Admin
 Student <|-l- Dozent
 
 Student --> LF10
@@ -44,10 +47,13 @@ Student --> LF20
 Student --> LF21
 LF22 .u.> LF72 : <<include>>
 LF23 .u.> LF21 : <<include>>
+Student --> LF24
+LF24 --> KI
 Student --> LF30
 LF31 .u.> LF40 : <<include>>
 Student --> LF40
 LF41 .u.> LF40 : <<include>>
+Student --> LF42
 Student --> LF50
 Student --> LF60
 Student --> LF61
@@ -60,9 +66,10 @@ Student --> LF75
 Dozent --> LF80
 LF90 .u.> LF40 : <<include>>
 Admin -d-> LF100
+Admin -d-> LF101
+Admin -d-> LF102
 KI --> LF110
 LF30 --> KI
-
 
 ----
 
@@ -107,6 +114,14 @@ Priorität:: Optional
 Akteur:: Student, Dozent
 Beschreibung:: Der Benutzer kann über die Desktop-Anwendung Kriterienkataloge im System erstellen, bearbeiten (Fragen hinzufügen, ändern oder löschen) und löschen. Diese Kataloge stehen ihm - und wenn er Dozent ist - ggf. geteilten Kursen (/LF22/) zur Verfügung.
 
+[[sec:LF24]]
+== [[sec:LF24]] /LF24/ KI-Kriterienkatalog erstellen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Student, Dozent
+Beschreibung:: Der Benutzer kann sich basierend auf einer Themenbeschreibung (Prompt) automatisch einen neuen Kriterienkatalog von der KI generieren lassen. Dieser wird anschließend in der Liste der verfügbaren Kataloge gespeichert.
+
 [[sec:LF30]]
 == [[sec:LF30]] /LF30/ Quellcodeanalyse starten
 
@@ -138,6 +153,14 @@ Beschreibung:: Der Benutzer kann eine Liste seiner vergangenen Code-Analysen ein
 Priorität:: Muss
 Akteur:: Student, Dozent
 Beschreibung:: Der Benutzer kann Analyseergebnisse, die von der KI erstellt wurden (/LF30/), aus seiner Historie (/LF40/) löschen. Dozenten können auch die Bewertungen löschen, die sie an Studierende geschickt haben.
+
+[[sec:LF42]]
+== [[sec:LF42]] /LF42/ Analyseergebnisse teilen
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Student
+Beschreibung:: Studierende können ihre Analyseergebnisse mit Dritten teilen.
 
 [[sec:LF50]]
 == [[sec:LF50]] /LF50/ KI-Modell auswählen
@@ -231,9 +254,25 @@ Beschreibung:: Dozenten können die automatisch generierten Analyseergebnisse (/
 == [[sec:LF100]] /LF100/ Rollen vegeben
 
 [horizontal]
-Priorität:: Muss
+Priorität:: Optional
 Akteur:: Admin
 Beschreibung:: Admins können bestehenden Nutzenden mit der Rolle Student die Rolle Dozent zuweisen, indem sie die E-Mail-Adresse eines bestehenden Nutzenden eingeben.
+
+[[sec:LF101]]
+== [[sec:LF101]] /LF101/ Benutzer verwalten
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Admin
+Beschreibung:: Admins können eine Liste aller registrierten Benutzer im System einsehen. Sie haben zudem die Möglichkeit, Benutzerkonten bei Bedarf zu deaktivieren oder zu sperren.
+
+[[sec:LF102]]
+== [[sec:LF102]] /LF102/ Kurse verwalten
+
+[horizontal]
+Priorität:: Optional
+Akteur:: Admin
+Beschreibung:: Admins können alle im System angelegten Kurse einsehen und diese bei Bedarf (z.B. veraltete oder leere Kurse) löschen.
 
 [[sec:LF110]]
 == [[sec:LF110]] /LF110/ Quellcodeanalyse durchführen
@@ -242,3 +281,15 @@ Beschreibung:: Admins können bestehenden Nutzenden mit der Rolle Student die Ro
 Priorität:: Muss
 Akteur:: KI
 Beschreibung:: Die KI(Google Gemeni API als Standard) verwendet einen angegebenen Kriterienkatalog (/LF20/), und Quellcode (/LF10/), um eine Quellcodeanalyse durchzuführen.
+
+admin:
+alle nutzer sehen
+benutzer role andern
+benutzer deactivieren
+kurse löschen
+alle kurse anzeigen lassen
+
+student:
+kurs verlassen
+analyse teilen
+ki generierte kritierenkataloge erstellen
