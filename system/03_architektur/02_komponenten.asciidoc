@@ -65,10 +65,6 @@ package logic {
     interface ILoginSteuerung
     LoginSteuerung - ILoginSteuerung
 
-    component KISteuerung <<service>>
-    interface IKISteuerung
-    KISteuerung - IKISteuerung
-
     component StudentKursSteuerung <<service>>
     interface IStudentKursSteuerung
     StudentKursSteuerung - IStudentKursSteuerung
@@ -137,7 +133,6 @@ AdminSteuerung .> IBenutzerVerwaltung : uses
 KriterienkatalogSteuerung .> IKriterienKatalogVerwaltung : uses
 LoginSteuerung .> IAuthProvider : uses
 LoginSteuerung .> IBenutzerVerwaltung : uses
-KISteuerung .> IRestClient : uses
 StudentKursSteuerung .> IKursVerwaltung : uses
 DozentKursSteuerung .> IKursVerwaltung : uses
 AnalyseVerwaltung .> IRestClient : uses
@@ -157,8 +152,6 @@ AnalyseSteuerung -[hidden]-> ProjektSteuerung
 ProjektSteuerung -[hidden]-> AdminSteuerung
 AdminSteuerung -[hidden]-> KriterienkatalogSteuerung
 
-LoginSteuerung -[hidden]-> KISteuerung
-KISteuerung -[hidden]-> StudentKursSteuerung
 StudentKursSteuerung -[hidden]-> DozentKursSteuerung
 
 KursVerwaltung -[hidden]-> ProjektVerwaltung
