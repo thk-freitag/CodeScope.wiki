@@ -2,3 +2,54 @@
 = [[sec:benutzung]] Benutzung
 
 NOTE: Beschreiben Sie hier, wie das System über eine UI von Endbenutzern verwendet werden kann. Sie sollten hier Screenshots verwenden. Bei der Beschreibung einer eventuellen API können Sie auf link:../02_spezifikation/03_schnittstellen#API[die Schnittstellen-Spezifikation] verweisen, falls diese hier schon genau genug ist.
+
+Dieses Kapitel beschreibt die Nutzung von CodeScope aus Sicht der Endanwender.
+Die verfügbaren Funktionen unterscheiden sich abhängig von der jeweiligen Benutzerrolle.
+
+=== Benutzung durch Studierende
+
+Studierende nutzen CodeScope zur Analyse und Verbesserung ihrer eigenen Softwareprojekte.
+
+==== Registrierung und Anmeldung
+
+* Die Anmeldung erfolgt über ein Google-Konto.
+* Nach erfolgreicher Anmeldung stehen alle cloudbasierten Funktionen zur Verfügung.
+
+==== Projekt hochladen
+
+* Studierende können Quellcode-Projekte aus lokalen Verzeichnissen oder Versionsverwaltungssystemen hochladen.
+* Der hochgeladene Code wird temporär für die Analyse gespeichert.
+
+==== Analyse starten
+
+* Auswahl eines Kriterienkatalogs
+* Auswahl eines KI-Modells (optional)
+* Start der Analyse, welche asynchron im Hintergrund ausgeführt wird
+
+==== Analyseergebnisse einsehen
+
+* Ergebnisse werden nach Abschluss der Analyse gespeichert
+* Studierende können Feedback, Verbesserungsvorschläge und Statusinformationen einsehen
+* Frühere Analysen sind in einer Historie verfügbar
+
+=== Benutzung durch Dozenten
+
+Dozenten nutzen CodeScope zur Bewertung studentischer Softwareprojekte.
+
+==== Kurse verwalten
+
+* Dozenten können Kurse anlegen und verwalten
+* Studierende können diesen Kursen beitreten
+
+==== Kriterienkataloge verwalten
+
+* Erstellung und Bearbeitung eigener Kriterienkataloge
+* Freigabe von Kriterienkatalogen für Kurse
+
+==== Analyse und Bewertung
+
+* Durchführung von Einzel- oder Batch-Analysen
+* Einsicht in Analyseergebnisse
+* Ergänzung von manuellem Feedback
+* Festlegung eines Bewertungsstatus
+* Versand der finalen Bewertung an Studierende
