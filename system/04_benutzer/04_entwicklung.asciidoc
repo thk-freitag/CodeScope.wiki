@@ -13,12 +13,6 @@ NOTE: Beschreiben Sie hier, welche Tools sie als installiert voraussetzen
 
 Um die Entwicklungsumgebung aufzusetzen, müssen folgende Tools installiert und konfiguriert sein:
 
-* Java Development Kit (JDK)
-* Android Studio
-* Git
-* Zugriff auf das zugehörige GitLab-Repository
-* Zugriff auf das Firebase-Projekt
-
 * **Java Development Kit (JDK):** Version 17 (oder höher, entwickelt mit 21). Die `JAVA_HOME` Umgebungsvariable muss entsprechend gesetzt sein.
 * **Android Studio:** Empfohlen wird die Version "Otter" (Empfohlen: Android Studio Otter | 2025.2.1 Patch 1) oder neuer mit installiertem Kotlin Multiplatform Mobile Plugin.
 * **Android SDK:** API Level  26 (Android 8.0) (oder aktuell entsprechend `build.gradle.kts`) muss installiert sein.
