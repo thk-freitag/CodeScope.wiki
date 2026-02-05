@@ -1,8 +1,6 @@
 [[sec:installation]]
 = [[sec:installation]] Installation
 
-NOTE: Beschreiben Sie die nötigen Schritte, um ihr System von Grund auf zu installieren. Sie können an dieser Stelle auch auf eine ggf. vorhandene README-Datei im Wurzelverzeichnis des Source-Code-Repositories verweisen, in der Installationsschritte normalerweise beschrieben werden.
-
 Dieses Kapitel beschreibt die Installation und den Start der Anwendung CodeScope aus Sicht der Endbenutzer.
 Es werden keine technischen Details zur Entwicklung oder zum Build-Prozess erläutert.
 
@@ -18,8 +16,9 @@ Sie kann ohne zusätzliche Installation direkt gestartet werden.
 
 === Android-Anwendung
 
-Die Android-Version von CodeScope kann entweder über den Google Play Store oder durch manuelle Installation einer APK-Datei installiert werden.
+Die Android-Version von CodeScope kann durch manuelle Installation einer APK-Datei installiert werden.
 
 * Nach der Installation kann die App direkt gestartet werden.
 * Beim ersten Start erfolgt die Anmeldung über ein Google-Konto.
 * Die Android-Anwendung greift auf dieselben Cloud-Dienste zu wie die Desktop-Version.
+* Beim Starten der App kann man die Berechtigung für Benachrichtigungen der App erteilen
