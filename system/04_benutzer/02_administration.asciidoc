@@ -1,7 +1,7 @@
 [[sec:administration]]
 = [[sec:administration]] Administration
 
-Die Administrationsfunktionen stehen ausschließlich Benutzern mit der Rolle Administrator zur Verfügung.
+Die Administrationsfunktionen stehen ausschließlich Benutzern mit der Rolle **Administrator** zur Verfügung.
 Sie dienen der Überwachung und Verwaltung des Systems auf technischer und organisatorischer Ebene.
 
 === Benutzerverwaltung

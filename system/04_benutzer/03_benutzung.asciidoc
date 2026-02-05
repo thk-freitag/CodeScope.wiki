@@ -1,53 +1,62 @@
+ifndef::imagesdir[]
+:imagesdir: ../../abbildungen
+endif::[]
+
 [[sec:benutzung]]
 = [[sec:benutzung]] Benutzung
 
 Dieses Kapitel beschreibt die Nutzung von CodeScope aus Sicht der Endanwender.
 Die verfügbaren Funktionen unterscheiden sich abhängig von der jeweiligen Benutzerrolle.
 
-=== Benutzung durch Studierende
+== Benutzung durch Studierende
 
 Studierende nutzen CodeScope zur Analyse und Verbesserung ihrer eigenen Softwareprojekte.
 
-==== Registrierung und Anmeldung
+.Registrierung und Anmeldung
+Die Anmeldung erfolgt über den zentralen Login-Screen mittels Google-OAuth. Nach erfolgreicher Anmeldung wird das Dashboard geladen.
 
-* Die Anmeldung erfolgt über ein Google-Konto.
-* Nach erfolgreicher Anmeldung stehen alle cloudbasierten Funktionen zur Verfügung.
+.Projekt hochladen
+Studierende können Quellcode-Projekte als ZIP-Archiv hochladen. Der Code wird im Cloud-Storage abgelegt und kann bei bedarf gelöscht werden.
 
-==== Projekt hochladen
 
-* Studierende können Quellcode-Projekte aus lokalen Verzeichnissen oder Versionsverwaltungssystemen hochladen.
-* Der hochgeladene Code wird temporär für die Analyse gespeichert.
+.Analyse starten
+Der Analyse-Prozess umfasst folgende Schritte:
 
-==== Analyse starten
+* Hochladen/Auswahl eines Projekts
+* Auswahl eines Kriterienkatalogs aus der Liste verfügbarer Kataloge.
+* Auswahl eines spezifischen KI-Modells.
+* Start der Analyse (Asynchrone Ausführung im Hintergrund).
 
-* Auswahl eines Kriterienkatalogs
-* Auswahl eines KI-Modells (optional)
-* Start der Analyse, welche asynchron im Hintergrund ausgeführt wird
+.Ergebnisse einsehen
+Sobald die Analyse abgeschlossen ist wird das Ergebnis angezeigt und es erscheint in der Historie. Studierende erhalten detailliertes Feedback, einen Score und KI-generierte Verbesserungsvorschläge.
 
-==== Analyseergebnisse einsehen
+.Übersicht Dashboard Student
+image::22-Dashboard-Screen.png[Dashboard-Screen, pdfwidth=80%, align=center]
 
-* Ergebnisse werden nach Abschluss der Analyse gespeichert
-* Studierende können Feedback, Verbesserungsvorschläge und Statusinformationen einsehen
-* Frühere Analysen sind in einer Historie verfügbar
+== Benutzung durch Dozenten
+Dozenten nutzen CodeScope zur Verwaltung von Kursen und zur Bewertung studentischer Einreichungen.
 
-=== Benutzung durch Dozenten
+.Kurse verwalten
+Dozenten können neue Kurse anlegen. Studierende können diesen Kursen beitreten.
 
-Dozenten nutzen CodeScope zur Bewertung studentischer Softwareprojekte.
+.Kriterienkataloge verwalten
+Ein Kernfeature ist die Erstellung von Bewertungskatalogen. Diese können für spezifische Kurse freigegeben werden.
 
-==== Kurse verwalten
+.Analyse und Bewertung
+Dozenten haben Zugriff auf die Analysen der Kursteilnehmer. Sie können:
 
-* Dozenten können Kurse anlegen und verwalten
-* Studierende können diesen Kursen beitreten
+* Die automatisierten KI-Ergebnisse einsehen.
+* Manuelles Feedback ergänzen (Instructor Comment).
+* Den Status der Bewertung auf "Abgeschlossen" setzen.
+* Sowie den Score manuell anpassen.
+* Und Versand der finalen Bewertung an Studierende.
 
-==== Kriterienkataloge verwalten
+.Übersicht Dashboard Dozent
+image::folgt.png[Screenshot der Dozenten-Ansicht mit Kursverwaltung, pdfwidth=80%, align=center]
 
-* Erstellung und Bearbeitung eigener Kriterienkataloge
-* Freigabe von Kriterienkatalogen für Kurse
+== Benutzung durch Administratoren
 
-==== Analyse und Bewertung
+Administratoren sehen eine erweiterte Ansicht zur Verwaltung der Nutzerbasis und der Systemgesundheit.
 
-* Durchführung von Einzel- oder Batch-Analysen
-* Einsicht in Analyseergebnisse
-* Ergänzung von manuellem Feedback
-* Festlegung eines Bewertungsstatus
-* Versand der finalen Bewertung an Studierende
+.Admin-Panel
+image::folgt.png[Screenshot der Benutzerverwaltung und Systemstatus, pdfwidth=80%, align=center]
