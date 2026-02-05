@@ -12,14 +12,14 @@ Die verfügbaren Funktionen unterscheiden sich abhängig von der jeweiligen Benu
 
 Studierende nutzen CodeScope zur Analyse und Verbesserung ihrer eigenen Softwareprojekte.
 
-.Registrierung und Anmeldung
+.*Registrierung und Anmeldung*
 Die Anmeldung erfolgt über den zentralen Login-Screen mittels Google-OAuth. Nach erfolgreicher Anmeldung wird das Dashboard geladen.
 
-.Projekt hochladen
+.*Projekt hochladen*
 Studierende können Quellcode-Projekte als ZIP-Archiv hochladen. Der Code wird im Cloud-Storage abgelegt und kann bei bedarf gelöscht werden.
 
 
-.Analyse starten
+.*Analyse starten*
 Der Analyse-Prozess umfasst folgende Schritte:
 
 * Hochladen/Auswahl eines Projekts
@@ -27,22 +27,22 @@ Der Analyse-Prozess umfasst folgende Schritte:
 * Auswahl eines spezifischen KI-Modells.
 * Start der Analyse (Asynchrone Ausführung im Hintergrund).
 
-.Ergebnisse einsehen
+.*Ergebnisse einsehen*
 Sobald die Analyse abgeschlossen ist wird das Ergebnis angezeigt und es erscheint in der Historie. Studierende erhalten detailliertes Feedback, einen Score und KI-generierte Verbesserungsvorschläge.
 
-.Übersicht Dashboard Student
+.*Übersicht Dashboard Student*
 image::22-Dashboard-Screen.png[Dashboard-Screen, pdfwidth=80%, align=center]
 
 == Benutzung durch Dozenten
 Dozenten nutzen CodeScope zur Verwaltung von Kursen und zur Bewertung studentischer Einreichungen.
 
-.Kurse verwalten
+.*Kurse verwalten*
 Dozenten können neue Kurse anlegen. Studierende können diesen Kursen beitreten.
 
-.Kriterienkataloge verwalten
+.*Kriterienkataloge verwalten*
 Ein Kernfeature ist die Erstellung von Bewertungskatalogen. Diese können für spezifische Kurse freigegeben werden.
 
-.Analyse und Bewertung
+.*Analyse und Bewertung*
 Dozenten haben Zugriff auf die Analysen der Kursteilnehmer. Sie können:
 
 * Die automatisierten KI-Ergebnisse einsehen.
@@ -51,12 +51,12 @@ Dozenten haben Zugriff auf die Analysen der Kursteilnehmer. Sie können:
 * Sowie den Score manuell anpassen.
 * Und Versand der finalen Bewertung an Studierende.
 
-.Übersicht Dashboard Dozent
+.*Übersicht Dashboard Dozent*
 image::folgt.png[Screenshot der Dozenten-Ansicht mit Kursverwaltung, pdfwidth=80%, align=center]
 
 == Benutzung durch Administratoren
 
 Administratoren sehen eine erweiterte Ansicht zur Verwaltung der Nutzerbasis und der Systemgesundheit.
 
-.Admin-Panel
+.*Admin-Panel*
 image::folgt.png[Screenshot der Benutzerverwaltung und Systemstatus, pdfwidth=80%, align=center]
