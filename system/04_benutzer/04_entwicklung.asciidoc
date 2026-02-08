@@ -78,7 +78,7 @@ Die Desktop-Anwendung kann direkt über einen Gradle-Task gestartet werden. Dies
 ----
 # Alternativ über Terminal
 # Starten der Desktop-Applikation 
-./gradlew :composeApp:run
+./gradlew :composeAp:run
 ----
 
 
@@ -94,7 +94,7 @@ Um installierbare Artefakte (z. B. `.exe` oder `.msi` für Windows) zu erzeugen:
 # Im Terminal
 ./gradlew :composeApp:packageDistributionForCurrentOS
 ----
-Die Artefakte befinden sich anschließend unter `composeApp/build/compose/binaries`.
+Die Artefakte befinden sich anschließend unter `team06\composeApp\build\compose\binaries\main`.
 
 [[sec:codebase]]
 == [[sec:codebase]] Code-Base
