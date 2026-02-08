@@ -107,6 +107,9 @@ Das Projekt folgt einer **Clean Architecture** und verwendet das **MVVM** (Model
 Eine technische API-Dokumentation (KDoc) kann mittels Dokka generiert werden:
 [source,bash]
 ----
-./gradlew dokkaHtml
+./gradlew :composeApp:dokkaHtml
+# oder
+./gradlew clean :composeApp:dokkaHtml
+
 ----
-Das Ergebnis liegt anschließend im Ordner `build/dokka/html`.
+Das Ergebnis liegt anschließend im Ordner `composeApp/build/dokka/html`.
