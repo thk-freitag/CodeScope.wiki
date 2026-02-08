@@ -52,11 +52,11 @@ Dozenten haben Zugriff auf die Analysen der Kursteilnehmer. Sie können:
 * Und Versand der finalen Bewertung an Studierende.
 
 .*Übersicht Dashboard Dozent*
-image::folgt.png[Screenshot der Dozenten-Ansicht mit Kursverwaltung, pdfwidth=80%, align=center]
+image::23-Dashboard-Dozent.png[Screenshot der Dozenten-Ansicht mit Kursverwaltung, pdfwidth=80%, align=center]
 
 == Benutzung durch Administratoren
 
 Administratoren sehen eine erweiterte Ansicht zur Verwaltung der Nutzerbasis und der Systemgesundheit.
 
 .*Admin-Panel*
-image::folgt.png[Screenshot der Benutzerverwaltung und Systemstatus, pdfwidth=80%, align=center]
+image::24-Admin-Panel.png[Screenshot der Benutzerverwaltung und Systemstatus, pdfwidth=80%, align=center]

@@ -1,15 +1,12 @@
 [[sec:entwicklung]]
 = [[sec:entwicklung]] Entwicklung
 
-NOTE: Beschreiben Sie hier für Entwickler, die das System (später) weiterentwickeln, wie eine Entwicklungsumgebung für Ihr System aufgesetzt werden muss. Sie können hier auch auf eine evtl. vorhandene README.md o.Ä. im eigentlichen Source-Code-Repository verweisen, wenn diese Informationen dort stehen.
 
 Dieses Kapitel richtet sich an Entwickler und Betreuer, die das System lokal ausführen oder weiterentwickeln möchten.
 Das Projekt ist als **Kotlin Multiplatform (KMP)** Anwendung konzipiert.
 
 [[sec:voraussetzungen]]
 == [[sec:voraussetzungen]] Voraussetzungen
-
-NOTE: Beschreiben Sie hier, welche Tools sie als installiert voraussetzen
 
 Um die Entwicklungsumgebung aufzusetzen, müssen folgende Tools installiert und konfiguriert sein:
 
@@ -21,10 +18,6 @@ Um die Entwicklungsumgebung aufzusetzen, müssen folgende Tools installiert und 
 
 [[sec:build_run]]
 == [[sec:build_run]] Build and Run
-
-NOTE: Beschreiben Sie hier, wie der Quellcode bezogen werden kann, wie der Quellcode übersetzt wird und wie das System gestartet werden kann.
-
-NOTE: Beschreiben Sie auch, welche eventuellen wichtigen Parameter beim obigen Vorgehen verändert werden können und wie dies geschieht.
 
 Das Repository kann über Git geklont werden:
 
@@ -78,7 +71,7 @@ Die Desktop-Anwendung kann direkt über einen Gradle-Task gestartet werden. Dies
 ----
 # Alternativ über Terminal
 # Starten der Desktop-Applikation 
-./gradlew :composeAp:run
+./gradlew :composeApp:run
 ----
 
 
@@ -98,7 +91,6 @@ Die Artefakte befinden sich anschließend unter `team06\composeApp\build\compose
 
 [[sec:codebase]]
 == [[sec:codebase]] Code-Base
-NOTE: Beschreiben Sie hier in groben Zügen die Struktur Ihrer Code-Base, d.h. wo die eigentlichen Sourcen zu finden sind, wo Test-Cases liegen, evtl. Konfigurationesdateien etc.
 
 Das Projekt folgt einer **Clean Architecture** und verwendet das **MVVM** (Model-View-ViewModel) Entwurfsmuster. Die Struktur gliedert sich wie folgt:
 
