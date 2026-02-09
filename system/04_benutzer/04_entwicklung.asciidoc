@@ -45,7 +45,8 @@ FIREBASE_FUNCTIONS_REGION=europe-west3
 
 NOTE: Wenden Sie sich an die Projektverantwortlichen, um Zugriff auf das Firebase-Projekt und die aktuellen API-Schlüssel zu erhalten.
 
-=== Projekt bauen und starten
+[[sec:bauen_starten]]
+=== [[sec:bauen_starten]] Projekt bauen und starten
 
 ==== Android-Anwendung
 
