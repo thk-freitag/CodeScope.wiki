@@ -10,11 +10,11 @@ Das Projekt ist als **Kotlin Multiplatform (KMP)** Anwendung konzipiert.
 
 Um die Entwicklungsumgebung aufzusetzen, müssen folgende Tools installiert und konfiguriert sein:
 
-* **Java Development Kit (JDK):** Version 17 (oder höher, entwickelt mit 21). Die `JAVA_HOME` Umgebungsvariable muss entsprechend gesetzt sein.
-* **Android Studio:** Empfohlen wird die Version "Otter" (Entwickelt mit Android Studio Otter 3 Feature Drop | 2025.2.3) oder neuer mit installiertem Kotlin Multiplatform Mobile Plugin.
-* **Android SDK:** API Level  26 (Android 8.0) (oder aktuell entsprechend `build.gradle.kts`) muss installiert sein.
-* **Git:** Für die Versionsverwaltung.
-* **Firebase CLI:** Für das Deployment von Cloud Functions und Sicherheitsregeln.
+* *Java Development Kit (JDK):* Version 17 (oder höher, entwickelt mit 21). Die `JAVA_HOME` Umgebungsvariable muss entsprechend gesetzt sein.
+* *Android Studio:* Empfohlen wird die Version "Otter" (Entwickelt mit Android Studio Otter 3 Feature Drop | 2025.2.3) oder neuer mit installiertem Kotlin Multiplatform Mobile Plugin.
+* *Android SDK:* API Level  26 (Android 8.0) (oder aktuell entsprechend `build.gradle.kts`) muss installiert sein.
+* *Git:* Für die Versionsverwaltung.
+* *Firebase CLI:* Für das Deployment von Cloud Functions und Sicherheitsregeln.
 
 [[sec:build_run]]
 == [[sec:build_run]] Build and Run
