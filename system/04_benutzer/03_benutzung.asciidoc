@@ -30,6 +30,7 @@ Die Anmeldung erfolgt über den zentralen Login-Screen mittels Google-OAuth. Nac
 
 *1. Übersicht (Dashboard):*
 Das Dashboard dient als zentrale Anlaufstelle. Es zeigt eine Übersicht über:
+
 * Die Anzahl der analysierten Projekte.
 * Aktive Kurse und verfügbare Kriterienkataloge.
 * Eine Historie der letzten Analysen mit Datum und Status.
@@ -40,6 +41,7 @@ image::23-DashboardStudent.png[Studenten Dashboard, pdfwidth=80%, align=center]
 
 *2. Projekt hochladen:*
 Der Prozess beginnt mit dem Upload des Quellcodes. CodeScope unterstützt drei Quellen:
+
 * *Lokales ZIP-Archiv:* Direkt vom Computer/Smartphone hochladen.
 * *Git Repository:* Durch Angabe einer URL (public Repos).
 * *Google Drive:* Import aus dem Cloud-Speicher.
@@ -51,6 +53,7 @@ image::24-ProjectUpload.png[Projekt Upload Screen, pdfwidth=80%, align=center]
 
 *3. Analyse konfigurieren & starten:*
 Nach Auswahl eines Projekts gelangt der Student in die Analyse-Konfiguration. Hier werden die Parameter für die KI-Bewertung festgelegt:
+
 * *Kriterienkatalog:* Auswahl eines vordefinierten Katalogs oder Upload eines eigenen.
 * *KI-Modell:* Wahl zwischen verschiedenen Modellen (z. B. Gemini 2.0 Flash, Pro) je nach Anforderung an Geschwindigkeit oder Detailtiefe.
 
@@ -59,6 +62,7 @@ image::25-AnalyseConfig.png[Analyse Konfiguration Screen, pdfwidth=80%, align=ce
 
 *4. Analyseergebnisse und Feedback:*
 Nach Abschluss der Analyse wird der *Ergebnis-Screen* angezeigt. Dieser enthält:
+
 * *Gesamt-Score:* Eine Bewertung von 0 bis 100 Punkten sowie ein Status (z. B. "Bestanden").
 * *Detailliertes Feedback:* Aufschlüsselung nach Kategorien aus dem Kriterienkatalog mit individuellen Fortschrittsbalken und textuellem KI-Feedback zu Schwachstellen oder Verstößen gegen die Code-Integrität.
 * *Metadaten:* Information zu verwendetem Modell und Zeitstempel.
@@ -70,6 +74,7 @@ image::25_1-Analyseergebnis.png[Analyse Ergebnis Screen, pdfwidth=80%, align=cen
 *5. Kurse:*
 Studierende können über die Kursverwaltung nach verfügbaren Kursen suchen und diesen beitreten.
 Innerhalb eines Kurses können sie:
+
 * Vom Dozenten bereitgestellte Kriterienkataloge herunterladen.
 * Ihre eigenen Analyseergebnisse (Im AnalysisResultScreen) für eine Aufgabe einreichen ("Abgeben").
 * Den Status ihrer Abgabe (z. B. "Bewertet") einsehen.
@@ -90,6 +95,7 @@ Dozenten verfügen über erweiterte Rechte zur Verwaltung von Lehrveranstaltunge
 
 *1. Dozenten-Dashboard:*
 Das Dashboard für Dozenten bietet einen aggregierten Blick auf die Lehrtätigkeit:
+
 * Übersicht über alle betreuten Studierenden und aktiven Kurse.
 * Schnellzugriff auf ausstehende Bewertungen.
 * Liste der zuletzt eingereichten Analysen der Studierenden.
@@ -99,6 +105,7 @@ image::27-DashboardDozent.png[Dozenten Dashboard, pdfwidth=80%, align=center]
 
 *2. Kursverwaltung:*
 Dozenten können neue Kurse anlegen und bestehende verwalten. Zu den Funktionen gehören:
+
 * *Kataloge teilen:* Bereitstellung spezifischer Kriterienkataloge für alle Kursmitglieder.
 * *Mitgliederverwaltung:* Einsicht in die Teilnehmerliste und Möglichkeit, Studierende aus dem Kurs zu entfernen.
 
@@ -109,6 +116,7 @@ image::28-KursverwaltungDozent.png[Kursverwaltung Dozent, pdfwidth=80%, align=ce
 Hier laufen alle Abgaben der Studierenden zusammen. Der Dozent sieht auf einen Blick, wie viele Projekte noch bewertet werden müssen ("Ausstehend") und welche bereits abgeschlossen sind.
 
 Funktionen im Detail:
+
 * *Einzelbewertung:* Öffnen eines Studentenprojekts, Einsicht in die KI-Analyse und Vergabe eines manuellen Scores sowie textuellem Feedback.
 * *Batch-Analyse:* Möglichkeit, mehrere Projekte gleichzeitig mit einem (ggf. strengeren) Dozenten-Katalog erneut prüfen zu lassen.
 
@@ -122,6 +130,7 @@ Administratoren sorgen für die technische Stabilität und Benutzerverwaltung.
 
 *Admin Panel:*
 Das Admin Panel ist in drei Bereiche unterteilt:
+
 * *Benutzer:* Liste aller registrierten Nutzer mit der Möglichkeit, Rollen zu ändern (z. B. Student zu Dozent hochstufen) oder Accounts zu deaktivieren/sperren.
 * *Kurse:* Globale Übersicht aller Kurse im System mit Löschrechten.
 * *System:* Statusanzeige der kritischen Infrastruktur (Server, Datenbank, Auth-Dienste) und lokale Ressourcenauslastung.
