@@ -4,7 +4,8 @@
 Dieses Kapitel beschreibt die Installation und den Start der Anwendung CodeScope aus Sicht der Endbenutzer.
 Es werden keine technischen Details zur Entwicklung oder zum Build-Prozess erläutert.
 
-=== Desktop-Anwendung
+[[sec:DesktopAnwendung]]
+== [[sec:DesktopAnwendung]] Desktop-Anwendung
 
 Die Desktop-Version von CodeScope wird für Windows bereitgestellt.
 Sie kann ohne zusätzliche Installation direkt gestartet werden.
@@ -14,7 +15,8 @@ Sie kann ohne zusätzliche Installation direkt gestartet werden.
 * Es ist keine lokale Datenbank oder zusätzliche Server-Software erforderlich.
 * Für die Nutzung ist eine aktive Internetverbindung notwendig, da Analyse- und Authentifizierungsdienste über Cloud-Services bereitgestellt werden.
 
-=== Android-Anwendung
+[[sec:AndroidAnwendung]]
+== [[sec:AndroidAnwendung]] Android-Anwendung
 
 Die Android-Version von CodeScope wird als APK-Datei bereitgestellt.
 
