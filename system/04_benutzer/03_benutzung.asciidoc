@@ -14,7 +14,7 @@ Die Benutzeroberfläche ist dank Kotlin Multiplatform (KMP) auf Desktop und Andr
 
 Unabhängig von der Rolle stehen allen Benutzern grundlegende Funktionen zur Verfügung.
 
-**Einstellungen & Profil:**
+*Einstellungen & Profil:*
 Über den Menüpunkt "Einstellungen" können Nutzer ihr Profil einsehen (Name, E-Mail, Rolle), den Dark Mode aktivieren oder sich ausloggen.
 
 .Einstellungen
@@ -25,10 +25,10 @@ image::22-Einstellungen.png[Einstellungen Screen, pdfwidth=80%, align=center]
 
 Studierende nutzen CodeScope primär zur Analyse ihrer eigenen Projekte und zur Abgabe von Ergebnissen in Kursen.
 
-**Registrierung und Anmeldung**
+*Registrierung und Anmeldung*
 Die Anmeldung erfolgt über den zentralen Login-Screen mittels Google-OAuth. Nach erfolgreicher Anmeldung wird das Dashboard geladen.
 
-**1. Übersicht (Dashboard):**
+*1. Übersicht (Dashboard):*
 Das Dashboard dient als zentrale Anlaufstelle. Es zeigt eine Übersicht über:
 * Die Anzahl der analysierten Projekte.
 * Aktive Kurse und verfügbare Kriterienkataloge.
@@ -38,7 +38,7 @@ Das Dashboard dient als zentrale Anlaufstelle. Es zeigt eine Übersicht über:
 image::23-DashboardStudent.png[Studenten Dashboard, pdfwidth=80%, align=center]
 
 
-**2. Projekt hochladen:**
+*2. Projekt hochladen:*
 Der Prozess beginnt mit dem Upload des Quellcodes. CodeScope unterstützt drei Quellen:
 * *Lokales ZIP-Archiv:* Direkt vom Computer/Smartphone hochladen.
 * *Git Repository:* Durch Angabe einer URL (public Repos).
@@ -57,9 +57,9 @@ Nach Auswahl eines Projekts gelangt der Student in die Analyse-Konfiguration. Hi
 .Analyse Konfiguration
 image::25-AnalyseConfig.png[Analyse Konfiguration Screen, pdfwidth=80%, align=center]
 
-**4. Analyseergebnisse und Feedback:**
+*4. Analyseergebnisse und Feedback:*
 Nach Abschluss der Analyse wird der *Ergebnis-Screen* angezeigt. Dieser enthält:
-* **Gesamt-Score:** Eine Bewertung von 0 bis 100 Punkten sowie ein Status (z. B. "Bestanden").
+* *Gesamt-Score:* Eine Bewertung von 0 bis 100 Punkten sowie ein Status (z. B. "Bestanden").
 * *Detailliertes Feedback:* Aufschlüsselung nach Kategorien aus dem Kriterienkatalog mit individuellen Fortschrittsbalken und textuellem KI-Feedback zu Schwachstellen oder Verstößen gegen die Code-Integrität.
 * *Metadaten:* Information zu verwendetem Modell und Zeitstempel.
 * *Aktionen:* Das Ergebnis kann exportiert (Download-Icon), gelöscht oder – falls Teil eines Kurses – direkt an den Dozenten übermittelt werden.
@@ -67,7 +67,7 @@ Nach Abschluss der Analyse wird der *Ergebnis-Screen* angezeigt. Dieser enthält
 .Analyseergebnis
 image::25_1-Analyseergebnis.png[Analyse Ergebnis Screen, pdfwidth=80%, align=center]
 
-**5. Kurse:**
+*5. Kurse:*
 Studierende können über die Kursverwaltung nach verfügbaren Kursen suchen und diesen beitreten.
 Innerhalb eines Kurses können sie:
 * Vom Dozenten bereitgestellte Kriterienkataloge herunterladen.
@@ -77,7 +77,7 @@ Innerhalb eines Kurses können sie:
 .Kursübersicht (Student)
 image::26-KurseStudent.png[Kursübersicht Student, pdfwidth=80%, align=center]
 
-**6. Kriterienkataloge erstellen (KI-Support):**
+*6. Kriterienkataloge erstellen (KI-Support):*
 Anwender können Kriterienkataloge nicht nur manuell erstellen oder importieren, sondern sich durch eine KI-Funktion unterstützen lassen. Nach Eingabe eines Themas (z. B. "Java Security") generiert das System automatisch passende Bewertungskriterien.
 
 .Kriterienkatalog Verwaltung
@@ -88,7 +88,7 @@ image::30-Kriterienkatalog.png[Kriterienkatalog Screen, pdfwidth=80%, align=cent
 
 Dozenten verfügen über erweiterte Rechte zur Verwaltung von Lehrveranstaltungen und zur Bewertung von Studierenden.
 
-**1. Dozenten-Dashboard:**
+*1. Dozenten-Dashboard:*
 Das Dashboard für Dozenten bietet einen aggregierten Blick auf die Lehrtätigkeit:
 * Übersicht über alle betreuten Studierenden und aktiven Kurse.
 * Schnellzugriff auf ausstehende Bewertungen.
@@ -105,7 +105,7 @@ Dozenten können neue Kurse anlegen und bestehende verwalten. Zu den Funktionen 
 .Kursverwaltung (Dozent)
 image::28-KursverwaltungDozent.png[Kursverwaltung Dozent, pdfwidth=80%, align=center]
 
-**3. Bewertungs-Management:**
+*3. Bewertungs-Management:*
 Hier laufen alle Abgaben der Studierenden zusammen. Der Dozent sieht auf einen Blick, wie viele Projekte noch bewertet werden müssen ("Ausstehend") und welche bereits abgeschlossen sind.
 
 Funktionen im Detail:

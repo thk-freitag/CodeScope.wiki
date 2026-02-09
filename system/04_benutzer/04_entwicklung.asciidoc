@@ -3,7 +3,7 @@
 
 
 Dieses Kapitel richtet sich an Entwickler und Betreuer, die das System lokal ausführen oder weiterentwickeln möchten.
-Das Projekt ist als **Kotlin Multiplatform (KMP)** Anwendung konzipiert.
+Das Projekt ist als *Kotlin Multiplatform (KMP)* Anwendung konzipiert.
 
 [[sec:voraussetzungen]]
 == [[sec:voraussetzungen]] Voraussetzungen
@@ -93,7 +93,7 @@ Die Artefakte befinden sich anschließend unter `team06\composeApp\build\compose
 [[sec:codebase]]
 == [[sec:codebase]] Code-Base
 
-Das Projekt folgt einer **Clean Architecture** und verwendet das **MVVM** (Model-View-ViewModel) Entwurfsmuster. Die Struktur gliedert sich wie folgt:
+Das Projekt folgt einer *Clean Architecture* und verwendet das *MVVM* (Model-View-ViewModel) Entwurfsmuster. Die Struktur gliedert sich wie folgt:
 
 * *`composeApp`*: Das Hauptmodul der KMP-Anwendung.
 ** *`src/commonMain`*: Enthält den Großteil des Codes, der zwischen Android und Desktop geteilt wird (UI-Code in Compose, ViewModels, Repositories, Domain-Logik).

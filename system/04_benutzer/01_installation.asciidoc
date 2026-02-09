@@ -18,12 +18,12 @@ Sie kann ohne zusätzliche Installation direkt gestartet werden.
 
 Die Android-Version von CodeScope wird als APK-Datei bereitgestellt.
 
-**Installation:**
+*Installation:*
 
 * Die APK-Datei muss auf das Android-Gerät übertragen werden.
 * Die Installation erfolgt manuell durch Ausführen der APK (Sideloading). Gegebenenfalls muss die Installation aus unbekannten Quellen in den Einstellungen erlaubt werden.
 
-**Startvorgang:**
+*Startvorgang:*
 
 * Nach der Installation kann die App über den App-Drawer gestartet werden.
 * Beim ersten Start erfolgt die Authentifizierung über ein Google-Konto.
