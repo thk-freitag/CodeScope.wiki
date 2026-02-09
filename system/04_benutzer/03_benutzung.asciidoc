@@ -40,29 +40,29 @@ image::23-DashboardStudent.png[Studenten Dashboard, pdfwidth=80%, align=center]
 
 **2. Projekt hochladen:**
 Der Prozess beginnt mit dem Upload des Quellcodes. CodeScope unterstützt drei Quellen:
-* **Lokales ZIP-Archiv:** Direkt vom Computer/Smartphone hochladen.
-* **Git Repository:** Durch Angabe einer URL (public Repos).
-* **Google Drive:** Import aus dem Cloud-Speicher.
+* *Lokales ZIP-Archiv:* Direkt vom Computer/Smartphone hochladen.
+* *Git Repository:* Durch Angabe einer URL (public Repos).
+* *Google Drive:* Import aus dem Cloud-Speicher.
 
 Bereits hochgeladene Projekte werden in einer Liste ("Meine Projekte") gespeichert und können dort verwaltet oder gelöscht werden.
 
 .Projekt hochladen
 image::24-ProjectUpload.png[Projekt Upload Screen, pdfwidth=80%, align=center]
 
-**3. Analyse konfigurieren & starten:**
+*3. Analyse konfigurieren & starten:*
 Nach Auswahl eines Projekts gelangt der Student in die Analyse-Konfiguration. Hier werden die Parameter für die KI-Bewertung festgelegt:
-* **Kriterienkatalog:** Auswahl eines vordefinierten Katalogs oder Upload eines eigenen.
-* **KI-Modell:** Wahl zwischen verschiedenen Modellen (z. B. Gemini 2.0 Flash, Pro) je nach Anforderung an Geschwindigkeit oder Detailtiefe.
+* *Kriterienkatalog:* Auswahl eines vordefinierten Katalogs oder Upload eines eigenen.
+* *KI-Modell:* Wahl zwischen verschiedenen Modellen (z. B. Gemini 2.0 Flash, Pro) je nach Anforderung an Geschwindigkeit oder Detailtiefe.
 
 .Analyse Konfiguration
 image::25-AnalyseConfig.png[Analyse Konfiguration Screen, pdfwidth=80%, align=center]
 
 **4. Analyseergebnisse und Feedback:**
-Nach Abschluss der Analyse wird der **Ergebnis-Screen** angezeigt. Dieser enthält:
+Nach Abschluss der Analyse wird der *Ergebnis-Screen* angezeigt. Dieser enthält:
 * **Gesamt-Score:** Eine Bewertung von 0 bis 100 Punkten sowie ein Status (z. B. "Bestanden").
-* **Detailliertes Feedback:** Aufschlüsselung nach Kategorien aus dem Kriterienkatalog mit individuellen Fortschrittsbalken und textuellem KI-Feedback zu Schwachstellen oder Verstößen gegen die Code-Integrität.
-* **Metadaten:** Information zu verwendetem Modell und Zeitstempel.
-* **Aktionen:** Das Ergebnis kann exportiert (Download-Icon), gelöscht oder – falls Teil eines Kurses – direkt an den Dozenten übermittelt werden.
+* *Detailliertes Feedback:* Aufschlüsselung nach Kategorien aus dem Kriterienkatalog mit individuellen Fortschrittsbalken und textuellem KI-Feedback zu Schwachstellen oder Verstößen gegen die Code-Integrität.
+* *Metadaten:* Information zu verwendetem Modell und Zeitstempel.
+* *Aktionen:* Das Ergebnis kann exportiert (Download-Icon), gelöscht oder – falls Teil eines Kurses – direkt an den Dozenten übermittelt werden.
 
 .Analyseergebnis
 image::25_1-Analyseergebnis.png[Analyse Ergebnis Screen, pdfwidth=80%, align=center]
@@ -97,10 +97,10 @@ Das Dashboard für Dozenten bietet einen aggregierten Blick auf die Lehrtätigke
 .Dashboard (Dozent)
 image::27-DashboardDozent.png[Dozenten Dashboard, pdfwidth=80%, align=center]
 
-**2. Kursverwaltung:**
+*2. Kursverwaltung:*
 Dozenten können neue Kurse anlegen und bestehende verwalten. Zu den Funktionen gehören:
-* **Kataloge teilen:** Bereitstellung spezifischer Kriterienkataloge für alle Kursmitglieder.
-* **Mitgliederverwaltung:** Einsicht in die Teilnehmerliste und Möglichkeit, Studierende aus dem Kurs zu entfernen.
+* *Kataloge teilen:* Bereitstellung spezifischer Kriterienkataloge für alle Kursmitglieder.
+* *Mitgliederverwaltung:* Einsicht in die Teilnehmerliste und Möglichkeit, Studierende aus dem Kurs zu entfernen.
 
 .Kursverwaltung (Dozent)
 image::28-KursverwaltungDozent.png[Kursverwaltung Dozent, pdfwidth=80%, align=center]
@@ -109,8 +109,8 @@ image::28-KursverwaltungDozent.png[Kursverwaltung Dozent, pdfwidth=80%, align=ce
 Hier laufen alle Abgaben der Studierenden zusammen. Der Dozent sieht auf einen Blick, wie viele Projekte noch bewertet werden müssen ("Ausstehend") und welche bereits abgeschlossen sind.
 
 Funktionen im Detail:
-* **Einzelbewertung:** Öffnen eines Studentenprojekts, Einsicht in die KI-Analyse und Vergabe eines manuellen Scores sowie textuellem Feedback.
-* **Batch-Analyse:** Möglichkeit, mehrere Projekte gleichzeitig mit einem (ggf. strengeren) Dozenten-Katalog erneut prüfen zu lassen.
+* *Einzelbewertung:* Öffnen eines Studentenprojekts, Einsicht in die KI-Analyse und Vergabe eines manuellen Scores sowie textuellem Feedback.
+* *Batch-Analyse:* Möglichkeit, mehrere Projekte gleichzeitig mit einem (ggf. strengeren) Dozenten-Katalog erneut prüfen zu lassen.
 
 .Bewertungs-Management
 image::29-Bewertungs-Management-Dozent.png[Bewertungs Management Screen, pdfwidth=80%, align=center]
@@ -120,11 +120,11 @@ image::29-Bewertungs-Management-Dozent.png[Bewertungs Management Screen, pdfwidt
 
 Administratoren sorgen für die technische Stabilität und Benutzerverwaltung.
 
-**Admin Panel:**
+*Admin Panel:*
 Das Admin Panel ist in drei Bereiche unterteilt:
-* **Benutzer:** Liste aller registrierten Nutzer mit der Möglichkeit, Rollen zu ändern (z. B. Student zu Dozent hochstufen) oder Accounts zu deaktivieren/sperren.
-* **Kurse:** Globale Übersicht aller Kurse im System mit Löschrechten.
-* **System:** Statusanzeige der kritischen Infrastruktur (Server, Datenbank, Auth-Dienste) und lokale Ressourcenauslastung.
+* *Benutzer:* Liste aller registrierten Nutzer mit der Möglichkeit, Rollen zu ändern (z. B. Student zu Dozent hochstufen) oder Accounts zu deaktivieren/sperren.
+* *Kurse:* Globale Übersicht aller Kurse im System mit Löschrechten.
+* *System:* Statusanzeige der kritischen Infrastruktur (Server, Datenbank, Auth-Dienste) und lokale Ressourcenauslastung.
 
 .Admin Panel
 image::31-AdminPanel.png[Admin Panel Screen, pdfwidth=80%, align=center]

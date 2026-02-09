@@ -95,16 +95,16 @@ Die Artefakte befinden sich anschließend unter `team06\composeApp\build\compose
 
 Das Projekt folgt einer **Clean Architecture** und verwendet das **MVVM** (Model-View-ViewModel) Entwurfsmuster. Die Struktur gliedert sich wie folgt:
 
-* **`composeApp`**: Das Hauptmodul der KMP-Anwendung.
-** **`src/commonMain`**: Enthält den Großteil des Codes, der zwischen Android und Desktop geteilt wird (UI-Code in Compose, ViewModels, Repositories, Domain-Logik).
-** **`src/androidMain`**: Android-spezifische Implementierungen (z. B. spezifische File-System-Zugriffe, Start-Activity).
-** **`src/jvmMain`**: Desktop-spezifische Implementierungen und der Einstiegspunkt `main.kt`.
+* *`composeApp`*: Das Hauptmodul der KMP-Anwendung.
+** *`src/commonMain`*: Enthält den Großteil des Codes, der zwischen Android und Desktop geteilt wird (UI-Code in Compose, ViewModels, Repositories, Domain-Logik).
+** *`src/androidMain`*: Android-spezifische Implementierungen (z. B. spezifische File-System-Zugriffe, Start-Activity).
+** *`src/jvmMain`*: Desktop-spezifische Implementierungen und der Einstiegspunkt `main.kt`.
 
-* **`functions`**: Enthält den Backend-Code (in /src/index.ts) für Firebase Cloud Functions (TypeScript/Node.js).
+* *`functions`*: Enthält den Backend-Code (in /src/index.ts) für Firebase Cloud Functions (TypeScript/Node.js).
 
-* **`firestore.rules` & `storage.rules`**: Enthält die Regeln für den Zugriff auf Firebase Firestore und Firebase Storage.
+* *`firestore.rules` & `storage.rules`*: Enthält die Regeln für den Zugriff auf Firebase Firestore und Firebase Storage.
 
-* **Dokumentation generieren:**
+* *Dokumentation generieren:*
 Eine technische API-Dokumentation (KDoc) kann mittels Dokka generiert werden:
 [source,bash]
 ----
