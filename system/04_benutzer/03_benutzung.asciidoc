@@ -7,56 +7,121 @@ endif::[]
 
 Dieses Kapitel beschreibt die Nutzung von CodeScope aus Sicht der Endanwender.
 Die verfügbaren Funktionen unterscheiden sich abhängig von der jeweiligen Benutzerrolle.
+Die Benutzeroberfläche ist dank Kotlin Multiplatform (KMP) auf Desktop und Android identisch aufgebaut, sodass die hier gezeigten Screenshots exemplarisch für beide Plattformen stehen. In Kapitel <<sec:schnittstellen>> sind bereits Screenshots und der Desktop-Flow (Abb. 17-Desktop-Flow) zu sehen.
+
+== Allgemeine Funktionen (Alle Benutzer)
+
+Unabhängig von der Rolle stehen allen Benutzern grundlegende Funktionen zur Verfügung.
+
+**Einstellungen & Profil:**
+Über den Menüpunkt "Einstellungen" können Nutzer ihr Profil einsehen (Name, E-Mail, Rolle), den Dark Mode aktivieren oder sich ausloggen.
+
+.Einstellungen
+image::22-Einstellungen.png[Einstellungen Screen, pdfwidth=80%, align=center]
+
 
 == Benutzung durch Studierende
 
-Studierende nutzen CodeScope zur Analyse und Verbesserung ihrer eigenen Softwareprojekte.
+Studierende nutzen CodeScope primär zur Analyse ihrer eigenen Projekte und zur Abgabe von Ergebnissen in Kursen.
 
-.*Registrierung und Anmeldung*
+**Registrierung und Anmeldung**
 Die Anmeldung erfolgt über den zentralen Login-Screen mittels Google-OAuth. Nach erfolgreicher Anmeldung wird das Dashboard geladen.
 
-.*Projekt hochladen*
-Studierende können Quellcode-Projekte als ZIP-Archiv hochladen. Der Code wird im Cloud-Storage abgelegt und kann bei bedarf gelöscht werden.
+**1. Übersicht (Dashboard):**
+Das Dashboard dient als zentrale Anlaufstelle. Es zeigt eine Übersicht über:
+* Die Anzahl der analysierten Projekte.
+* Aktive Kurse und verfügbare Kriterienkataloge.
+* Eine Historie der letzten Analysen mit Datum und Status.
+
+.Dashboard (Student)
+image::23-DashboardStudent.png[Studenten Dashboard, pdfwidth=80%, align=center]
 
 
-.*Analyse starten*
-Der Analyse-Prozess umfasst folgende Schritte:
+**2. Projekt hochladen:**
+Der Prozess beginnt mit dem Upload des Quellcodes. CodeScope unterstützt drei Quellen:
+* **Lokales ZIP-Archiv:** Direkt vom Computer/Smartphone hochladen.
+* **Git Repository:** Durch Angabe einer URL (public Repos).
+* **Google Drive:** Import aus dem Cloud-Speicher.
 
-* Hochladen/Auswahl eines Projekts
-* Auswahl eines Kriterienkatalogs aus der Liste verfügbarer Kataloge.
-* Auswahl eines spezifischen KI-Modells.
-* Start der Analyse (Asynchrone Ausführung im Hintergrund).
+Bereits hochgeladene Projekte werden in einer Liste ("Meine Projekte") gespeichert und können dort verwaltet oder gelöscht werden.
 
-.*Ergebnisse einsehen*
-Sobald die Analyse abgeschlossen ist wird das Ergebnis angezeigt und es erscheint in der Historie. Studierende erhalten detailliertes Feedback, einen Score und KI-generierte Verbesserungsvorschläge.
+.Projekt hochladen
+image::24-ProjectUpload.png[Projekt Upload Screen, pdfwidth=80%, align=center]
 
-.*Übersicht Dashboard Student*
-image::22-Dashboard-Screen.png[Dashboard-Screen, pdfwidth=80%, align=center]
+**3. Analyse konfigurieren & starten:**
+Nach Auswahl eines Projekts gelangt der Student in die Analyse-Konfiguration. Hier werden die Parameter für die KI-Bewertung festgelegt:
+* **Kriterienkatalog:** Auswahl eines vordefinierten Katalogs oder Upload eines eigenen.
+* **KI-Modell:** Wahl zwischen verschiedenen Modellen (z. B. Gemini 2.0 Flash, Pro) je nach Anforderung an Geschwindigkeit oder Detailtiefe.
+
+.Analyse Konfiguration
+image::25-AnalyseConfig.png[Analyse Konfiguration Screen, pdfwidth=80%, align=center]
+
+**4. Analyseergebnisse und Feedback:**
+Nach Abschluss der Analyse wird der **Ergebnis-Screen** angezeigt. Dieser enthält:
+* **Gesamt-Score:** Eine Bewertung von 0 bis 100 Punkten sowie ein Status (z. B. "Bestanden").
+* **Detailliertes Feedback:** Aufschlüsselung nach Kategorien aus dem Kriterienkatalog mit individuellen Fortschrittsbalken und textuellem KI-Feedback zu Schwachstellen oder Verstößen gegen die Code-Integrität.
+* **Metadaten:** Information zu verwendetem Modell und Zeitstempel.
+* **Aktionen:** Das Ergebnis kann exportiert (Download-Icon), gelöscht oder – falls Teil eines Kurses – direkt an den Dozenten übermittelt werden.
+
+.Analyseergebnis
+image::25_1-Analyseergebnis.png[Analyse Ergebnis Screen, pdfwidth=80%, align=center]
+
+**5. Kurse:**
+Studierende können über die Kursverwaltung nach verfügbaren Kursen suchen und diesen beitreten.
+Innerhalb eines Kurses können sie:
+* Vom Dozenten bereitgestellte Kriterienkataloge herunterladen.
+* Ihre eigenen Analyseergebnisse (Im AnalysisResultScreen) für eine Aufgabe einreichen ("Abgeben").
+* Den Status ihrer Abgabe (z. B. "Bewertet") einsehen.
+
+.Kursübersicht (Student)
+image::26-KurseStudent.png[Kursübersicht Student, pdfwidth=80%, align=center]
+
+**6. Kriterienkataloge erstellen (KI-Support):**
+Anwender können Kriterienkataloge nicht nur manuell erstellen oder importieren, sondern sich durch eine KI-Funktion unterstützen lassen. Nach Eingabe eines Themas (z. B. "Java Security") generiert das System automatisch passende Bewertungskriterien.
+
+.Kriterienkatalog Verwaltung
+image::30-Kriterienkatalog.png[Kriterienkatalog Screen, pdfwidth=80%, align=center]
 
 == Benutzung durch Dozenten
-Dozenten nutzen CodeScope zur Verwaltung von Kursen und zur Bewertung studentischer Einreichungen.
 
-.*Kurse verwalten*
-Dozenten können neue Kurse anlegen. Studierende können diesen Kursen beitreten.
+Dozenten verfügen über erweiterte Rechte zur Verwaltung von Lehrveranstaltungen und zur Bewertung von Studierenden.
 
-.*Kriterienkataloge verwalten*
-Ein Kernfeature ist die Erstellung von Bewertungskatalogen. Diese können für spezifische Kurse freigegeben werden.
+**1. Dozenten-Dashboard:**
+Das Dashboard für Dozenten bietet einen aggregierten Blick auf die Lehrtätigkeit:
+* Übersicht über alle betreuten Studierenden und aktiven Kurse.
+* Schnellzugriff auf ausstehende Bewertungen.
+* Liste der zuletzt eingereichten Analysen der Studierenden.
 
-.*Analyse und Bewertung*
-Dozenten haben Zugriff auf die Analysen der Kursteilnehmer. Sie können:
+.Dashboard (Dozent)
+image::27-DashboardDozent.png[Dozenten Dashboard, pdfwidth=80%, align=center]
 
-* Die automatisierten KI-Ergebnisse einsehen.
-* Manuelles Feedback ergänzen (Instructor Comment).
-* Den Status der Bewertung auf "Abgeschlossen" setzen.
-* Sowie den Score manuell anpassen.
-* Und Versand der finalen Bewertung an Studierende.
+**2. Kursverwaltung:**
+Dozenten können neue Kurse anlegen und bestehende verwalten. Zu den Funktionen gehören:
+* **Kataloge teilen:** Bereitstellung spezifischer Kriterienkataloge für alle Kursmitglieder.
+* **Mitgliederverwaltung:** Einsicht in die Teilnehmerliste und Möglichkeit, Studierende aus dem Kurs zu entfernen.
 
-.*Übersicht Dashboard Dozent*
-image::23-Dashboard-Dozent.png[Screenshot der Dozenten-Ansicht mit Kursverwaltung, pdfwidth=80%, align=center]
+.Kursverwaltung (Dozent)
+image::28-KursverwaltungDozent.png[Kursverwaltung Dozent, pdfwidth=80%, align=center]
+
+**3. Bewertungs-Management:**
+Hier laufen alle Abgaben der Studierenden zusammen. Der Dozent sieht auf einen Blick, wie viele Projekte noch bewertet werden müssen ("Ausstehend") und welche bereits abgeschlossen sind.
+
+Funktionen im Detail:
+* **Einzelbewertung:** Öffnen eines Studentenprojekts, Einsicht in die KI-Analyse und Vergabe eines manuellen Scores sowie textuellem Feedback.
+* **Batch-Analyse:** Möglichkeit, mehrere Projekte gleichzeitig mit einem (ggf. strengeren) Dozenten-Katalog erneut prüfen zu lassen.
+
+.Bewertungs-Management
+image::29-Bewertungs-Management-Dozent.png[Bewertungs Management Screen, pdfwidth=80%, align=center]
 
 == Benutzung durch Administratoren
 
-Administratoren sehen eine erweiterte Ansicht zur Verwaltung der Nutzerbasis und der Systemgesundheit.
+Administratoren sorgen für die technische Stabilität und Benutzerverwaltung.
 
-.*Admin-Panel*
-image::24-Admin-Panel.png[Screenshot der Benutzerverwaltung und Systemstatus, pdfwidth=80%, align=center]
+**Admin Panel:**
+Das Admin Panel ist in drei Bereiche unterteilt:
+* **Benutzer:** Liste aller registrierten Nutzer mit der Möglichkeit, Rollen zu ändern (z. B. Student zu Dozent hochstufen) oder Accounts zu deaktivieren/sperren.
+* **Kurse:** Globale Übersicht aller Kurse im System mit Löschrechten.
+* **System:** Statusanzeige der kritischen Infrastruktur (Server, Datenbank, Auth-Dienste) und lokale Ressourcenauslastung.
+
+.Admin Panel
+image::31-AdminPanel.png[Admin Panel Screen, pdfwidth=80%, align=center]
